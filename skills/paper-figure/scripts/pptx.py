@@ -194,7 +194,16 @@ def lookup(root,n):
     if len(found)!=1: raise ValueError(f'Expected one object named {n!r}; found {len(found)}')
     return found[0]
 def text(el):
-    return '\n'.join(''.join(p.xpath('.//a:t/text()',namespaces=NS)) for p in el.findall('p:txBody/a:p',NS))
+    lines=[]
+    for p in el.findall('p:txBody/a:p',NS):
+        chunks=[]
+        for node in p:
+            if node.tag in (q('a:r'),q('a:fld')):
+                chunks.extend(node.xpath('./a:t/text()',namespaces=NS))
+            elif node.tag==q('a:br'):chunks.append('\n')
+            elif node.tag==q('a:tab'):chunks.append('\t')
+        lines.append(''.join(chunks))
+    return '\n'.join(lines)
 def xfrm(el): return el.find('p:grpSpPr/a:xfrm',NS) if el.tag==q('p:grpSp') else el.find('p:spPr/a:xfrm',NS)
 def bounds(el):
     tr=xfrm(el)
@@ -219,7 +228,7 @@ def prepare(source,destination,manifest):
                 props(pic).set('name',item['name']);props(pic).set('descr',item.get('alt',item['name']))
                 if 'crop' in item:
                     crop=item['crop']
-                    if any(not isinstance(crop.get(k),(int,float)) or not 0<=crop[k]<1 for k in ['left','top','right','bottom']) or crop['left']+crop['right']>=1 or crop['top']+crop['bottom']>=1:raise ValueError('Invalid image crop')
+                    if any(isinstance(crop.get(k),bool) or not isinstance(crop.get(k),(int,float)) or not math.isfinite(crop[k]) or not 0<=crop[k]<1 for k in ['left','top','right','bottom']) or crop['left']+crop['right']>=1 or crop['top']+crop['bottom']>=1:raise ValueError('Invalid image crop')
                     fill=pic.find('p:blipFill',NS);rect=fill.find('a:srcRect',NS)
                     if rect is None:
                         rect=E.Element(q('a:srcRect'));fill.insert(1,rect)
@@ -235,11 +244,13 @@ def prepare(source,destination,manifest):
                 if el is None:el=sub(nv,tag)
                 el.set('id',ident(target));el.set('idx',str(SIDE[edge[side]]))
             line=conn.find('p:spPr/a:ln',NS)
+            if line is None:raise ValueError('Connector has no line properties')
             for end in list(line):
                 if end.tag in [q('a:headEnd'),q('a:tailEnd')]:line.remove(end)
             arrow_width=edge.get('arrowWidth','sm');arrow_length=edge.get('arrowLength','sm')
             if arrow_width not in ['sm','med','lg'] or arrow_length not in ['sm','med','lg']:raise ValueError('Invalid arrow size')
-            sub(line,'a:tailEnd',type='triangle',w=arrow_width,len=arrow_length)
+            ext_index=next((i for i,e in enumerate(line) if e.tag==q('a:extLst')),len(line))
+            line.insert(ext_index,E.Element(q('a:tailEnd'),{'type':'triangle','w':arrow_width,'len':arrow_length}))
         next_id=max(int(n.get('id')) for n in root.findall('.//p:cNvPr',NS))+1
         for group in spec.get('groups',[]):
             members=[lookup(root,n) for n in group['children']]
@@ -248,6 +259,7 @@ def prepare(source,destination,manifest):
             if any(b is None for b in boxes):raise ValueError('Missing group bounds')
             x=min(b[0] for b in boxes);y=min(b[1] for b in boxes)
             w=max(b[0]+b[2] for b in boxes)-x;h=max(b[1]+b[3] for b in boxes)-y
+            if w<=0 or h<=0:raise ValueError('Group bounds must have positive width and height')
             grp=E.Element(q('p:grpSp'));nv=sub(grp,'p:nvGrpSpPr');sub(nv,'p:cNvPr',id=next_id,name=group['name']);next_id+=1
             sub(nv,'p:cNvGrpSpPr');sub(nv,'p:nvPr');pr=sub(grp,'p:grpSpPr');tr=sub(pr,'a:xfrm')
             sub(tr,'a:off',x=x,y=y);sub(tr,'a:ext',cx=w,cy=h);sub(tr,'a:chOff',x=x,y=y);sub(tr,'a:chExt',cx=w,cy=h)
@@ -283,7 +295,9 @@ def inspect(file,contract=None):
             start=s.find('.//a:stCxn',NS);end=s.find('.//a:endCxn',NS)
             if start is None or end is None or start.get('id') not in ids or end.get('id') not in ids:
                 errs.append(f'{name(s)}: dangling connector');continue
-            ln=s.find('p:spPr/a:ln',NS);head=ln.find('a:headEnd',NS);tail=ln.find('a:tailEnd',NS)
+            ln=s.find('p:spPr/a:ln',NS)
+            head=ln.find('a:headEnd',NS) if ln is not None else None
+            tail=ln.find('a:tailEnd',NS) if ln is not None else None
             edge={'name':name(s),'from':name(ids[start.get('id')]),'to':name(ids[end.get('id')]),'fromIdx':start.get('idx'),'toIdx':end.get('idx'),'directed':tail is not None and tail.get('type') not in ['none',None] and (head is None or head.get('type')=='none')};edges.append(edge)
         for s in objects:
             if s.getparent().tag!=q('p:spTree'):continue
@@ -303,6 +317,14 @@ def inspect(file,contract=None):
             for n in c.get('groups',[]):
                 if not any(r['name']==n and r['kind']=='grpSp' for r in records):errs.append(f'missing native group: {n}')
             if c.get('nativeOnly',True) and any(r['kind'] in ['pic','graphicFrame'] for r in records):errs.append('unexpected image or graphic frame')
+            if 'images' in c:
+                expected_images=list(c['images'])
+                actual_images=[r['name'] for r in records if r['kind']=='pic']
+                for n in expected_images:
+                    if actual_images.count(n)!=1:errs.append(f'missing or duplicate picture asset: {n}')
+                if c.get('exactImages',False):
+                    for n in set(actual_images)-set(expected_images):errs.append(f'unexpected picture asset: {n}')
+                    if len(actual_images)!=len(expected_images):errs.append('picture asset count mismatch')
         result['slides'].append({'slide':i+1,'part':part,'objects':records,'edges':edges,'counts':{k:sum(r['kind']==k for r in records) for k in ['sp','cxnSp','grpSp','pic','graphicFrame']},'errors':errs,'warnings':warn})
         result['errors'] += [f'slide {i+1}: {e}' for e in errs];result['warnings'] += [f'slide {i+1}: {e}' for e in warn]
     result['passed']=not result['errors'];return result
@@ -347,7 +369,7 @@ def patch(source,destination,plan):
             ln=target.find('p:spPr/a:ln',NS)
             if ln is None:raise ValueError('Connector has no line properties')
             width=op.get('widthPx')
-            if not isinstance(width,(int,float)) or not math.isfinite(width) or not 0<width<=12:raise ValueError('Invalid connector width')
+            if isinstance(width,bool) or not isinstance(width,(int,float)) or not math.isfinite(width) or not 0<width<=12:raise ValueError('Invalid connector width')
             for key in ['arrowWidth','arrowLength']:
                 if op.get(key) not in ['sm','med','lg']:raise ValueError('Invalid arrow size')
             tail=ln.find('a:tailEnd',NS)
@@ -378,8 +400,9 @@ def patch(source,destination,plan):
                 if not all(movable_endpoint(node,ref.get('idx')) for node,ref in zip((a,b),refs)):
                     raise ValueError('Rotated/flipped/grouped or unsupported connected endpoint requires native PowerPoint')
                 endpoints.append((conn,a,b,refs))
-            dx,dy=float(op['dx']),float(op['dy'])
-            if not math.isfinite(dx+dy):raise ValueError('Nonfinite movement')
+            dx,dy=op.get('dx'),op.get('dy')
+            if any(isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) for v in (dx,dy)):raise ValueError('Invalid movement')
+            dx,dy=float(dx),float(dy)
             off=tr.find('a:off',NS);off.set('x',str(int(off.get('x'))+round(dx*EMU)));off.set('y',str(int(off.get('y'))+round(dy*EMU)))
             for conn,a,b,(st,en) in endpoints:
                 x1,y1=anchor(bounds(a),st.get('idx'));x2,y2=anchor(bounds(b),en.get('idx'))
@@ -404,15 +427,15 @@ def main():
     a=subs.add_parser('normalize');a.add_argument('source');a.add_argument('output');a.add_argument('--receipt')
     a=subs.add_parser('patch');a.add_argument('source');a.add_argument('output');a.add_argument('--plan',required=True);a.add_argument('--receipt')
     args=p.parse_args()
-    if args.cmd=='prepare':prepare(args.source,args.output,json.loads(Path(args.manifest).read_text()));return
+    if args.cmd=='prepare':prepare(args.source,args.output,json.loads(Path(args.manifest).read_text(encoding='utf8')));return
     dest=args.output if args.cmd in ('inspect','validate') else args.receipt
     protected=[args.source,getattr(args,'contract',None),getattr(args,'plan',None)]
     if args.cmd in ('patch','normalize'):protected.append(args.output)
     with report_output(dest,protected) as report:
-        if args.cmd=='inspect':r=inspect(args.source,json.loads(Path(args.contract).read_text()) if args.contract else None)
+        if args.cmd=='inspect':r=inspect(args.source,json.loads(Path(args.contract).read_text(encoding='utf8')) if args.contract else None)
         elif args.cmd=='validate':r=validate(args.source)
         elif args.cmd=='normalize':r=normalize(args.source,args.output)
-        else:r=patch(args.source,args.output,json.loads(Path(args.plan).read_text()))
+        else:r=patch(args.source,args.output,json.loads(Path(args.plan).read_text(encoding='utf8')))
         out=json.dumps(r,ensure_ascii=False,indent=2)
         if report is not None:report.write(out)
         else:print(out)

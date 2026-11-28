@@ -20,7 +20,7 @@ export class Figure {
     if(this.objects.has(id))throw new Error(`Duplicate object name: ${id}`);
     if(![x,y,w,h].every(Number.isFinite)||w<=0||h<=0)throw new Error(`Invalid bounds: ${id}`);
     const sh=this.slide.shapes.add({name:id,geometry:opts.geometry||'rect',position:{left:x,top:y,width:w,height:h},fill:opts.fill||palette.white,line:{fill:opts.stroke??palette.ink,width:opts.strokeWidth??1,style:opts.dashed?'dashed':'solid'}});
-    if(text!==null){sh.text=text;sh.text.style={typeface:this.font,fontSize:opts.size??14,color:opts.color||palette.ink,bold:opts.bold??false,alignment:opts.align||'center',verticalAlignment:opts.valign||'middle',autoFit:'none',wrap:'square',insets:{left:opts.pad??5,right:opts.pad??5,top:opts.padY??2,bottom:opts.padY??2}};}
+    if(text!==null){sh.text=text;sh.text.style={typeface:this.font,fontSize:opts.size??14,color:opts.color||palette.ink,bold:opts.bold??false,italic:opts.italic??false,alignment:opts.align||'center',verticalAlignment:opts.valign||'middle',autoFit:'none',wrap:'square',insets:{left:opts.pad??5,right:opts.pad??5,top:opts.padY??2,bottom:opts.padY??2}};}
     this.objects.set(id,sh);return sh;
   }
   module(id,text,x,y,w,h,opts={}) {return this.add(id,text,x,y,w,h,{fill:palette.blue,stroke:palette.blueLine,...opts});}
@@ -48,12 +48,12 @@ export class Figure {
     const ids=labels.map((text,i)=>{const name=`${id}.${i}`;this.add(name,text,x+i*(cell+gap),y,cell,cell,{fill:masked.includes(i)?palette.gray:fill,stroke:masked.includes(i)?palette.grayLine:stroke,size,pad:0});return name;});
     this.group(id,ids);return ids;
   }
-  matrix(id,rows,x,y,{cell=24,gap=2,highlight=(r,c)=>r===c,size=12}={}) {
-    const ids=[];rows.forEach((row,r)=>row.forEach((text,c)=>{const n=`${id}.${r}.${c}`;this.add(n,String(text),x+c*(cell+gap),y+r*(cell+gap),cell,cell,{fill:highlight(r,c)?palette.blue:palette.gray,stroke:'none',strokeWidth:0,size,pad:0});ids.push(n);}));this.group(id,ids);return ids;
+  matrix(id,rows,x,y,{cell=24,gap=2,highlight=(r,c)=>r===c,fill=palette.blue,mutedFill=palette.gray,stroke='none',strokeWidth=0,color=palette.ink,size=12}={}) {
+    const ids=[];rows.forEach((row,r)=>row.forEach((text,c)=>{const n=`${id}.${r}.${c}`;this.add(n,String(text),x+c*(cell+gap),y+r*(cell+gap),cell,cell,{fill:highlight(r,c)?fill:mutedFill,stroke,strokeWidth,color,size,pad:0});ids.push(n);}));this.group(id,ids);return ids;
   }
   group(id,children) {
     if(this.objects.has(id)||this.groups.some(g=>g.name===id))throw new Error(`Duplicate group ${id}`);
-    if(children.length<2||children.some(n=>!this.objects.has(n)))throw new Error('Groups need at least two existing shapes');
+    if(children.length<2||new Set(children).size!==children.length||children.some(n=>!this.objects.has(n)))throw new Error('Groups need at least two distinct existing shapes');
     if(this.groups.some(g=>g.children.some(n=>children.includes(n))))throw new Error('Overlapping groups are unsupported');
     this.groups.push({name:id,children});
   }
@@ -68,12 +68,14 @@ export class Figure {
   async export(file,{contract}={}) {
     file=path.resolve(file);await fs.mkdir(path.dirname(file),{recursive:true});
     const dir=await fs.mkdtemp(path.join(path.dirname(file),'.figure-'));
-    const raw=path.join(dir,'raw.pptx'), manifest=path.join(dir,'manifest.json');
-    await (await PresentationFile.exportPptx(this.presentation)).save(raw);
-    await fs.writeFile(manifest,JSON.stringify({slides:[{edges:this.edges,groups:this.groups,images:this.images}]}));
-    const result=spawnSync(python,[path.join(here,'pptx.py'),'prepare',raw,file,'--manifest',manifest],{encoding:'utf8'});
-    if(result.status!==0)throw new Error(result.stderr||result.stdout);
-    if(contract)await fs.writeFile(file.replace(/\.pptx$/,'.contract.json'),JSON.stringify(contract,null,2));
+    try{
+      const raw=path.join(dir,'raw.pptx'), manifest=path.join(dir,'manifest.json');
+      await (await PresentationFile.exportPptx(this.presentation)).save(raw);
+      await fs.writeFile(manifest,JSON.stringify({slides:[{edges:this.edges,groups:this.groups,images:this.images}]}));
+      const result=spawnSync(python,[path.join(here,'pptx.py'),'prepare',raw,file,'--manifest',manifest],{encoding:'utf8'});
+      if(result.status!==0)throw new Error(result.error?.message||result.stderr||result.stdout);
+      if(contract)await fs.writeFile(file.replace(/\.pptx$/,'.contract.json'),JSON.stringify(contract,null,2),{flag:'wx'});
+    }finally{await fs.rm(dir,{recursive:true,force:true});}
     return file;
   }
 }

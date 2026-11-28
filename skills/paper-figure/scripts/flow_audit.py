@@ -6,9 +6,16 @@ flags, since a separate visible bracket/image may correctly delimit a proxy.
 Unsupported transforms and inherited boundary styles are reported explicitly.
 """
 import argparse
+import importlib.util
 import json
 from pathlib import Path
-import pptx as P
+try:
+    import pptx as P
+except ImportError:
+    P = None
+if not hasattr(P, 'load'):
+    _spec = importlib.util.spec_from_file_location('_paper_figure_pptx', Path(__file__).with_name('pptx.py'))
+    P = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(P)
 
 PRESETS={'straightConnector1','bentConnector2','bentConnector3','bentConnector4','bentConnector5'}
 
@@ -29,7 +36,7 @@ def paint_state(parent):
     solid=parent.find('a:solidFill',P.NS)
     if solid is not None:
         alpha=solid.find('.//a:alpha',P.NS)
-        return 'transparent' if alpha is not None and alpha.get('val')=='0' else 'visible'
+        return 'transparent' if alpha is not None and alpha.get('val') in ('0','0%') else 'visible'
     # Non-solid paint needs visual inspection rather than an opacity guess.
     return 'unspecified'
 
@@ -68,13 +75,25 @@ def audit_tree(root,slide_number=1,tolerance_px=.5):
             resolved.append((node,site))
             if state!='visible':row['reviewReasons'].append(label+':'+state+'_boundary')
         tr=P.xfrm(edge);geom=edge.find('p:spPr/a:prstGeom',P.NS)
+        custom=edge.find('p:spPr/a:custGeom/a:pathLst/a:path',P.NS)
+        custom_points=[]
+        if custom is not None:
+            try:
+                commands=list(custom)
+                if len(commands)>=2 and commands[0].tag==P.q('a:moveTo') and all(c.tag==P.q('a:lnTo') for c in commands[1:]):
+                    cw,ch=float(custom.get('w')),float(custom.get('h'))
+                    if cw>0 and ch>0:
+                        custom_points=[(float(c.find('a:pt',P.NS).get('x'))/cw,float(c.find('a:pt',P.NS).get('y'))/ch) for c in commands]
+            except (ValueError,TypeError,AttributeError):pass
         supported=(len(resolved)==2 and tr is not None and P.bounds(edge) is not None
-                   and geom is not None and geom.get('prst') in PRESETS
+                   and ((geom is not None and geom.get('prst') in PRESETS) or bool(custom_points))
                    and float(tr.get('rot','0'))==0 and identity_group_space(edge)
                    and all(supported_endpoint(n,site) for n,site in resolved))
         if supported:
             x,y,w,h=P.bounds(edge);fx=tr.get('flipH') in ('1','true');fy=tr.get('flipV') in ('1','true')
             actual=[(x+(w if fx else 0),y+(h if fy else 0)),(x+(0 if fx else w),y+(0 if fy else h))]
+            if custom_points:
+                actual=[(x+w*(1-u if fx else u),y+h*(1-v if fy else v)) for u,v in (custom_points[0],custom_points[-1])]
             row['geometryStatus']='checked';row['endpointOffsetsPx']={}
             for label,(node,site),pt in zip(('from','to'),resolved,actual):
                 expected=P.anchor(P.bounds(node),site)
@@ -105,7 +124,7 @@ def main():
     text=json.dumps(result,ensure_ascii=False,indent=2)+'\n'
     if args.output:
         # Never overwrite a deck, an existing diagnostic, or any other file.
-        with Path(args.output).open('x') as stream:stream.write(text)
+        with Path(args.output).open('x',encoding='utf8') as stream:stream.write(text)
     else:print(text,end='')
 
 if __name__=='__main__':

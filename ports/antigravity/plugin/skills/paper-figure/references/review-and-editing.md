@@ -33,7 +33,7 @@ Slide numbers are one-based **presentation order**, as displayed in PowerPoint, 
 
 Reports must use a new path. `inspect/validate --output` and `patch/normalize --receipt` refuse existing files, links and collisions with inputs or the revised PPTX. Receipt availability is checked before patching; a failed patch removes its newly reserved receipt. Omit the report option to print JSON to standard output.
 
-Contracts have `slides:[{nodes:{name:exactText},edges:[[from,to]],groups:[name]}]`. Newlines in labels are significant. `exactEdges` and `nativeOnly` default to true. A contract checks only what it specifies; the author must add all scientifically essential content. Counts of native shapes alone do not prove their correctness.
+Contracts have `slides:[{nodes:{name:exactText},edges:[[from,to]],groups:[name],images:[name]}]`. Newlines in labels (including `<a:br/>` soft breaks) are significant. `exactEdges` and `nativeOnly` default to true; `exactImages` defaults to false when `images` is supplied. A contract checks only what it specifies; the author must add all scientifically essential content. Counts of native shapes alone do not prove their correctness.
 
 For mixed image/native figures, follow the explicit asset inventory in [visual assets](visual-assets.md). `nativeOnly:false` permits necessary picture objects; it does not establish that the rest of the diagram is editable. Verify that the named inserted assets are present, match their saved media and are individually replaceable, while required labels, semantic marks and connections remain native. Generated icons and illustrations are valid assets, not limited to photographs.
 

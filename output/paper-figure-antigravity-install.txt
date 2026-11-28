@@ -1,40 +1,70 @@
-Paper Figure — Antigravity CLI 설치·사용 안내
-2026-10-01
+Paper Figure — Antigravity (CLI · App 2.0 · IDE) 설치·사용 안내
+2026-11-28 (v1.3.0)
 
-Antigravity CLI(agy)용 플러그인입니다. 현재 세션의 내장 generate_image를 우선 사용하며, 별도 서비스 선택이나 등록 안내로 시작하지 않습니다.
+Antigravity(CLI `agy`, App 2.0, IDE)용 플러그인입니다. 현재 세션의 내장 이미지 생성 기능(Antigravity CLI의 `generate_image` 또는 Antigravity App/IDE의 `image-generator` 서브에이전트)을 우선 사용하며, 별도 서비스 선택이나 등록 안내로 시작하지 않습니다.
 
 1. 설치
 
-Antigravity CLI: https://antigravity.google/docs/cli/install
 Git을 준비합니다. 공개 저장소이므로 GitHub 로그인이나 GitHub CLI는 필요하지 않습니다.
 
 git clone https://github.com/JYS1025/paper-figure.git paper-figure
+
+(A) Antigravity CLI (agy)
+Antigravity CLI 설치 안내: https://antigravity.google/docs/cli/install
+
 agy plugin install ./paper-figure/ports/antigravity/plugin
 agy plugin list
 
-이미 저장소가 있으면 복제 없이 실제 경로를 사용합니다. 플러그인은 ~/.gemini/antigravity-cli/plugins/paper-figure/에 설치됩니다. 새 세션에서 /skills 또는 /plugin으로 확인하고 /paper-figure를 호출합니다. 프로젝트의 .agents/skills/paper-figure가 Codex 버전이면 같은 이름으로 탐색될 수 있으므로 로드된 경로를 확인하세요. 전용 플러그인의 공개 엔진을 사용해야 합니다.
+플러그인은 ~/.gemini/antigravity-cli/plugins/paper-figure/에 설치됩니다. 새 세션에서 /skills 또는 /plugin으로 확인하고 /paper-figure를 호출합니다.
 
-ZIP으로 설치할 경우 압축을 풀고 plugin.json이 있는 폴더를 지정합니다:
-agy plugin install /path/to/extracted/paper-figure
+(B) Antigravity App 2.0 / IDE
+플러그인 폴더(plugin.json, assets/, skills/ 포함)를 사용자 또는 프로젝트 플러그인 경로에 복사합니다.
+
+# 사용자 전역 설치 (모든 워크스페이스)
+mkdir -p ~/.gemini/config/plugins
+cp -R ./paper-figure/ports/antigravity/plugin ~/.gemini/config/plugins/paper-figure
+
+# 프로젝트 전용 설치 (특정 워크스페이스)
+mkdir -p .agents/plugins
+cp -R ./paper-figure/ports/antigravity/plugin .agents/plugins/paper-figure
+
+별도 재시작 없이 다음 턴부터 자동 로드되며, Customizations 화면에서 켜고 끌 수 있습니다.
+
+(C) ZIP으로 설치할 경우
+압축을 푼 뒤 plugin.json이 있는 paper-figure 폴더를 지정합니다:
+- Antigravity CLI: agy plugin install /path/to/extracted/paper-figure
+- Antigravity App / IDE: 추출한 paper-figure 폴더를 ~/.gemini/config/plugins/paper-figure 또는 .agents/plugins/paper-figure로 복사
+
+(D) 기존/기업용 Gemini CLI 참고
+Gemini CLI는 plugin.json을 읽지 않으므로, 필요한 경우 skills/paper-figure 폴더만 Gemini CLI의 스킬 경로에 직접 복사해 사용할 수 있습니다. (Gemini 웹 앱은 지원 대상이 아닙니다.)
+
+주의: Antigravity는 프로젝트의 .agents/skills/를 사용자 전역 플러그인보다 우선 탐색합니다. 프로젝트의 .agents/skills/paper-figure가 Codex 버전이면 같은 이름으로 충돌할 수 있으므로, Antigravity 워크스페이스에서는 로드된 경로가 전용 플러그인의 공개 엔진인지 확인하세요.
 
 2. 제작 방식
 
-새 figure는 현재 세션의 내장 generate_image로 초안을 만든 뒤 편집형 PPTX로 재구성합니다. 실제 도구 제공 여부와 계정 권한·할당량을 확인하며, 내장 경로에서는 API 키를 요구하지 않습니다. 기존 선택은 같은 작업에서 반복해서 묻지 않습니다.
+새 figure는 현재 세션의 내장 이미지 생성 기능(CLI의 generate_image 또는 App/IDE의 image-generator 서브에이전트)으로 초안을 만든 뒤 편집형 PPTX로 재구성합니다. 실제 도구·서브에이전트 제공 여부와 계정 권한·할당량을 확인하며, 내장 경로에서는 API 키를 요구하지 않습니다. 기존 선택은 같은 작업에서 반복해서 묻지 않습니다.
 
-내장 도구가 없거나 실패하면 해당 상황을 설명하고 기존 도구 재시도, 제공된 초안 활용, 이미지 생성 없는 직접 제작을 논의합니다. 다른 서비스 연결을 먼저 제안하지 않습니다. 사용자가 명시한 방식은 같은 작업에서 유지합니다.
+내장 기능이 없거나 실패하면 해당 상황을 설명하고 기존 기능 재시도, 제공된 초안 활용, 이미지 생성 없는 직접 제작을 논의합니다. 다른 서비스 연결을 먼저 제안하지 않습니다. 사용자가 명시한 방식은 같은 작업에서 유지합니다.
 
 이미지 생성 없이 직접 제작할 때도 관계·수식·실제 저장 파일을 검토합니다. 이미지 모델을 사용하지 않았다면 초안을 생성했다고 표시하지 않습니다.
 
 3. 실행 환경
 
-Node.js 20+, PptxGenJS, Python 3.10+, lxml, Pillow, pdfplumber가 필요합니다. 저장된 PPTX 검토에는 LibreOffice/Poppler 등 사용 가능한 렌더러가 필요합니다. 스킬 폴더의 node scripts/preflight.mjs는 제작 의존성만 확인합니다. 기본 점검은 이미지 자격 증명을 조회하지 않습니다. 내장 도구 제공 여부는 에이전트 세션에서 확인합니다.
-상세 지침: skills/paper-figure/references/antigravity-environment.md, image-options.md.
+Node.js 20+, PptxGenJS, Python 3.10+, lxml, Pillow, pdfplumber가 필요합니다. 저장된 PPTX 검토에는 LibreOffice/Poppler 등 사용 가능한 렌더러가 필요합니다. 스킬 폴더의 node scripts/preflight.mjs는 제작 의존성만 확인합니다. 스킬 폴더 안에 .venv가 있으면 FIGURE_PYTHON 미설정 시 자동 탐지합니다. 기본 점검은 이미지 자격 증명을 조회하지 않습니다. 내장 도구·서브에이전트 제공 여부는 에이전트 세션에서 확인합니다.
+상세 지침: skills/paper-figure/references/antigravity-environment.md, image-options.md, pptx-compatibility.md.
 
 4. 업데이트
 
-설치된 플러그인을 직접 수정했다면 먼저 백업하세요. 저장소를 갱신한 후 플러그인을 다시 설치합니다:
+설치된 플러그인을 직접 수정했다면 먼저 백업하세요. 저장소를 갱신한 후 다시 설치합니다:
+
 git -C paper-figure pull --ff-only
+
+# Antigravity CLI
 agy plugin uninstall paper-figure
 agy plugin install ./paper-figure/ports/antigravity/plugin
 
-플러그인 ZIP에는 plugin.json과 자체 완결된 skills/paper-figure 폴더가 들어 있습니다.
+# Antigravity App / IDE (사용자 전역 설치 기준)
+rm -rf ~/.gemini/config/plugins/paper-figure
+cp -R ./paper-figure/ports/antigravity/plugin ~/.gemini/config/plugins/paper-figure
+
+플러그인 ZIP에는 plugin.json, README.md, LICENSE, assets/logo.svg와 자체 완결된 skills/paper-figure 폴더가 들어 있습니다.

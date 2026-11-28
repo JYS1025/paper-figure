@@ -1,6 +1,6 @@
 # Install Paper Figure
 
-Codex and Claude use the [skills CLI](https://github.com/vercel-labs/skills), requiring Node.js **22.20+** and Git. Antigravity CLI uses its native plugin installer. The commands fetch files from GitHub without a manual ZIP download.
+Codex and Claude use the [skills CLI](https://github.com/vercel-labs/skills), requiring Node.js **22.20+** and Git. Antigravity uses its plugin bundle (`agy plugin install` for Antigravity CLI, or copying the plugin folder for Antigravity App 2.0 / IDE). The commands fetch files from GitHub without a manual ZIP download.
 
 ## Public installation
 
@@ -26,27 +26,46 @@ By default, Codex installs in `.agents/skills/paper-figure` and Claude in `.clau
 
 See the official [Codex skill locations](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) and [Claude skill locations](https://code.claude.com/docs/en/skills#where-skills-live).
 
-### Antigravity CLI
+### Antigravity (CLI, App 2.0 & IDE)
 
-Google announced the [transition from Gemini CLI to Antigravity CLI](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) in May 2026. Gemini CLI retains some enterprise and paid-API access; the Google host targeted by this project is **Antigravity CLI (`agy`)**. Antigravity’s built-in image tool is the default when available.
+Google announced the [transition from Gemini CLI to Antigravity CLI](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) in May 2026. The Google host targeted by this project is **Antigravity** (both **Antigravity CLI (`agy`)** and **Antigravity App 2.0 / IDE**). Antigravity’s built-in image capability (`generate_image` in CLI, or the built-in `image-generator` subagent in App/IDE) is the default when available.
 
-Install [Antigravity CLI](https://antigravity.google/docs/cli/install), then:
+Clone the repository once (or reuse an existing checkout):
 
 ```sh
 git clone https://github.com/JYS1025/paper-figure.git paper-figure
+```
+
+**Antigravity CLI (`agy`)** — install [Antigravity CLI](https://antigravity.google/docs/cli/install), then:
+
+```sh
 agy plugin install ./paper-figure/ports/antigravity/plugin
 agy plugin list
 ```
 
-If you already have a checkout, skip cloning and pass its actual `ports/antigravity/plugin` directory. This uses the documented [local plugin installation](https://www.antigravity.google/docs/plugins?tab=cli). It does not assume that an installed `agy` version can select a repository subdirectory from a Git URL.
+This uses the documented [local plugin installation](https://www.antigravity.google/docs/plugins?tab=cli) and stages the bundle under `~/.gemini/antigravity-cli/plugins/paper-figure/`. In a new session, inspect `/plugin` or `/skills`, then invoke `/paper-figure`.
 
-The plugin contains `plugin.json` and `skills/paper-figure/SKILL.md`. Its user-level destination is `~/.gemini/antigravity-cli/plugins/paper-figure/`. In a new session, inspect `/plugin` or `/skills`, then invoke `/paper-figure`.
+**Antigravity App 2.0 / IDE** — copy the plugin directory (`plugin.json`, `README.md`, `LICENSE`, `assets/logo.svg`, and `skills/paper-figure/`) to either your user plugins folder or a specific workspace:
 
-Antigravity also discovers workspace `.agents/skills/`, which Codex shares. If a project already has the Codex edition of `paper-figure` there, check the loaded skill path and avoid loading that edition in Antigravity; its authoring engine requires Codex's runtime. Use the portable Antigravity plugin in a workspace without that conflicting entry. The repository's existing `.agents/skills` link is for Codex development.
+```sh
+# User-wide (all workspaces)
+mkdir -p ~/.gemini/config/plugins
+cp -R ./paper-figure/ports/antigravity/plugin ~/.gemini/config/plugins/paper-figure
+
+# Project-scoped (single workspace)
+mkdir -p .agents/plugins
+cp -R ./paper-figure/ports/antigravity/plugin .agents/plugins/paper-figure
+```
+
+The plugin activates automatically on the next turn and appears on the Customizations page with its icon and suggested prompts.
+
+**Legacy / enterprise Gemini CLI:** Gemini CLI does not load `plugin.json`; if you need to use the portable skill there, copy `ports/antigravity/plugin/skills/paper-figure/` directly into your Gemini CLI skills directory. (This package does not install a custom skill into the Gemini web app.)
+
+**Workspace precedence note:** Antigravity discovers workspace `.agents/skills/` ahead of user-level plugins, and Codex shares `.agents/skills/`. If a project already has the Codex edition of `paper-figure` at `.agents/skills/paper-figure/`, check the loaded skill path and avoid loading the Codex edition in Antigravity because it requires Codex's runtime. The repository's existing `.agents/skills` link is for Codex development.
 
 ## Verify and update
 
-Confirm the installed entry point matches your edition. Invoke `paper-figure` in Codex or `/paper-figure` in Claude Code and Antigravity. Start a new session if it is not visible.
+Confirm the installed entry point matches your edition. Invoke `paper-figure` in Codex, `/paper-figure` in Claude Code or Antigravity CLI, or ask Antigravity App / IDE directly. Start a new session (or next turn in App/IDE) if it is not visible.
 
 For **Codex/Claude**, back up edits made inside the installed skill, then rerun its exact edition-specific `add` command with the same scope and `--copy`. This replaces the copy. Avoid name-only bulk updates when different editions share the skill name.
 
@@ -54,8 +73,14 @@ For **Antigravity**, back up changes made inside the installed plugin, update yo
 
 ```sh
 git -C paper-figure pull --ff-only
+
+# Antigravity CLI
 agy plugin uninstall paper-figure
 agy plugin install ./paper-figure/ports/antigravity/plugin
+
+# Antigravity App 2.0 / IDE (user-wide install)
+rm -rf ~/.gemini/config/plugins/paper-figure
+cp -R ./paper-figure/ports/antigravity/plugin ~/.gemini/config/plugins/paper-figure
 ```
 
 The commands follow `main`. For a repeatable Codex/Claude install, replace `main` in the source URL with a commit SHA or tag. For Antigravity, check out the desired revision before installing the local plugin.
@@ -72,10 +97,15 @@ The portable engine uses Node.js 20+, Python 3.10+ and public dependencies. The 
 
 [Codex](../output/paper-figure-skill.zip) and [Claude](../output/paper-figure-claude-skill.zip) ZIPs contain `paper-figure/SKILL.md`. Extract into the selected skill directory. In claude.ai, upload the Claude ZIP in an environment that supports custom skills, code execution and file creation.
 
-The [Antigravity plugin ZIP](../output/paper-figure-antigravity-plugin.zip) contains `paper-figure/plugin.json` and `paper-figure/skills/paper-figure/`. Extract it and run:
+The [Antigravity plugin ZIP](../output/paper-figure-antigravity-plugin.zip) contains `paper-figure/plugin.json`, `paper-figure/README.md`, `paper-figure/LICENSE`, `paper-figure/assets/logo.svg`, and `paper-figure/skills/paper-figure/`. Extract it and either install via CLI or copy into the App/IDE plugins folder:
 
 ```sh
+# Antigravity CLI
 agy plugin install /path/to/extracted/paper-figure
+
+# Antigravity App 2.0 / IDE (user-wide)
+mkdir -p ~/.gemini/config/plugins
+cp -R /path/to/extracted/paper-figure ~/.gemini/config/plugins/paper-figure
 ```
 
 ## Troubleshooting

@@ -28,7 +28,7 @@ f.module('model', 'Model', 220, 90, 150, 70, {
 f.connect('encode', 'input', 'model', { color: book.neutral.connector });
 ```
 
-Apply the chosen styles to all relevant labels, tokens, matrices and paths as well as modules; helpers otherwise retain their older defaults. If a convenience helper does not expose the needed colors (for example `matrix()`), create its native cells with `add()` using explicit styles. Use accents selectively on small marks. The catalog previews are color-use examples, not architecture templates.
+Apply the chosen styles to all relevant labels, tokens, matrices and paths as well as modules; helpers otherwise retain their older defaults. `matrix()` accepts optional `fill`, `mutedFill`, `stroke`, `strokeWidth` and `color` overrides; for per-cell styling beyond binary highlights, create native cells with `add()`. Use accents selectively on small marks. The catalog previews are color-use examples, not architecture templates.
 
 ## Small API
 
@@ -50,14 +50,14 @@ This writes an editable candidate. Export automatically materializes native path
 | `label(id,text,x,y,w,h,opts)` | Native textbox; choose alignment and deliberate line breaks. |
 | `add(...)` | Lower-level native geometry; `valign` controls text position inside a representation's boundary. |
 | `path(id,points,opts)` | Editable native custom path for curves, contours, dividers or feature geometry. These are not attached semantic connectors. |
-| `image(id,bytes,x,y,w,h,opts)` | Independent picture object for a source sample or generated illustrative asset/icon; optional normalized `crop`, with `fit` set to `contain` (default), `cover` or `stretch`. Use PNG for alpha; PNG/JPEG are supported. Preserve aspect ratio unless deliberately stretching. Keep explanation objects native. Do not use pictures as connector endpoints. |
+| `image(id,bytes,x,y,w,h,opts)` | Independent picture object for a source sample or generated illustrative asset/icon; optional normalized `crop`, with `fit` set to `contain` (default), `cover` or `stretch`. Supports PNG, JPEG and WebP (WebP is converted losslessly to PNG on export); identical image bytes are deduplicated in `ppt/media/` while keeping independent picture objects. Preserve aspect ratio unless deliberately stretching. Keep explanation objects native. Do not use pictures as connector endpoints. |
 | `panel(id,title,x,y,w,h,opts)` | Native enclosure and label; the enclosure is not an editing group. |
 | `tokens(id,labels,x,y,opts)` | Individually editable cells grouped together; states can be masked with `masked:[indices]`. |
-| `matrix(id,rows,x,y,opts)` | Individually editable native cells; the author chooses highlight semantics. Not a statistical heatmap engine. |
-| `group(id,children)` | One level of disjoint native PPT groups; the original child text remains editable. |
-| `connect(id,from,to,opts)` | Native connector attached to rectangular endpoints. Choose sides, kind, color, `width` in px, dash, `arrowWidth` and `arrowLength` (`sm`, `med`, `lg`). Default: 2.6 px, medium triangle, round cap/join. Override by visual role. |
+| `matrix(id,rows,x,y,opts)` | Individually editable native cells with optional `fill`, `mutedFill`, `stroke`, `strokeWidth`, `color` and `highlight` controls. Not a statistical heatmap engine. |
+| `group(id,children)` | One level of disjoint native PPT groups with positive width and height; original child text remains editable. |
+| `connect(id,from,to,opts)` | Native connector attached to rectangular endpoints. Choose sides, kind (`straight` or `elbow`), `detour` (px, default 24 for matching-side U-shaped bypasses), color, `width` in px, dash, `arrowWidth` and `arrowLength` (`sm`, `med`, `lg`). Default: 2.6 px, medium triangle, round cap/join. Override by visual role. |
 
-Names must be unique during creation. Groups may contain multiple existing top-level objects, and cannot overlap. Connector endpoints require rect/roundRect/textbox. `kind` accepts `straight` or `elbow`; elbows use attached native custom paths and support monotone routes between facing sides. A return path or complex obstacle route needs explicit visible intermediate ports or native PowerPoint editing; do not silently reverse or approximate it. Groups are disjoint and one level deep. Use `fromSide`/`toSide` explicitly when ambiguity affects meaning. `tailEnd` points toward the destination in OOXML. Never infer direction merely from a connector's name.
+Names must be unique during creation. Groups may contain multiple distinct existing top-level objects with positive combined bounds, and cannot overlap. Connector endpoints require rect/roundRect/textbox. `kind` accepts `straight` or `elbow`; elbows emit attached native custom polylines supporting both monotone facing-side routes and matching-side U-shaped skip/bypass paths (`top→top`, `bottom→bottom`, `left→left`, `right→right` with `detour`). Complex multi-obstacle routes need explicit visible intermediate ports or native PowerPoint editing; do not silently reverse or approximate them. Because portable elbows use `<a:custGeom>` polylines on `<p:cxnSp>`, check interactive drag-rerouting in desktop PowerPoint when editing connected shapes. Groups are disjoint and one level deep. Use `fromSide`/`toSide` explicitly when ambiguity affects meaning. `tailEnd` points toward the destination in OOXML. Never infer direction merely from a connector's name.
 
 `figure.mjs` leaves design decisions in the authoring code. It does not equalize every box, apply fixed palettes by index or infer scientific content. Panels, notes and repeated structures should be introduced only when they convey meaning. Long labels can wrap across intentional lines or use a wider module before reducing font size.
 

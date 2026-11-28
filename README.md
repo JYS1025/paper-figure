@@ -4,7 +4,7 @@
 
 <h1 align="center">Research figures, built for the next revision.</h1>
 
-<p align="center">From an image-model draft to editable PowerPoint.<br/>Compose, reconstruct and review research figures with Codex, Claude and Antigravity CLI.</p>
+<p align="center">From an image-model draft to editable PowerPoint.<br/>Compose, reconstruct and review research figures with Codex, Claude and Antigravity (CLI, App &amp; IDE).</p>
 
 <p align="center">
   <a href="https://github.com/JYS1025/paper-figure/stargazers"><img src="docs/images/readme/badge-stars.svg" alt="GitHub stars" height="20"/></a>
@@ -20,7 +20,7 @@
 
 Stars, forks and watchers refresh daily; views show a dated GitHub 14-day snapshot. [Badge details](docs/repository-badges.md).
 
-> **Codex & Antigravity CLI:** draft with the available host image tool, then reconstruct editable PowerPoint. **Claude:** start directly with native authoring. No provider-selection or registration step interrupts the default workflow. [Host workflows](docs/claude-image-generation.md).
+> **Codex & Antigravity (CLI / App / IDE):** draft with the available host image capability (`generate_image` or Antigravity's `image-generator` subagent), then reconstruct editable PowerPoint. **Claude:** start directly with native authoring. No provider-selection or registration step interrupts the default workflow. [Host workflows](docs/claude-image-generation.md).
 
 ---
 
@@ -109,7 +109,7 @@ Built for model architectures, methodology figures, process diagrams and concept
 
 ### 1. Install from your terminal
 
-Codex and Claude use [skills CLI](https://github.com/vercel-labs/skills), requiring **Node.js 22.20+** and Git. Antigravity uses its own plugin installer. No ZIP download is needed. Run the command for your agent below.
+Codex and Claude use [skills CLI](https://github.com/vercel-labs/skills), requiring **Node.js 22.20+** and Git. Antigravity uses its plugin bundle (`agy plugin install` for CLI, or copying to the plugins directory for Antigravity App 2.0 / IDE). No ZIP download is needed. Run the command for your agent below.
 
 Paper Figure is publicly available on GitHub. Install directly with the commands below; no GitHub sign-in or repository access request is required.
 
@@ -125,30 +125,40 @@ npx --yes skills@1.7.0 add https://github.com/JYS1025/paper-figure/tree/main/ski
 npx --yes skills@1.7.0 add https://github.com/JYS1025/paper-figure/tree/main/ports/claude/paper-figure --agent claude-code --copy
 ```
 
-**Antigravity CLI**
+**Antigravity (CLI, App & IDE)**
 
 ```sh
 git clone https://github.com/JYS1025/paper-figure.git paper-figure
+
+# Antigravity CLI (agy)
 agy plugin install ./paper-figure/ports/antigravity/plugin
+
+# Antigravity App 2.0 / IDE — user-wide (all workspaces)
+mkdir -p ~/.gemini/config/plugins
+cp -R ./paper-figure/ports/antigravity/plugin ~/.gemini/config/plugins/paper-figure
+
+# Antigravity App 2.0 / IDE — project-scoped (current workspace only)
+mkdir -p .agents/plugins
+cp -R ./paper-figure/ports/antigravity/plugin .agents/plugins/paper-figure
 ```
 
-Install [Antigravity CLI (`agy`)](https://antigravity.google/docs/cli/install) first. If you already cloned this repository, run only the second command with its actual path. Check `agy plugin list`, then invoke `/paper-figure` in a new Antigravity session. The plugin is installed for your user account. [Google transitioned individual users from Gemini CLI to Antigravity CLI](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/).
+For **Antigravity CLI**, install [`agy`](https://antigravity.google/docs/cli/install) first, check `agy plugin list`, then invoke `/paper-figure` in a new session. For **Antigravity App 2.0 / IDE**, copy the `plugin` directory to either `~/.gemini/config/plugins/paper-figure` (user-wide) or `.agents/plugins/paper-figure` (project-scoped); it activates automatically on the next turn and can be managed on the Customizations page. If you already cloned this repository, skip `git clone` and pass your checkout's `ports/antigravity/plugin` path. [Google transitioned individual users from Gemini CLI to Antigravity CLI](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/); legacy/enterprise Gemini CLI users who do not use `plugin.json` can copy `ports/antigravity/plugin/skills/paper-figure/` directly into their Gemini CLI skills folder.
 
 The edition-specific commands keep independent copies. Keep `--copy` on the Codex and Claude commands: the editions share the name `paper-figure` but use different authoring engines. For the Codex/Claude `skills` CLI commands, append `--global` to install for all projects, or `--yes` to skip the install confirmation. For updates, back up local edits and follow the [edition-specific update steps](docs/installation.md#verify-and-update).
 
-| Scope | Codex | Claude Code | Antigravity CLI |
+| Scope | Codex | Claude Code | Antigravity (CLI / App & IDE) |
 |---|---|---|---|
-| Project | `.agents/skills/paper-figure/` | `.claude/skills/paper-figure/` | Use the user plugin |
-| User | `~/.agents/skills/paper-figure/` | `~/.claude/skills/paper-figure/` | `~/.gemini/antigravity-cli/plugins/paper-figure/` |
+| Project | `.agents/skills/paper-figure/` | `.claude/skills/paper-figure/` | `.agents/plugins/paper-figure/` (App / IDE) |
+| User | `~/.agents/skills/paper-figure/` | `~/.claude/skills/paper-figure/` | `~/.gemini/antigravity-cli/plugins/paper-figure/` (CLI)<br/>`~/.gemini/config/plugins/paper-figure/` (App / IDE) |
 
-All three editions have `SKILL.md` entry points. The repository includes local Codex and Claude links; install the Antigravity plugin explicitly. Antigravity also discovers `.agents/skills/`, so check for an existing Codex edition of the same skill in your target project. Start a new session if the skill is not yet visible. [Installation details and troubleshooting](docs/installation.md).
+All three editions have `SKILL.md` entry points. The repository includes local Codex and Claude links; install the Antigravity plugin explicitly. Antigravity discovers workspace `.agents/skills/` ahead of user-level plugins, so check for an existing Codex edition of `paper-figure` in your target project. Start a new session (or next turn in App/IDE) if the skill is not yet visible. [Installation details and troubleshooting](docs/installation.md).
 
 <details>
 <summary>ZIP installation and claude.ai</summary>
 
 [Codex ZIP](output/paper-figure-skill.zip) · [Claude ZIP](output/paper-figure-claude-skill.zip) · [Antigravity plugin ZIP](output/paper-figure-antigravity-plugin.zip)
 
-For Codex/Claude, extract the `paper-figure` folder into the appropriate skills directory above. For Antigravity, extract the plugin ZIP and run `agy plugin install /path/to/extracted/paper-figure`. For claude.ai, upload the Claude ZIP as a custom skill in an environment with code execution and file creation enabled; the CLI installs local agent skills, not cloud account skills.
+For Codex/Claude, extract the `paper-figure` folder into the appropriate skills directory above. For Antigravity, extract the plugin ZIP and either run `agy plugin install /path/to/extracted/paper-figure` (CLI) or copy the extracted `paper-figure` folder into `~/.gemini/config/plugins/paper-figure` or `.agents/plugins/paper-figure` (App / IDE). For claude.ai, upload the Claude ZIP as a custom skill in an environment with code execution and file creation enabled; the CLI installs local agent skills, not cloud account skills.
 
 </details>
 
@@ -156,9 +166,9 @@ For Codex/Claude, extract the `paper-figure` folder into the appropriate skills 
 
 The skill uses each host’s default workflow and retains choices you already made for the current task. It does not start with a service-selection menu or credential check.
 
-| Capability | Codex | Claude | Antigravity CLI |
+| Capability | Codex | Claude | Antigravity |
 |---|---|---|---|
-| Default image workflow | Available host image tool → editable reconstruction | Direct native authoring | Available built-in image tool → editable reconstruction |
+| Default image workflow | Available host image tool → editable reconstruction | Direct native authoring | Built-in image capability (`generate_image` in CLI / `image-generator` subagent in App & IDE) → editable reconstruction |
 | PPTX authoring | Bundled Artifact Tool and Presentations tooling | Public PptxGenJS and Python | Public PptxGenJS and Python |
 | Structural checks | Python with `lxml` | Python with `lxml` and `Pillow` | Python with `lxml` and `Pillow` |
 | Rendering | Bundled renderer or PowerPoint | Available saved-PPTX renderer | Available saved-PPTX renderer |
@@ -167,7 +177,7 @@ The skill uses each host’s default workflow and retains choices you already ma
 All routes retain reference, relationship, typography and saved-file review. Direct native authoring can use supplied images and pictograms; it does not claim an image-model draft. When a host tool is unavailable, the skill explains the limitation without silently switching services.
 
 <details>
-<summary>Local setup for the Claude / Antigravity CLI authoring engine</summary>
+<summary>Local setup for the Claude / Antigravity authoring engine</summary>
 
 Use Node.js 20+ and Python 3.10+. From a writable copy of either portable skill folder, check the existing environment first:
 
@@ -185,13 +195,13 @@ export FIGURE_PYTHON="$PWD/.venv/bin/python"
 node scripts/preflight.mjs
 ```
 
-LibreOffice, Poppler and fonts are separate system dependencies. The default preflight checks authoring dependencies only; it does not inspect image credentials or contact a provider. See the [environment guide](ports/claude/paper-figure/references/claude-environment.md) for shared package paths and rendering wrappers.
+LibreOffice, Poppler and fonts are separate system dependencies. A skill-local `.venv` is auto-detected when `FIGURE_PYTHON` is unset. The default preflight checks authoring dependencies only; it does not inspect image credentials or contact a provider. See the [Claude environment guide](ports/claude/paper-figure/references/claude-environment.md) or [Antigravity environment guide](ports/antigravity/plugin/skills/paper-figure/references/antigravity-environment.md) for shared package paths and rendering wrappers.
 
 </details>
 
 ### 3. Describe your figure
 
-Invoke `paper-figure` in Codex, `/paper-figure` in Claude Code, or `/paper-figure` in Antigravity CLI, then provide the method, required relationships, notation and intended paper width. In claude.ai, ask the enabled Paper Figure skill to handle the request.
+Invoke `paper-figure` in Codex, `/paper-figure` in Claude Code or Antigravity CLI, or ask Antigravity App / IDE directly (the plugin also exposes 3 starter prompts on its Customizations card), then provide the method, required relationships, notation and intended paper width. In claude.ai, ask the enabled Paper Figure skill to handle the request.
 
 ```text
 Create an editable methodology figure for a research paper, 178 mm wide.
@@ -261,8 +271,9 @@ The project records structural checks, rendered review, native-application editi
 
 | Evidence | Recorded result |
 |---|---|
-| Automated regression tests | **207 passed**, including 39 package/XSD cases and 54 preservation cases across all three editions. |
-| PPTX package validation (v1.2.1) | New exports normalize presentation child order and ZIP layout, then run bundled offline Transitional/OPC XSD checks before saving. Existing files have an explicit, lossless-part normalization command. |
+| Automated regression tests | **234 cases** across all three editions (including 27 new v1.3.0 cases, 39 package/XSD cases and 54 preservation cases). Locally re-verified: **230 passed**; the 4 `pdfplumber` PDF-extraction cases retain their prior v1.2.1 pass record where `pdfplumber` was installed. |
+| Engine & skill refinements (v1.3.0) | Fixed PptxGenJS text inset order (`[left, right, bottom, top]`), genuine `<a:noFill/>` shapes and fill-free `<p:cxnSp>` connectors, U-shaped same-side elbow routes, WebP-to-PNG asset conversion, automatic media deduplication, `pptx.py` `<a:ln>`/`<a:br/>`/boolean/zero-group guards, optional `images` contract checks, `.venv` auto-detection, UTF-8 I/O, MIT `LICENSE` packaging, progressive reference routing in `SKILL.md`, and full Antigravity (CLI, App 2.0 & IDE) plugin metadata (`assets/logo.svg`, plugin `README.md`, `image-generator` subagent support). |
+| PPTX package validation (v1.2.1+) | New exports normalize presentation child order and ZIP layout, then run bundled offline Transitional/OPC XSD checks before saving. Existing files have an explicit, lossless-part normalization command. |
 | Portable engine fixture checks | **33 passed** on fresh fixtures, including missing/reversed edges, stale edits, picture crops and untouched-package preservation. |
 | Complex figure replay through the Claude engine | **196 native shapes, 10 connectors, 16 groups and one independent picture** preserved in the saved PPTX. |
 | Rendered math checks on that replay | **14 regions checked** with Liberation Serif explicitly selected; no flagged omissions, unexpected fonts or undersized scripts under the selected thresholds. The initial font-substitution diagnostic is retained. |
@@ -270,7 +281,7 @@ The project records structural checks, rendered review, native-application editi
 
 **A successful LibreOffice render does not prove that desktop PowerPoint can open a file.** A reported open failure led to a reproducible presentation XML order defect and the v1.2.1 fix. The reporter's original file and PowerPoint environment have not yet been retested; that failure's root cause remains unconfirmed. See the [compatibility fix and validation record](docs/pptx-compatibility-fix.md) and [existing-file recovery commands](skills/paper-figure/references/pptx-compatibility.md).
 
-These results establish local engine behavior. End-to-end figure creation by Claude Code, claude.ai or Antigravity CLI agents and manual PowerPoint editing of the latest ports have not yet been verified. The recorded render path used LibreOffice → PDF → Poppler. The earlier fixture/replay results above are retained from the [Claude port record](docs/claude-port-validation.json). Prior [integration checks](docs/request-only-integration-validation.json), [independent-review corrections](docs/independent-review-fixes.md), [preservation validation](docs/preservation-fixes-validation.json) and [host-route validation](docs/antigravity-native-image-validation.json) retain their original scope and dates.
+These results establish local engine behavior. End-to-end figure creation by Claude Code, claude.ai or Antigravity agents and manual PowerPoint editing of the latest ports have not yet been verified. The recorded render path used LibreOffice → PDF → Poppler. The earlier fixture/replay results above are retained from the [Claude port record](docs/claude-port-validation.json). Prior [integration checks](docs/request-only-integration-validation.json), [independent-review corrections](docs/independent-review-fixes.md), [preservation validation](docs/preservation-fixes-validation.json) and [host-route validation](docs/antigravity-native-image-validation.json) retain their original scope and dates.
 
 Advanced equation layout, complex connector rerouting and connected-group moves require an appropriate native editing path. Font availability and renderer differences can affect appearance. Review at the intended paper width; reducing the figure also reduces every label and subscript.
 
@@ -282,10 +293,10 @@ When requested, the skill provides a [blind-review protocol](skills/paper-figure
 |---|---|
 | CLI installation | [Commands, updates and troubleshooting](docs/installation.md) |
 | Repository badges | [Counter sources and refresh](docs/repository-badges.md) |
-| Skill entry points | [Codex](skills/paper-figure/SKILL.md) · [Claude](ports/claude/paper-figure/SKILL.md) · [Antigravity CLI](ports/antigravity/plugin/skills/paper-figure/SKILL.md) |
+| Skill entry points | [Codex](skills/paper-figure/SKILL.md) · [Claude](ports/claude/paper-figure/SKILL.md) · [Antigravity](ports/antigravity/plugin/skills/paper-figure/SKILL.md) |
 | Authoring and runtime | [Codex](skills/paper-figure/references/authoring.md) · [Claude](ports/claude/paper-figure/references/authoring.md) |
 | Claude installation | [Setup guide](ports/claude/paper-figure/references/claude-environment.md) · [한국어 설치 안내](ports/claude/INSTALL.txt) |
-| Antigravity installation | [Setup guide](ports/antigravity/plugin/skills/paper-figure/references/antigravity-environment.md) · [한국어 설치 안내](ports/antigravity/INSTALL.txt) |
+| Antigravity installation | [Plugin overview](ports/antigravity/plugin/README.md) · [Setup guide](ports/antigravity/plugin/skills/paper-figure/references/antigravity-environment.md) · [한국어 설치 안내](ports/antigravity/INSTALL.txt) |
 | Images and pictograms | [Asset roles and generation](skills/paper-figure/references/visual-assets.md) |
 | Mathematical notation | [Editable typography and rendered checks](skills/paper-figure/references/math-typography.md) |
 | Scientific relationships | [Endpoints, sets and identity across views](skills/paper-figure/references/relationship-review.md) |
@@ -297,7 +308,7 @@ When requested, the skill provides a [blind-review protocol](skills/paper-figure
 ```text
 skills/paper-figure/        Codex skill, reference studies and color books
 ports/claude/paper-figure/  Claude skill and public authoring engine
-ports/antigravity/plugin/  Antigravity CLI plugin with the synced portable skill
+ports/antigravity/plugin/  Antigravity plugin (CLI, App & IDE) with logo, README and synced portable skill
 scripts/                   Packaging and repository badge utilities
 tests/                    Engine and preservation checks
 docs/                     Design notes and validation records

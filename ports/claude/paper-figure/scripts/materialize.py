@@ -2,11 +2,50 @@
 """Finalize newly generated candidates only: native paths, attached connectors,
 picture fitting and groups. Never apply a generation manifest to a user's deck.
 """
-import argparse, copy, io, json, posixpath, tempfile
+import argparse, copy, hashlib, io, json, posixpath, tempfile
 from pathlib import Path
 from PIL import Image
 from lxml import etree as E
 import pptx as P
+
+def deduplicate_media(parts):
+    """Share byte-identical media payloads without merging native picture objects."""
+    canonical, redirects = {}, {}
+    for name, data in parts.items():
+        if not name.startswith('ppt/media/') or name.endswith('/'):
+            continue
+        identity = (Path(name).suffix.lower(), hashlib.sha256(data).hexdigest())
+        first = canonical.setdefault(identity, name)
+        if first != name and parts[first] == data:
+            redirects[name] = first
+    if not redirects:
+        return
+    for name, data in list(parts.items()):
+        if not name.endswith('.rels'):
+            continue
+        tree = P.xml(data)
+        owner_dir = posixpath.dirname(posixpath.dirname(name))
+        changed = False
+        for rel in tree:
+            if rel.get('TargetMode') == 'External':
+                continue
+            target = rel.get('Target', '')
+            resolved = posixpath.normpath(posixpath.join(owner_dir, target)).lstrip('/')
+            if resolved in redirects:
+                rel.set('Target', posixpath.relpath(redirects[resolved], owner_dir or '.'))
+                changed = True
+        if changed:
+            parts[name] = P.serial(tree)
+    types = P.xml(parts['[Content_Types].xml'])
+    removed = False
+    for entry in list(types):
+        if entry.get('PartName', '').lstrip('/') in redirects:
+            types.remove(entry)
+            removed = True
+    if removed:
+        parts['[Content_Types].xml'] = P.serial(types)
+    for redundant in redirects:
+        parts.pop(redundant, None)
 
 def custom_geometry(pr, item):
     for child in list(pr):
@@ -51,9 +90,15 @@ def materialize(source,destination,manifest):
     if len(P.slides(parts))!=len(manifest['slides']):raise ValueError('Slide count mismatch')
     for part,spec in zip(P.slides(parts),manifest['slides']):
         root=P.xml(parts[part])
+        for sp in root.findall('.//p:sp',P.NS):
+            ln=sp.find('p:spPr/a:ln',P.NS)
+            if ln is not None and not len(ln) and not ln.attrib:
+                ln.set('w','0');P.sub(ln,'a:noFill')
         for item in spec.get('paths',[]):
             obj=P.lookup(root,item['name']);pr=obj.find('p:spPr',P.NS)
             if item['kind']=='connector':
+                for child in list(pr):
+                    if child.tag in (P.q('a:noFill'),P.q('a:solidFill')):pr.remove(child)
                 connector=E.Element(P.q('p:cxnSp'));nv=P.sub(connector,'p:nvCxnSpPr');nv.append(copy.deepcopy(P.props(obj)))
                 P.sub(nv,'p:cNvCxnSpPr');P.sub(nv,'p:nvPr');connector.append(pr)
                 obj.getparent().replace(obj,connector);obj=connector
@@ -72,9 +117,11 @@ def materialize(source,destination,manifest):
                 ln.set('cap','rnd')
                 for child in list(ln):
                     if child.tag in (P.q('a:round'),P.q('a:bevel'),P.q('a:miter')):ln.remove(child)
-                P.sub(ln,'a:round')
+                end_index=next((i for i,e in enumerate(ln) if e.tag in (P.q('a:headEnd'),P.q('a:tailEnd'),P.q('a:extLst'))),len(ln))
+                ln.insert(end_index,E.Element(P.q('a:round')))
         if spec.get('images'):fit_images(root,parts,part,spec)
         parts[part]=P.serial(root)
+    deduplicate_media(parts)
     with tempfile.TemporaryDirectory(prefix='figure-native-',dir=Path(destination).resolve().parent) as td:
         intermediate=Path(td)/'native.pptx';P.save(parts,intermediate)
         P.prepare(intermediate,destination,manifest)
@@ -82,4 +129,4 @@ def materialize(source,destination,manifest):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source');parser.add_argument('output');parser.add_argument('--manifest',required=True)
-    args=parser.parse_args();materialize(args.source,args.output,json.loads(Path(args.manifest).read_text()))
+    args=parser.parse_args();materialize(args.source,args.output,json.loads(Path(args.manifest).read_text(encoding='utf8')))

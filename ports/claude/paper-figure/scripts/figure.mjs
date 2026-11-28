@@ -6,19 +6,32 @@ import {pptxgen,python} from './runtime.mjs';
 const here=path.dirname(fileURLToPath(import.meta.url));
 export const palette={ink:'#233947',muted:'#526572',blue:'#E4EEF7',blueLine:'#436D91',green:'#E2F0E9',greenLine:'#427462',orange:'#FAECD7',orangeLine:'#A36E26',purple:'#EEE7F6',purpleLine:'#785896',gray:'#F1F3F5',grayLine:'#84929C',white:'#FFFFFF'};
 const color=v=>{if(!/^#?[0-9a-f]{6}$/i.test(v))throw new Error(`Use a six-digit RGB color: ${v}`);return v.replace('#','');};
-const fill=v=>v==='none'?{color:'FFFFFF',transparency:100}:{color:color(v)};
-const line=o=>o.stroke==='none'||o.strokeWidth===0?{color:'FFFFFF',transparency:100,width:0}:{color:color(o.stroke),width:o.strokeWidth*.75,...(o.dashed?{dashType:'dash'}:{})};
+const fill=v=>v==='none'?undefined:{color:color(v)};
+const line=o=>o.stroke==='none'||o.strokeWidth===0?undefined:{color:color(o.stroke),width:o.strokeWidth*.75,...(o.dashed?{dashType:'dash'}:{})};
 const pos=b=>({x:b[0]/96,y:b[1]/96,w:b[2]/96,h:b[3]/96});
 const sidePoint=(b,s)=>({left:[b[0],b[1]+b[3]/2],right:[b[0]+b[2],b[1]+b[3]/2],top:[b[0]+b[2]/2,b[1]],bottom:[b[0]+b[2]/2,b[1]+b[3]]})[s];
 const sideVector={left:[-1,0],right:[1,0],top:[0,-1],bottom:[0,1]};
-function route(a,b,fromSide,toSide,kind) {
+function route(a,b,fromSide,toSide,kind,detour=24) {
   if(kind==='straight')return [a,b];
   if(kind!=='elbow')throw new Error(`Unsupported connector kind: ${kind}`);
+  if(fromSide===toSide) {
+    if(!Number.isFinite(detour)||detour<=0)throw new Error('Elbow detour must be a finite positive distance');
+    if(a[0]===b[0]&&a[1]===b[1])throw new Error('Zero-length connector');
+    if(fromSide==='top'){const y=Math.min(a[1],b[1])-detour;return [a,[a[0],y],[b[0],y],b];}
+    if(fromSide==='bottom'){const y=Math.max(a[1],b[1])+detour;return [a,[a[0],y],[b[0],y],b];}
+    if(fromSide==='left'){const x=Math.min(a[0],b[0])-detour;return [a,[x,a[1]],[x,b[1]],b];}
+    const x=Math.max(a[0],b[0])+detour;return [a,[x,a[1]],[x,b[1]],b];
+  }
   const v=sideVector[fromSide],z=sideVector[toSide],dx=b[0]-a[0],dy=b[1]-a[1];
-  if(v[0]*dx+v[1]*dy<=0||z[0]*(-dx)+z[1]*(-dy)<=0)throw new Error('Elbow requires facing sides and a monotone route. Use visible intermediate ports or native PowerPoint for return paths.');
+  if(v[0]*dx+v[1]*dy<=0||z[0]*(-dx)+z[1]*(-dy)<=0)throw new Error('Elbow requires facing sides and a monotone route, or matching sides for a U-shaped bypass. Use visible intermediate ports or native PowerPoint for complex return paths.');
   if(v[0]&&z[0])return [a,[(a[0]+b[0])/2,a[1]],[(a[0]+b[0])/2,b[1]],b];
   if(v[1]&&z[1])return [a,[a[0],(a[1]+b[1])/2],[b[0],(a[1]+b[1])/2],b];
   return [a,v[0]?[b[0],a[1]]:[a[0],b[1]],b];
+}
+function webpToPng(bytes) {
+  const conv=spawnSync(python,['-c','import io,sys; from PIL import Image; im=Image.open(io.BytesIO(sys.stdin.buffer.read())); out=io.BytesIO(); im.save(out,format="PNG"); sys.stdout.buffer.write(out.getvalue())'],{input:bytes});
+  if(conv.status!==0)throw new Error(`Failed to convert WebP image via Pillow: ${conv.error?.message||conv.stderr?.toString('utf8')||'unknown error'}`);
+  return Buffer.from(conv.stdout);
 }
 
 /** Native PowerPoint drawing helper. Coordinates and font sizes are CSS px at 96 dpi. */
@@ -46,7 +59,7 @@ export class Figure {
   image(id,bytes,x,y,w,h,{alt=id,crop,contentType='image/png',fit='contain'}={}) {
     if(!['contain','cover','stretch'].includes(fit))throw new Error(`Unsupported picture fit: ${fit}`);
     if(crop&&(!['left','top','right','bottom'].every(k=>Number.isFinite(crop[k])&&crop[k]>=0&&crop[k]<1)||crop.left+crop.right>=1||crop.top+crop.bottom>=1))throw new Error(`Invalid image crop: ${id}`);
-    if(!['image/png','image/jpeg'].includes(contentType))throw new Error('Use PNG or JPEG picture assets');
+    if(!['image/png','image/jpeg','image/webp'].includes(contentType))throw new Error('Use PNG, JPEG or WebP picture assets');
     const im=this.register(id,{kind:'image',bounds:[x,y,w,h],bytes:Buffer.from(bytes),alt,crop,contentType,fit});
     this.images.push({name:id,alt,bounds:[x,y,w,h],fit,...(crop?{crop}:{})});return im;
   }
@@ -58,8 +71,8 @@ export class Figure {
     const ids=labels.map((t,i)=>{const n=`${id}.${i}`;this.add(n,t,x+i*(cell+gap),y,cell,cell,{fill:masked.includes(i)?palette.gray:fill,stroke:masked.includes(i)?palette.grayLine:stroke,size,pad:0});return n;});
     this.group(id,ids);return ids;
   }
-  matrix(id,rows,x,y,{cell=24,gap=2,highlight=(r,c)=>r===c,size=12}={}) {
-    const ids=[];rows.forEach((row,r)=>row.forEach((t,c)=>{const n=`${id}.${r}.${c}`;this.add(n,String(t),x+c*(cell+gap),y+r*(cell+gap),cell,cell,{fill:highlight(r,c)?palette.blue:palette.gray,stroke:'none',strokeWidth:0,size,pad:0});ids.push(n);}));this.group(id,ids);return ids;
+  matrix(id,rows,x,y,{cell=24,gap=2,highlight=(r,c)=>r===c,fill=palette.blue,mutedFill=palette.gray,stroke='none',strokeWidth=0,color=palette.ink,size=12}={}) {
+    const ids=[];rows.forEach((row,r)=>row.forEach((t,c)=>{const n=`${id}.${r}.${c}`;this.add(n,String(t),x+c*(cell+gap),y+r*(cell+gap),cell,cell,{fill:highlight(r,c)?fill:mutedFill,stroke,strokeWidth,color,size,pad:0});ids.push(n);}));this.group(id,ids);return ids;
   }
   group(id,children) {
     if(!id||this.objects.has(id)||this.groups.some(g=>g.name===id))throw new Error(`Duplicate group: ${id}`);
@@ -67,12 +80,12 @@ export class Figure {
     if(this.groups.some(g=>g.children.some(n=>children.includes(n))))throw new Error('Overlapping groups are unsupported');
     this.groups.push({name:id,children});
   }
-  connect(id,from,to,{fromSide='right',toSide='left',kind='straight',color=palette.ink,width=2.6,dashed=false,arrowWidth='med',arrowLength='med'}={}) {
+  connect(id,from,to,{fromSide='right',toSide='left',kind='straight',detour=24,color=palette.ink,width=2.6,dashed=false,arrowWidth='med',arrowLength='med'}={}) {
     if(!sideVector[fromSide]||!sideVector[toSide])throw new Error('Unknown connector side');
     if(!Number.isFinite(width)||width<=0||!['sm','med','lg'].includes(arrowWidth)||!['sm','med','lg'].includes(arrowLength))throw new Error(`Invalid connector styling: ${id}`);
     const a=this.objects.get(from),b=this.objects.get(to);
     if(!a||!b||[a,b].some(o=>o.kind!=='shape'||!['rect','roundRect','textbox'].includes(o.geometry)))throw new Error('Connector endpoints must be existing native rectangles');
-    const points=route(sidePoint(a.bounds,fromSide),sidePoint(b.bounds,toSide),fromSide,toSide,kind);
+    const points=route(sidePoint(a.bounds,fromSide),sidePoint(b.bounds,toSide),fromSide,toSide,kind,detour);
     if(points[0].every((v,i)=>v===points.at(-1)[i]))throw new Error('Zero-length connector');
     const sh=this.path(id,points,{color,width,dashed});sh.kind='connector';sh.connectorKind=kind;
     this.edges.push({name:id,from,to,fromSide,toSide,kind,arrowWidth,arrowLength});return sh;
@@ -86,14 +99,21 @@ export class Figure {
     const slide=pptx.addSlide();slide.background={color:'FFFFFF'};slide.addNotes(`${this.title}\n${this.notes}`);
     for(const [id,o] of this.objects){
       if(o.kind==='image'){
-        slide.addImage({...pos(o.bounds),data:`data:${o.contentType};base64,${o.bytes.toString('base64')}`,objectName:id,altText:o.alt});continue;
+        const isWebp=o.contentType==='image/webp';
+        const dataBytes=isWebp?webpToPng(o.bytes):o.bytes;
+        const mime=isWebp?'image/png':o.contentType;
+        slide.addImage({...pos(o.bounds),data:`data:${mime};base64,${dataBytes.toString('base64')}`,objectName:id,altText:o.alt});continue;
       }
       const geometry=o.geometry==='textbox'?'rect':o.geometry||'rect';
       if(!pptx.ShapeType[geometry])throw new Error(`Unsupported native shape: ${geometry}`);
-      const options={...pos(o.bounds),objectName:id,fill:fill(o.fill),line:line(o)};
+      const options={...pos(o.bounds),objectName:id};
+      const fopt=fill(o.fill),lopt=line(o);
+      if(fopt)options.fill=fopt;
+      if(lopt)options.line=lopt;
       if(o.text){
         const t=o.text.style,p=t.insets||{};
-        slide.addText(o.text.value,{...options,shape:pptx.ShapeType[geometry],fontFace:t.typeface||this.font,fontSize:(t.fontSize??14)*.75,color:color(t.color||palette.ink),bold:!!t.bold,italic:!!t.italic,align:t.alignment||'center',valign:t.verticalAlignment==='middle'?'mid':t.verticalAlignment||'mid',margin:[p.top??2,p.right??5,p.bottom??2,p.left??5].map(v=>v*.75),wrap:t.wrap!=='none',breakLine:false,paraSpaceAfterPt:0,charSpacing:0});
+        // PptxGenJS maps margin array indices as [left, right, bottom, top] -> lIns, rIns, bIns, tIns.
+        slide.addText(o.text.value,{...options,shape:pptx.ShapeType[geometry],fontFace:t.typeface||this.font,fontSize:(t.fontSize??14)*.75,color:color(t.color||palette.ink),bold:!!t.bold,italic:!!t.italic,align:t.alignment||'center',valign:t.verticalAlignment==='middle'?'mid':t.verticalAlignment||'mid',margin:[p.left??5,p.right??5,p.bottom??2,p.top??2].map(v=>v*.75),wrap:t.wrap!=='none',breakLine:false,paraSpaceAfterPt:0,charSpacing:0});
       }else slide.addShape(pptx.ShapeType[geometry],options);
     }
     await fs.mkdir(path.dirname(file),{recursive:true});

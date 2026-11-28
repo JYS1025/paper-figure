@@ -1,5 +1,5 @@
 Paper Figure — Claude용 설치·사용 안내
-2026-10-01
+2026-11-28 (v1.3.0)
 
 1. 같은 제작 절차
 
@@ -45,7 +45,7 @@ ZIP 내부는 paper-figure/SKILL.md 및 하위 자료 구조입니다. ZIP을 �
 
 이미 있는 패키지를 우선 사용합니다. 필요한 구성은 Node.js 20+, PptxGenJS, Python 3.10+, lxml, Pillow, pdfplumber입니다. 저장된 PPTX의 미리보기에는 LibreOffice/Poppler 또는 해당 환경의 검증된 PPTX 렌더러가 필요합니다.
 
-스킬 폴더에서 node scripts/preflight.mjs로 로컬 의존성을 확인할 수 있습니다. 기본 점검은 제작 의존성만 확인하며 이미지 자격 증명을 조회하거나 외부 서비스를 호출하지 않습니다. 설치가 필요하고 허용된 환경이라면 package.json과 requirements.txt를 사용합니다. 상세 지침과 렌더링 래퍼 설정은 references/claude-environment.md에 있습니다.
+스킬 폴더에서 node scripts/preflight.mjs로 로컬 의존성을 확인할 수 있습니다. 기본 점검은 제작 의존성만 확인하며 이미지 자격 증명을 조회하거나 외부 서비스를 호출하지 않습니다. 스킬 폴더 안에 .venv를 만들면 FIGURE_PYTHON을 매번 지정하지 않아도 자동 탐지합니다. 설치가 필요하고 허용된 환경이라면 package.json과 requirements.txt를 사용합니다. 상세 지침과 렌더링 래퍼 설정은 references/claude-environment.md에, 새 출력의 오프라인 XSD 검증 및 기존 파일 복구(pptx.py normalize/validate) 안내는 references/pptx-compatibility.md에 있습니다.
 
 Claude API의 네트워크 제한 컨테이너에서는 의존성 설치가 불가능할 수 있습니다. 이 배포본을 그 환경에서 실행 검증한 것은 아닙니다.
 
