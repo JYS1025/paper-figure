@@ -274,7 +274,55 @@ def prepare(source,destination,manifest):
         raise ValueError('Generated package failed XSD validation: '+json.dumps(details,ensure_ascii=False))
     save(parts,destination,canonical=True)
 
-def inspect(file,contract=None):
+def slide_typography(objects,slide_width_px,pub_width_mm=None,min_body_pt=7.5,min_script_pt=6.0):
+    physical_mm=slide_width_px*25.4/96.0
+    pub_mm=physical_mm if pub_width_mm is None else pub_width_mm
+    if isinstance(pub_mm,bool) or not isinstance(pub_mm,(int,float)) or not math.isfinite(pub_mm) or pub_mm<=0:
+        raise ValueError(f'Invalid publicationWidthMm: {pub_width_mm}')
+    scale=pub_mm/physical_mm
+    fonts=set();printed_pts=[];body_pts=[];bold_runs=0;total_runs=0;text_shapes=0;small_objects=[];warnings=[]
+    for s in objects:
+        if s.tag!=q('p:sp'):continue
+        obj_name=name(s);shape_has_text=False
+        for p in s.findall('p:txBody/a:p',NS):
+            def_rpr=p.find('a:pPr/a:defRPr',NS)
+            for r in p.findall('a:r',NS):
+                raw_text=''.join(r.xpath('./a:t/text()',namespaces=NS))
+                if not raw_text.strip():continue
+                shape_has_text=True;total_runs+=1
+                rpr=r.find('a:rPr',NS)
+                sz_attr=(rpr.get('sz') if rpr is not None and rpr.get('sz') is not None else (def_rpr.get('sz') if def_rpr is not None else None))
+                bold_attr=(rpr.get('b') if rpr is not None and rpr.get('b') is not None else (def_rpr.get('b') if def_rpr is not None else None))
+                base_attr=(rpr.get('baseline') if rpr is not None and rpr.get('baseline') is not None else (def_rpr.get('baseline') if def_rpr is not None else None))
+                latin=(rpr.find('a:latin',NS) if rpr is not None else None)
+                if latin is None and def_rpr is not None:latin=def_rpr.find('a:latin',NS)
+                if latin is not None and latin.get('typeface'):fonts.add(latin.get('typeface'))
+                if bold_attr in ('1','true'):bold_runs+=1
+                if sz_attr is None:continue
+                declared_pt=int(sz_attr)/100.0
+                printed_pt=round(declared_pt*scale,2)
+                baseline=int(base_attr) if base_attr is not None else 0
+                sample=raw_text.strip().replace('\n',' ')[:24]
+                if baseline!=0:
+                    eff_pt=round(printed_pt*0.65,2)
+                    printed_pts.append(eff_pt)
+                    if eff_pt<min_script_pt:
+                        small_objects.append({'name':obj_name,'text':sample,'declaredPt':declared_pt,'effectivePrintedPt':eff_pt,'script':True})
+                        warnings.append(f'small printed script (~{eff_pt:.1f}pt effective < {min_script_pt:.1f}pt at {pub_mm:.1f}mm; avoid pre-shrinking baseline scripts): {obj_name} ({sample!r})')
+                else:
+                    printed_pts.append(printed_pt);body_pts.append(printed_pt)
+                    if printed_pt<min_body_pt:
+                        small_objects.append({'name':obj_name,'text':sample,'declaredPt':declared_pt,'printedPt':printed_pt,'script':False})
+                        warnings.append(f'small printed text ({printed_pt:.1f}pt < {min_body_pt:.1f}pt at {pub_mm:.1f}mm): {obj_name} ({sample!r})')
+        if shape_has_text:text_shapes+=1
+    if text_shapes>=4 and bold_runs==0 and body_pts and (max(body_pts)-min(body_pts))<1.5:
+        warnings.append(f'flat typography hierarchy: {text_shapes} text shapes have no bold emphasis and narrow size range ({min(body_pts):.1f}-{max(body_pts):.1f}pt at {pub_mm:.1f}mm); bold primary module/stage titles')
+    summary={'publicationWidthMm':round(pub_mm,2),'scaleFactor':round(scale,4),'fonts':sorted(fonts),
+        'printedPtRange':[min(printed_pts),max(printed_pts)] if printed_pts else None,
+        'boldRuns':bold_runs,'totalRuns':total_runs,'smallTextObjects':small_objects}
+    return summary,warnings
+
+def inspect(file,contract=None,pub_width_mm=None):
     parts=load(file);pres=xml(parts['ppt/presentation.xml']);size=pres.find('p:sldSz',NS)
     result={'file':str(Path(file).resolve()),'sha256':sha(Path(file).read_bytes()),'sizePx':[int(size.get(k))/EMU for k in ['cx','cy']],'slides':[],'errors':[],'warnings':[]}
     try:
@@ -284,6 +332,9 @@ def inspect(file,contract=None):
     except ValueError as error:result['errors'].append('ppt/presentation.xml: '+str(error))
     contracts=(contract or {}).get('slides',[]);ordered=slides(parts)
     if contract and len(contracts)!=len(ordered): result['errors'].append('contract slide count mismatch')
+    effective_pub_mm=pub_width_mm if pub_width_mm is not None else (contract or {}).get('publicationWidthMm')
+    min_body_pt=(contract or {}).get('minBodyPt',7.5)
+    min_script_pt=(contract or {}).get('minScriptPt',6.0)
     for i,part in enumerate(ordered):
         root=xml(parts[part]);objects=shapes(root);records=[node_record(s) for s in objects]
         ids={ident(s):s for s in objects}; names=[name(s) for s in objects]
@@ -325,7 +376,9 @@ def inspect(file,contract=None):
                 if c.get('exactImages',False):
                     for n in set(actual_images)-set(expected_images):errs.append(f'unexpected picture asset: {n}')
                     if len(actual_images)!=len(expected_images):errs.append('picture asset count mismatch')
-        result['slides'].append({'slide':i+1,'part':part,'objects':records,'edges':edges,'counts':{k:sum(r['kind']==k for r in records) for k in ['sp','cxnSp','grpSp','pic','graphicFrame']},'errors':errs,'warnings':warn})
+        typo,typo_warn=slide_typography(objects,result['sizePx'][0],effective_pub_mm,min_body_pt,min_script_pt)
+        warn.extend(typo_warn)
+        result['slides'].append({'slide':i+1,'part':part,'objects':records,'edges':edges,'counts':{k:sum(r['kind']==k for r in records) for k in ['sp','cxnSp','grpSp','pic','graphicFrame']},'typography':typo,'errors':errs,'warnings':warn})
         result['errors'] += [f'slide {i+1}: {e}' for e in errs];result['warnings'] += [f'slide {i+1}: {e}' for e in warn]
     result['passed']=not result['errors'];return result
 
@@ -422,7 +475,7 @@ def patch(source,destination,plan):
 def main():
     p=argparse.ArgumentParser(description=__doc__);subs=p.add_subparsers(dest='cmd',required=True)
     a=subs.add_parser('prepare');a.add_argument('source');a.add_argument('output');a.add_argument('--manifest',required=True)
-    a=subs.add_parser('inspect');a.add_argument('source');a.add_argument('--contract');a.add_argument('--output')
+    a=subs.add_parser('inspect');a.add_argument('source');a.add_argument('--contract');a.add_argument('--pub-width-mm',type=float);a.add_argument('--output')
     a=subs.add_parser('validate');a.add_argument('source');a.add_argument('--output')
     a=subs.add_parser('normalize');a.add_argument('source');a.add_argument('output');a.add_argument('--receipt')
     a=subs.add_parser('patch');a.add_argument('source');a.add_argument('output');a.add_argument('--plan',required=True);a.add_argument('--receipt')
@@ -432,7 +485,7 @@ def main():
     protected=[args.source,getattr(args,'contract',None),getattr(args,'plan',None)]
     if args.cmd in ('patch','normalize'):protected.append(args.output)
     with report_output(dest,protected) as report:
-        if args.cmd=='inspect':r=inspect(args.source,json.loads(Path(args.contract).read_text(encoding='utf8')) if args.contract else None)
+        if args.cmd=='inspect':r=inspect(args.source,json.loads(Path(args.contract).read_text(encoding='utf8')) if args.contract else None,pub_width_mm=args.pub_width_mm)
         elif args.cmd=='validate':r=validate(args.source)
         elif args.cmd=='normalize':r=normalize(args.source,args.output)
         else:r=patch(args.source,args.output,json.loads(Path(args.plan).read_text(encoding='utf8')))

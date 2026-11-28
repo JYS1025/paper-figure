@@ -26,7 +26,7 @@ This runs the simple structural baseline from either a CLI-installed or extracte
 
 For a new figure or substantial composition redesign, complete [the full image-model draft and transfer plan](image-first.md) before using this engine to author the PPTX. The helpers and example builders implement native reconstruction; they do not generate, inspect or enforce that earlier stage. Running an example builder alone is not the complete production workflow.
 
-The engine is a small JS helper, not a layout language. Import `Figure` and `palette` from `scripts/figure.mjs`. Use CSS px at 96dpi: 1 px = 0.75 pt; 96 px = 25.4 mm. For a target width W mm use `W*96/25.4` px. A 672px canvas is 177.8mm wide; 12px text is 9pt at that size. Shrinking that whole figure to 88.9mm also halves the text. Do not assume a slide that looks readable when zoomed in will fit a single column.
+The engine is a small JS helper, not a layout language. Import `Figure` and `palette` from `scripts/figure.mjs`. Use CSS px at 96dpi: 1 px = 0.75 pt; 96 px = 25.4 mm. For a target width W mm use `W*96/25.4` px (e.g., `672 px` = `177.8 mm` two-column, `336 px` = `88.9 mm` single-column). When authoring on a wider canvas than the final print width, pass `publicationWidthMm` to `new Figure({width, height, publicationWidthMm})` and call `f.pt(targetPt)` so font sizes automatically scale to stay readable at paper scale. Do not assume a slide that looks readable when zoomed in will fit a single column.
 
 ## Choose colors explicitly
 
@@ -66,14 +66,15 @@ This writes an editable candidate. Apply the installed Presentations finalizer, 
 
 | Helper | Purpose and author control |
 |---|---|
-| `module(id,text,x,y,w,h,opts)` | Rectangular native shape with native text. Choose dimensions, fill, stroke, size, bold, padding. |
-| `label(id,text,x,y,w,h,opts)` | Native textbox; choose alignment and deliberate line breaks. |
+| `pt(targetPt)` | Converts a desired printed point size at `publicationWidthMm` to CSS px on the current canvas. |
+| `module(id,text,x,y,w,h,opts)` | Rectangular native shape with native text (defaults: `bold: true`, `size: pt(10.5)`, `strokeWidth: 1.25`). Override `bold: false`, dimensions, fill, stroke, size, padding as needed. |
+| `label(id,text,x,y,w,h,opts)` | Native textbox (default `size: pt(9.5)`); choose alignment and deliberate line breaks. |
 | `add(...)` | Lower-level native geometry; `valign` controls text position inside a representation's boundary. |
 | `path(id,points,opts)` | Editable native custom path for curves, contours, dividers or feature geometry. These are not attached semantic connectors. |
 | `image(id,bytes,x,y,w,h,opts)` | Independent picture object for a source sample or generated illustrative asset/icon; optional normalized `crop`. Preserve alpha/aspect ratio. Keep explanation objects native. Do not use pictures as connector endpoints. |
-| `panel(id,title,x,y,w,h,opts)` | Native enclosure and label; the enclosure is not an editing group. |
-| `tokens(id,labels,x,y,opts)` | Individually editable cells grouped together; states can be masked with `masked:[indices]`. |
-| `matrix(id,rows,x,y,opts)` | Individually editable native cells; the author chooses highlight semantics. Not a statistical heatmap engine. |
+| `panel(id,title,x,y,w,h,opts)` | Native enclosure and bold title (default `titleSize: pt(11.5)`, `strokeWidth: 1`); the enclosure is not an editing group. |
+| `tokens(id,labels,x,y,opts)` | Individually editable cells grouped together (default `size: pt(9.5)`, optional `bold`); states can be masked with `masked:[indices]`. |
+| `matrix(id,rows,x,y,opts)` | Individually editable native cells (default `size: pt(9.5)`, optional `bold`, `fill`, `mutedFill`, `stroke`, `strokeWidth`, `color`). Not a statistical heatmap engine. |
 | `group(id,children)` | One level of disjoint native PPT groups; the original child text remains editable. |
 | `connect(id,from,to,opts)` | Native connector attached to rectangular endpoints. Choose sides, kind, color, `width` in px, dash, `arrowWidth` and `arrowLength` (`sm`, `med`, `lg`). Default: 2.6 px, medium triangle, round cap/join. Override by visual role. |
 

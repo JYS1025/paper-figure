@@ -44,6 +44,23 @@ Choose the shaft, arrowhead width/length, color, dash and join together. A thick
 
 Thickness alone cannot fix a generic composition. Evaluate it alongside module proportions, semantic detail, spacing and typography. To isolate its effect, compare the same saved figure before and after restyling its connectors.
 
+## Typography hierarchy and paper-scale readability
+
+Thin, uniform, undersized labels make an editable figure look generic or auto-generated once reduced to journal column width. Design typography at the **printed** width, not the zoomed-in PowerPoint viewport:
+
+- **Match canvas width to publication width (or scale fonts deliberately):** Default `672 px` equals `177.8 mm` (full two-column width, `1 px = 0.75 pt`, 1:1 with print). For a single-column figure (`88.9 mm`), use `336 px` or pass `publicationWidthMm: 88.9` to `new Figure(...)` and size text with `f.pt(targetPt)` so shrinking never leaves 5–6 pt labels.
+- **Use a deliberate weight and size ladder (printed `pt` at target width):**
+  - **Panel / stage headers:** `10.5–12 pt` **Bold** (`panel()` defaults to `11.5 pt` bold).
+  - **Primary module / component titles:** `9.5–11 pt` **Bold** or **SemiBold** (`module()` defaults to `10.5 pt` bold with a `1.25 px` border).
+  - **Subtitles, dimensions, edge annotations, secondary labels:** `8.5–9.5 pt` Regular/Medium in readable muted ink (never faint light gray).
+  - **Token / matrix cells:** `8.5–9.5 pt` (`tokens()`/`matrix()` default to `9.5 pt`); widen cells before shrinking text below `7.5 pt`.
+  - **Smallest essential subscript / superscript:** `≥ 6.5–7 pt` effective printed size; do not pre-shrink a run that also uses automatic sub/superscript baseline.
+- **Avoid the "thin / AI-generated diagram" look:**
+  - Never leave an entire figure in uniform Regular weight at one font size; separate primary headings/modules from annotations through clear weight and size contrast.
+  - Use crisp print-grade ink (`#1B2A38`–`#111827` on light fills, `#FFFFFF` on dark fills) and generous box breathing room rather than cramming long descriptions into shrinking text.
+  - Avoid ultra-light or thin display weights (`Thin`, `UltraLight`, `Hairline`), and check what font the actual renderer uses instead of accepting silent fallback metrics uninspected.
+- **Verify automatically before visual review:** Run `scripts/pptx.py inspect --pub-width-mm <target-mm>` and resolve `small printed text`, `small printed script`, or `flat typography hierarchy` warnings before finalizing the render.
+
 ## Make relationships traceable without reading every label
 
 Use [relationship planning and review](relationship-review.md) to define the unit represented by each mark, visible edge endpoints, collection scope and identity across views before arranging the diagram. This addresses the observed endpoint and correspondence gaps that persisted after the arrows were thicker. A simple overview can be adequate, and a generated figure can be comparable to a published one. Add only the detail that resolves a demonstrated explanatory gap; keep successful regions.
