@@ -6,9 +6,16 @@ flags, since a separate visible bracket/image may correctly delimit a proxy.
 Unsupported transforms and inherited boundary styles are reported explicitly.
 """
 import argparse
+import importlib.util
 import json
 from pathlib import Path
-import pptx as P
+try:
+    import pptx as P
+except ImportError:
+    P = None
+if not hasattr(P, 'load'):
+    _spec = importlib.util.spec_from_file_location('_paper_figure_pptx', Path(__file__).with_name('pptx.py'))
+    P = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(P)
 
 PRESETS={'straightConnector1','bentConnector2','bentConnector3','bentConnector4','bentConnector5'}
 
@@ -29,7 +36,7 @@ def paint_state(parent):
     solid=parent.find('a:solidFill',P.NS)
     if solid is not None:
         alpha=solid.find('.//a:alpha',P.NS)
-        return 'transparent' if alpha is not None and alpha.get('val')=='0' else 'visible'
+        return 'transparent' if alpha is not None and alpha.get('val') in ('0','0%') else 'visible'
     # Non-solid paint needs visual inspection rather than an opacity guess.
     return 'unspecified'
 
@@ -117,7 +124,7 @@ def main():
     text=json.dumps(result,ensure_ascii=False,indent=2)+'\n'
     if args.output:
         # Never overwrite a deck, an existing diagnostic, or any other file.
-        with Path(args.output).open('x') as stream:stream.write(text)
+        with Path(args.output).open('x',encoding='utf8') as stream:stream.write(text)
     else:print(text,end='')
 
 if __name__=='__main__':

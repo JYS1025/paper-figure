@@ -1,14 +1,14 @@
 # Image workflow for this task
 
-For a new figure or substantial redesign, use Antigravity's callable built-in `generate_image` by default when available. Use the host's account access and quota; do not present an image-provider menu or require external credentials. The tool must actually be exposed in the current session: documentation or local dependency checks do not establish tool/account access.
+For a new figure or substantial redesign, use Antigravity's callable built-in image capability by default when available: the direct `generate_image` tool in Antigravity CLI, or the built-in `image-generator` subagent (`invoke_subagent` with `TypeName: "image-generator"`) in Antigravity App/IDE. Use the host's account access and quota; do not present an image-provider menu or require external credentials. The tool or subagent must actually be exposed in the current session: documentation or local dependency checks do not establish tool/account access.
 
 An existing user-selected route persists within the task. “No separate API key” still permits built-in image generation; an explicit request for no image generation selects direct native authoring. Local PPTX edits and supplied-image reconstruction need no new draft or onboarding.
 
 ## Built-in image generation
 
-Resolve the actual tool and schema. Save the complete composition prompt and returned image, inspect it before authoring, and follow [image-first.md](image-first.md). Preserve transfer decisions and compare the draft with the saved-PPTX render. Generate needed pictorial assets separately. Record the actual tool and returned model information without inferring it from the chat model or fabricating another client's receipt.
+Resolve the actual tool or subagent exposed in the current session (`generate_image` or `image-generator` subagent) and follow its real schema. Save the complete composition prompt and returned image, inspect it before authoring (for example via `read_file` on the saved image), and follow [image-first.md](image-first.md). Preserve transfer decisions and compare the draft with the saved-PPTX render. Generate needed pictorial assets separately. Record the actual tool/subagent name and any returned model information without inferring it from the chat model or fabricating another client's receipt.
 
-If the tool is absent or fails, report the specific limitation. Continue independent preparation; discuss a supported retry, supplied image, or direct native authoring when appropriate. Do not introduce an external API as an unsolicited fallback. Missing credentials for an unrequested integration are irrelevant to this route.
+If the built-in capability is absent or fails, report the specific limitation. Continue independent preparation; discuss a supported retry, supplied image, or direct native authoring when appropriate. Do not introduce an external API as an unsolicited fallback. Missing credentials for an unrequested integration are irrelevant to this route.
 
 ## Explicit integration request only
 

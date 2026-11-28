@@ -19,7 +19,7 @@ When an image provider was explicitly selected, resolve its actual tool or clien
 
 ## Dependencies without host-specific paths
 
-Prefer packages already present. `FIGURE_PYTHON` selects the Python executable. If Node libraries are installed in a shared directory, use that real directory as `NODE_PATH` before starting Node. Do not guess the path.
+Prefer packages already present. `FIGURE_PYTHON` selects the Python executable; when unset, `runtime.mjs` checks a skill-local `.venv` (`bin/python` or `Scripts/python.exe`) before falling back to `python3`. If Node libraries are installed in a shared directory, use that real directory as `NODE_PATH` before starting Node. Do not guess the path.
 
 When dependencies are absent and network/package installation is allowed, work in a writable copy of this skill directory. Use a local Node install and virtual environment:
 

@@ -181,10 +181,10 @@ def main():
         if output.resolve() in {Path(args.source).resolve(), Path(args.plan).resolve()} or output.exists():
             parser.error('Output must be a new file distinct from the PDF and plan')
     try:
-        result = audit(args.source, json.loads(Path(args.plan).read_text()))
+        result = audit(args.source, json.loads(Path(args.plan).read_text(encoding='utf8')))
         rendered = json.dumps(result, ensure_ascii=False, indent=2) + '\n'
         if args.output:
-            with Path(args.output).open('x') as stream:
+            with Path(args.output).open('x', encoding='utf8') as stream:
                 stream.write(rendered)
         else:
             print(rendered, end='')

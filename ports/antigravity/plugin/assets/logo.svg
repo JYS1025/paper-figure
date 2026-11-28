@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Paper Figure logo">
+  <defs>
+    <linearGradient id="bg" x1="14" y1="14" x2="114" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17344D"/>
+      <stop offset="100%" stop-color="#0F2336"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="#F8FAFC"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="#5EEAD4"/>
+    </marker>
+  </defs>
+  <!-- Square icon tile with ~11% outer margin for both light and dark themes -->
+  <rect x="14" y="14" width="100" height="100" rx="22" fill="url(#bg)" stroke="#64B5AC" stroke-width="3"/>
+  <!-- Top skip-connection elbow arrow -->
+  <path d="M 38 52 L 38 35 L 90 35 L 90 48" fill="none" stroke="#5EEAD4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowAccent)"/>
+  <!-- Main horizontal pipeline connectors -->
+  <line x1="48" y1="67" x2="55" y2="67" stroke="#F8FAFC" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <line x1="79" y1="67" x2="86" y2="67" stroke="#F8FAFC" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <!-- Editable diagram nodes -->
+  <rect x="26" y="54" width="22" height="26" rx="5" fill="#D5F1EC" stroke="#2D8A7E" stroke-width="2.4"/>
+  <rect x="57" y="52" width="22" height="30" rx="5" fill="#FDE6C4" stroke="#E08B2C" stroke-width="2.4"/>
+  <rect x="88" y="54" width="16" height="26" rx="5" fill="#DBEAFE" stroke="#4F86E8" stroke-width="2.4"/>
+  <!-- Subtle editable selection handles on center module -->
+  <rect x="54.5" y="49.5" width="5" height="5" rx="1" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.4"/>
+  <rect x="76.5" y="49.5" width="5" height="5" rx="1" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.4"/>
+  <rect x="54.5" y="79.5" width="5" height="5" rx="1" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.4"/>
+  <rect x="76.5" y="79.5" width="5" height="5" rx="1" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.4"/>
+  <!-- Bottom baseline caption bars representing native editable labels -->
+  <rect x="30" y="93" width="24" height="5" rx="2.5" fill="#94A3B8"/>
+  <rect x="59" y="93" width="39" height="5" rx="2.5" fill="#E2E8F0"/>
+</svg>

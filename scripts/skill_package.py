@@ -13,7 +13,7 @@ def skill_files(root):
             continue
         if file.name == 'gemini-api-key' or file.suffix in {'.pyc', '.pyo', '.pem', '.key'}:
             continue
-        if parts[0] in {'scripts', 'references', 'assets', 'examples'} or parts == ('SKILL.md',) or parts == ('package.json',) or parts == ('requirements.txt',):
+        if parts[0] in {'scripts', 'references', 'assets', 'examples'} or parts in {('SKILL.md',), ('LICENSE',), ('package.json',), ('requirements.txt',)}:
             files.append(file)
     return files
 
@@ -26,14 +26,14 @@ def validate_references(root, files):
     for file in files:
         targets = []
         if file.suffix == '.md':
-            for target in re.findall(r'\]\(([^)]+)\)', file.read_text()):
+            for target in re.findall(r'\]\(([^)]+)\)', file.read_text(encoding='utf8')):
                 target = target.split('#')[0]
                 if not target or '://' in target or target.startswith('mailto:'):
                     continue
                 targets.append((file.parent / target, target, 'markdownLinks'))
         elif file.suffix in {'.py', '.mjs'}:
             # Runtime error messages commonly point to skill-root-relative guides.
-            for target in re.findall(r'(?<![\w/])references/[\w./-]+\.md', file.read_text()):
+            for target in re.findall(r'(?<![\w/])references/[\w./-]+\.md', file.read_text(encoding='utf8')):
                 targets.append((root / target, target, 'scriptGuideReferences'))
         for resolved, target, kind in targets:
             if resolved.resolve() not in included:

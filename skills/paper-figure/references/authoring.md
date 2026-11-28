@@ -48,7 +48,7 @@ f.module('model', 'Model', 220, 90, 150, 70, {
 f.connect('encode', 'input', 'model', { color: book.neutral.connector });
 ```
 
-Apply the chosen styles to all relevant labels, tokens, matrices and paths as well as modules; helpers otherwise retain their older defaults. If a convenience helper does not expose the needed colors (for example `matrix()`), create its native cells with `add()` using explicit styles. Use accents selectively on small marks. The catalog previews are color-use examples, not architecture templates.
+Apply the chosen styles to all relevant labels, tokens, matrices and paths as well as modules; helpers otherwise retain their older defaults. `matrix()` accepts optional `fill`, `mutedFill`, `stroke`, `strokeWidth` and `color` overrides; for per-cell styling beyond binary highlights, create native cells with `add()`. Use accents selectively on small marks. The catalog previews are color-use examples, not architecture templates.
 
 ## Small API
 

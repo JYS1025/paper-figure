@@ -173,14 +173,14 @@ def compact_index(books):
 
 
 def build(source, output):
-    catalog = json.loads(source.read_text())
+    catalog = json.loads(source.read_text(encoding='utf8'))
     report = validate(catalog)
     if not report['all_pairs_meet_targets']:
         failed = [(b['id'], p) for b in report['books'] for p in b['pairs'] if not p['meets_target']]
         raise ValueError(f'Contrast target failures: {failed}')
     output.mkdir(parents=True, exist_ok=True)
     if source.resolve() != (output / 'color-books.json').resolve():
-        (output / 'color-books.json').write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + '\n')
+        (output / 'color-books.json').write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
     individual = output / 'color-books'
     individual.mkdir(exist_ok=True)
     cards, sections = [], []
@@ -188,7 +188,7 @@ def build(source, output):
         inner = card(book, i)
         image = svg(inner, 588, 374, book['name'])
         ET.fromstring(image)
-        (individual / f'{book["id"]}.svg').write_text(image + '\n')
+        (individual / f'{book["id"]}.svg').write_text(image + '\n', encoding='utf8')
         x, y = 28 + ((i - 1) % 2) * 612, 127 + ((i - 1) // 2) * 400
         cards.append(f'<g transform="translate({x},{y})">{inner}</g>')
         links = ', '.join(f'<a href="{html.escape(s["url"], quote=True)}">{html.escape(s["name"])}</a>' for s in book['inspiration'])
@@ -199,16 +199,16 @@ def build(source, output):
     footer = text(28, height - 22, 'Start with semantic roles. Use only the needed hues. Keep labels dark and check the final publication size.', 14, '#52575F')
     overview = svg(header + ''.join(cards) + footer, 1240, height, 'Research figure color books')
     ET.fromstring(overview)
-    (output / 'color-books.svg').write_text(overview + '\n')
+    (output / 'color-books.svg').write_text(overview + '\n', encoding='utf8')
     index_svg = compact_index(catalog['books'])
     ET.fromstring(index_svg)
-    (output / 'color-books-index.svg').write_text(index_svg + '\n')
+    (output / 'color-books-index.svg').write_text(index_svg + '\n', encoding='utf8')
     pages = output / 'color-books' / 'pages'
     pages.mkdir(exist_ok=True)
     for start in range(0,len(catalog['books']),4):
         page_svg = sheet(catalog['books'][start:start+4],start+1)
         ET.fromstring(page_svg)
-        (pages/f'page-{start//4+1:02d}.svg').write_text(page_svg+'\n')
+        (pages/f'page-{start//4+1:02d}.svg').write_text(page_svg+'\n', encoding='utf8')
     page = '''<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Research figure color books</title><style>
 body{margin:0;background:#F5F6F7;color:#24272B;font:15px/1.6 system-ui,sans-serif}main{max-width:1240px;margin:auto;padding:32px 24px}h1{font-size:32px;line-height:1.2;margin:0 0 12px}h2{font-size:19px;margin:0 0 8px}.intro{max-width:930px}nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}a{color:#245B90}nav a{border:1px solid #A8AEB6;padding:6px 12px;border-radius:4px;text-decoration:none;background:white}.toolbar{display:flex;gap:22px;margin:18px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}article{background:white;border:1px solid #D6D9DD;border-radius:5px;overflow:hidden}article svg{display:block;width:100%;height:auto}.notes{padding:18px 22px 24px}.notes p{margin:7px 0}body.gray svg{filter:grayscale(1)}footer{margin-top:24px;font-size:13px;color:#51565D}@media(max-width:850px){.grid{grid-template-columns:1fr}}@media print{body{background:white}nav,.toolbar{display:none}.grid{display:block}article{break-inside:avoid;margin-bottom:22px}.notes{font-size:12px}article svg{max-height:360px}}
 </style><main><h1>Research figure color books</h1><div class="intro"><p>__COUNT__개 조합의 면색·경계색·강조색과 사용 예시를 제공합니다. 07–16번에는 추가로 직접 살펴본 논문 figure와 배색 관찰을 기록했습니다. 진한 모듈, 색 경로, 회색 중심 등 그림에 맞는 배분 방식도 함께 선택하세요.</p><p>원본 figure의 배색 원리를 참고해 직접 설계한 값입니다. 원본에서 추출한 공식 팔레트가 아니며, 논문 전체의 색상 사용 통계를 뜻하지 않습니다.</p></div>'''
@@ -216,7 +216,7 @@ body{margin:0;background:#F5F6F7;color:#24272B;font:15px/1.6 system-ui,sans-seri
     page += '<nav>' + ''.join(f'<a href="#{b["id"]}">{html.escape(b["name"])}</a>' for b in catalog['books']) + '</nav>'
     page += '<div class="toolbar"><label><input type="checkbox" id="gray"> 흑백으로 비교</label><span>같은 의미에는 같은 색 · 필요한 색만 선택</span></div>'
     page += '<div class="grid">' + ''.join(sections) + '</div><footer>흑백 비교는 색각 시뮬레이션이 아닙니다. 실제 figure의 크기·선·라벨·색 외 구분을 함께 검토하세요. 색상 데이터: <a href="color-books.json">color-books.json</a></footer></main><script>document.getElementById("gray").addEventListener("change",e=>document.body.classList.toggle("gray",e.target.checked));</script></html>'
-    (output / 'color-books.html').write_text(page + '\n')
+    (output / 'color-books.html').write_text(page + '\n', encoding='utf8')
     return report
 
 
@@ -230,5 +230,5 @@ if __name__ == '__main__':
     result = build(args.source, args.output_dir)
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
-        args.report.write_text(json.dumps(result, indent=2) + '\n')
+        args.report.write_text(json.dumps(result, indent=2) + '\n', encoding='utf8')
     print(f'Built {len(result["books"])} color books; intended contrast pairs meet the catalog targets.')

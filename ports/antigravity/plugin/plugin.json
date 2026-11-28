@@ -1,4 +1,18 @@
 {
   "name": "paper-figure",
-  "description": "Editable research figures with built-in image drafting and a portable PowerPoint authoring engine."
+  "displayName": "Paper Figure",
+  "version": "1.3.0",
+  "description": "Create and revise editable PowerPoint (.pptx) research figures with built-in image drafting, native shapes and connectors, math typography checks, and offline OOXML validation.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "JYS1025",
+    "url": "https://github.com/JYS1025"
+  },
+  "homepage": "https://github.com/JYS1025/paper-figure",
+  "repository": "https://github.com/JYS1025/paper-figure",
+  "suggestedPrompts": [
+    "Create a 178 mm wide editable methodology figure showing input -> encoder -> latent -> decoder with a skip connection",
+    "Draft a two-panel architecture diagram for our paper and reconstruct it as editable PowerPoint shapes and arrows",
+    "Update the label 'Decoder' to 'Reconstruction head' in this saved PPTX while preserving all manual layout edits"
+  ]
 }
