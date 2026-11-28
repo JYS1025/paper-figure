@@ -312,7 +312,7 @@ Changes to shared design guidance should be reflected in all editions. Run `pyth
 
 ## License and attribution
 
-A repository-wide license has not yet been selected. Attribution for bundled sample media and the color-book resources is recorded in [asset sources](skills/paper-figure/assets/SOURCES.md). Reference papers are credited in the [reference studies](skills/paper-figure/references/reference-cards.md) and palette data.
+Paper Figure is released under the [MIT License](LICENSE), except where third-party notices apply (such as the bundled OOXML schemas in [ooxml-xsd NOTICE](skills/paper-figure/assets/ooxml-xsd/NOTICE.txt)). Attribution for bundled sample media and the color-book resources is recorded in [asset sources](skills/paper-figure/assets/SOURCES.md). Reference papers are credited in the [reference studies](skills/paper-figure/references/reference-cards.md) and palette data.
 
 ---
 

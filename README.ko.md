@@ -309,7 +309,7 @@ output/                    스킬 ZIP과 생성 예시
 
 ## 라이선스와 출처
 
-저장소 전체에 적용할 라이선스는 아직 선택하지 않았습니다. 포함된 샘플 이미지와 color book의 출처는 [자료 출처](skills/paper-figure/assets/SOURCES.md)에, 참고 논문은 [레퍼런스 분석](skills/paper-figure/references/reference-cards.md)과 색상 데이터에 기록했습니다.
+Paper Figure는 별도의 제3자 고지가 적용되는 항목([ooxml-xsd NOTICE](skills/paper-figure/assets/ooxml-xsd/NOTICE.txt)의 OOXML 스키마 등)을 제외하고 [MIT 라이선스](LICENSE)로 배포됩니다. 포함된 샘플 이미지와 color book의 출처는 [자료 출처](skills/paper-figure/assets/SOURCES.md)에, 참고 논문은 [레퍼런스 분석](skills/paper-figure/references/reference-cards.md)과 색상 데이터에 기록했습니다.
 
 ---
 
