@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {pptxgen,python} from './runtime.mjs';
 const here=path.dirname(fileURLToPath(import.meta.url));
-export const palette={ink:'#233947',muted:'#526572',blue:'#E4EEF7',blueLine:'#436D91',green:'#E2F0E9',greenLine:'#427462',orange:'#FAECD7',orangeLine:'#A36E26',purple:'#EEE7F6',purpleLine:'#785896',gray:'#F1F3F5',grayLine:'#84929C',white:'#FFFFFF'};
+export const palette={ink:'#1B2A38',muted:'#4A5B68',blue:'#E4EEF7',blueLine:'#436D91',green:'#E2F0E9',greenLine:'#427462',orange:'#FAECD7',orangeLine:'#A36E26',purple:'#EEE7F6',purpleLine:'#785896',gray:'#F1F3F5',grayLine:'#84929C',white:'#FFFFFF'};
 const color=v=>{if(!/^#?[0-9a-f]{6}$/i.test(v))throw new Error(`Use a six-digit RGB color: ${v}`);return v.replace('#','');};
 const fill=v=>v==='none'?undefined:{color:color(v)};
 const line=o=>o.stroke==='none'||o.strokeWidth===0?undefined:{color:color(o.stroke),width:o.strokeWidth*.75,...(o.dashed?{dashType:'dash'}:{})};
@@ -36,9 +36,17 @@ function webpToPng(bytes) {
 
 /** Native PowerPoint drawing helper. Coordinates and font sizes are CSS px at 96 dpi. */
 export class Figure {
-  constructor({width=672,height=360,font='Arial',title='',notes=''}={}) {
+  constructor({width=672,height=360,publicationWidthMm,font='Arial',title='',notes=''}={}) {
     if(![width,height].every(v=>Number.isFinite(v)&&v>0))throw new Error('Invalid canvas');
-    Object.assign(this,{width,height,font,title,notes,objects:new Map(),edges:[],groups:[],images:[]});
+    const pubMm=publicationWidthMm===undefined?(width*25.4/96):publicationWidthMm;
+    if(!Number.isFinite(pubMm)||pubMm<=0)throw new Error(`Invalid publicationWidthMm: ${publicationWidthMm}`);
+    Object.assign(this,{width,height,publicationWidthMm:pubMm,font,title,notes,objects:new Map(),edges:[],groups:[],images:[]});
+  }
+  /** Convert a desired printed font size (pt at publicationWidthMm) to CSS px on this canvas. */
+  pt(targetPt) {
+    if(!Number.isFinite(targetPt)||targetPt<=0)throw new Error(`Invalid point size: ${targetPt}`);
+    const scale=(this.width*25.4)/(this.publicationWidthMm*96);
+    return Math.round(((targetPt/0.75)*scale)*100)/100;
   }
   register(id,item) {
     if(typeof id!=='string'||!id||this.objects.has(id)||this.groups.some(g=>g.name===id))throw new Error(`Duplicate or invalid object name: ${id}`);
@@ -46,11 +54,29 @@ export class Figure {
     item.name=id;this.objects.set(id,item);return item;
   }
   add(id,text,x,y,w,h,opts={}) {
-    const style={typeface:this.font,fontSize:opts.size??14,color:opts.color||palette.ink,bold:opts.bold??false,italic:opts.italic??false,alignment:opts.align||'center',verticalAlignment:opts.valign||'middle',wrap:'square',insets:{left:opts.pad??5,right:opts.pad??5,top:opts.padY??2,bottom:opts.padY??2}};
-    return this.register(id,{kind:'shape',bounds:[x,y,w,h],geometry:opts.geometry||'rect',fill:opts.fill||palette.white,stroke:opts.stroke??palette.ink,strokeWidth:opts.strokeWidth??1,dashed:!!opts.dashed,text:text===null?null:{value:String(text),style}});
+    const style={typeface:opts.font||this.font,fontSize:opts.size??this.pt(10.5),color:opts.color||palette.ink,bold:opts.bold??false,italic:opts.italic??false,alignment:opts.align||'center',verticalAlignment:opts.valign||'middle',wrap:'square',insets:{left:opts.pad??5,right:opts.pad??5,top:opts.padY??2,bottom:opts.padY??2}};
+    let payload=null;
+    if(text!==null&&text!==undefined){
+      if(Array.isArray(text)){
+        const runs=text.map(entry=>{
+          const r=typeof entry==='string'?{text:entry}:entry;
+          if(!r||r.text===undefined||r.text===null)throw new Error(`Invalid text run in ${id}`);
+          return {text:String(r.text),typeface:r.font||style.typeface,fontSize:r.size??style.fontSize,color:r.color||style.color,bold:r.bold??style.bold,italic:r.italic??style.italic,subscript:!!r.subscript,superscript:!!r.superscript,breakLine:!!r.breakLine};
+        });
+        payload={runs,style};
+      }else if(opts.subtitle!==undefined&&opts.subtitle!==null&&String(opts.subtitle)!==''){
+        payload={runs:[
+          {text:String(text),typeface:style.typeface,fontSize:style.fontSize,color:style.color,bold:style.bold,italic:style.italic,subscript:false,superscript:false,breakLine:true},
+          {text:String(opts.subtitle),typeface:opts.subtitleFont||style.typeface,fontSize:opts.subtitleSize??this.pt(8.8),color:opts.subtitleColor||palette.muted,bold:opts.subtitleBold??false,italic:opts.subtitleItalic??false,subscript:false,superscript:false,breakLine:false},
+        ],style};
+      }else{
+        payload={value:String(text),style};
+      }
+    }
+    return this.register(id,{kind:'shape',bounds:[x,y,w,h],geometry:opts.geometry||'rect',fill:opts.fill||palette.white,stroke:opts.stroke??palette.ink,strokeWidth:opts.strokeWidth??1,dashed:!!opts.dashed,text:payload});
   }
-  module(id,text,x,y,w,h,opts={}) {return this.add(id,text,x,y,w,h,{fill:palette.blue,stroke:palette.blueLine,...opts});}
-  label(id,text,x,y,w,h,opts={}) {return this.add(id,text,x,y,w,h,{geometry:'textbox',fill:'none',stroke:'none',strokeWidth:0,pad:0,...opts});}
+  module(id,text,x,y,w,h,opts={}) {return this.add(id,text,x,y,w,h,{fill:palette.blue,stroke:palette.blueLine,strokeWidth:1.25,bold:true,size:this.pt(10.5),...opts});}
+  label(id,text,x,y,w,h,opts={}) {return this.add(id,text,x,y,w,h,{geometry:'textbox',fill:'none',stroke:'none',strokeWidth:0,pad:0,size:this.pt(9.5),...opts});}
   path(id,points,{fill='none',color=palette.ink,width=1,closed=false,dashed=false}={}) {
     if(points.length<2||points.some(p=>p.length!==2||!p.every(Number.isFinite)))throw new Error(`Invalid path: ${id}`);
     const x=Math.min(...points.map(p=>p[0])),y=Math.min(...points.map(p=>p[1]));
@@ -63,16 +89,17 @@ export class Figure {
     const im=this.register(id,{kind:'image',bounds:[x,y,w,h],bytes:Buffer.from(bytes),alt,crop,contentType,fit});
     this.images.push({name:id,alt,bounds:[x,y,w,h],fit,...(crop?{crop}:{})});return im;
   }
-  panel(id,title,x,y,w,h,{fill='none',stroke=palette.grayLine,...opts}={}) {
-    const box=this.add(id,null,x,y,w,h,{fill,stroke,strokeWidth:.7,...opts});
-    this.label(`${id}.title`,title,x+8,y+5,w-16,22,{align:'left',bold:true,size:14});return box;
+  panel(id,title,x,y,w,h,{fill='none',stroke=palette.grayLine,strokeWidth=1,titleSize,titleColor,...opts}={}) {
+    const tSize=titleSize??this.pt(11.5);
+    const box=this.add(id,null,x,y,w,h,{fill,stroke,strokeWidth,...opts});
+    this.label(`${id}.title`,title,x+8,y+5,w-16,Math.max(22,Math.ceil(tSize*1.45)),{align:'left',bold:true,size:tSize,...(titleColor?{color:titleColor}:{})});return box;
   }
-  tokens(id,labels,x,y,{cell=24,gap=5,fill=palette.blue,stroke=palette.blueLine,masked=[],size=12}={}) {
-    const ids=labels.map((t,i)=>{const n=`${id}.${i}`;this.add(n,t,x+i*(cell+gap),y,cell,cell,{fill:masked.includes(i)?palette.gray:fill,stroke:masked.includes(i)?palette.grayLine:stroke,size,pad:0});return n;});
+  tokens(id,labels,x,y,{cell=24,gap=5,fill=palette.blue,stroke=palette.blueLine,masked=[],size=this.pt(9.5),bold=false}={}) {
+    const ids=labels.map((t,i)=>{const n=`${id}.${i}`;this.add(n,t,x+i*(cell+gap),y,cell,cell,{fill:masked.includes(i)?palette.gray:fill,stroke:masked.includes(i)?palette.grayLine:stroke,size,bold,pad:0});return n;});
     this.group(id,ids);return ids;
   }
-  matrix(id,rows,x,y,{cell=24,gap=2,highlight=(r,c)=>r===c,fill=palette.blue,mutedFill=palette.gray,stroke='none',strokeWidth=0,color=palette.ink,size=12}={}) {
-    const ids=[];rows.forEach((row,r)=>row.forEach((t,c)=>{const n=`${id}.${r}.${c}`;this.add(n,String(t),x+c*(cell+gap),y+r*(cell+gap),cell,cell,{fill:highlight(r,c)?fill:mutedFill,stroke,strokeWidth,color,size,pad:0});ids.push(n);}));this.group(id,ids);return ids;
+  matrix(id,rows,x,y,{cell=24,gap=2,highlight=(r,c)=>r===c,fill=palette.blue,mutedFill=palette.gray,stroke='none',strokeWidth=0,color=palette.ink,size=this.pt(9.5),bold=false}={}) {
+    const ids=[];rows.forEach((row,r)=>row.forEach((t,c)=>{const n=`${id}.${r}.${c}`;this.add(n,String(t),x+c*(cell+gap),y+r*(cell+gap),cell,cell,{fill:highlight(r,c)?fill:mutedFill,stroke,strokeWidth,color,size,bold,pad:0});ids.push(n);}));this.group(id,ids);return ids;
   }
   group(id,children) {
     if(!id||this.objects.has(id)||this.groups.some(g=>g.name===id))throw new Error(`Duplicate group: ${id}`);
@@ -113,7 +140,13 @@ export class Figure {
       if(o.text){
         const t=o.text.style,p=t.insets||{};
         // PptxGenJS maps margin array indices as [left, right, bottom, top] -> lIns, rIns, bIns, tIns.
-        slide.addText(o.text.value,{...options,shape:pptx.ShapeType[geometry],fontFace:t.typeface||this.font,fontSize:(t.fontSize??14)*.75,color:color(t.color||palette.ink),bold:!!t.bold,italic:!!t.italic,align:t.alignment||'center',valign:t.verticalAlignment==='middle'?'mid':t.verticalAlignment||'mid',margin:[p.left??5,p.right??5,p.bottom??2,p.top??2].map(v=>v*.75),wrap:t.wrap!=='none',breakLine:false,paraSpaceAfterPt:0,charSpacing:0});
+        const boxOpts={...options,shape:pptx.ShapeType[geometry],align:t.alignment||'center',valign:t.verticalAlignment==='middle'?'mid':t.verticalAlignment||'mid',margin:[p.left??5,p.right??5,p.bottom??2,p.top??2].map(v=>v*.75),wrap:t.wrap!=='none',paraSpaceAfterPt:0,charSpacing:0};
+        if(o.text.runs){
+          const runs=o.text.runs.map(r=>({text:r.text,options:{fontFace:r.typeface||t.typeface||this.font,fontSize:(r.fontSize??t.fontSize??this.pt(10.5))*.75,color:color(r.color||t.color||palette.ink),bold:!!r.bold,italic:!!r.italic,...(r.subscript?{subscript:true}:{}),...(r.superscript?{superscript:true}:{}),...(r.breakLine?{breakLine:true}:{})}}));
+          slide.addText(runs,boxOpts);
+        }else{
+          slide.addText(o.text.value,{...boxOpts,fontFace:t.typeface||this.font,fontSize:(t.fontSize??this.pt(10.5))*.75,color:color(t.color||palette.ink),bold:!!t.bold,italic:!!t.italic,breakLine:false});
+        }
       }else slide.addShape(pptx.ShapeType[geometry],options);
     }
     await fs.mkdir(path.dirname(file),{recursive:true});

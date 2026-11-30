@@ -271,8 +271,8 @@ HEX 값은 레퍼런스를 참고해 구성한 배색입니다. 원 논문에서
 
 | 검증 항목 | 기록된 결과 |
 |---|---|
-| 자동 회귀 검사 | 세 버전 전체 **234개 테스트**(v1.3.0 신규 27개, 패키지·XSD 39개, 수정 보존 54개 포함). 로컬 재검증에서 **230개 통과**했으며, `pdfplumber`가 필요한 PDF 추출 검사 4개는 v1.2.1(207개 통과) 검증 기록을 유지합니다. |
-| 엔진·스킬 개선 (v1.3.0) | PptxGenJS 텍스트 여백 순서(`[left, right, bottom, top]`) 수정, `<a:noFill/>` 및 커넥터 잔여 채우기 제거, U자형 동일 면 엘보 경로, WebP→PNG 자동 변환, 반복 이미지 미디어 중복 제거, `pptx.py`의 `<a:ln>`·`<a:br/>`·`bool`·0-크기 그룹 가드 및 `images` 계약 검사, `.venv` 자동 탐지, UTF-8 출력, MIT `LICENSE` 패키지 포함, `SKILL.md` 조건부 참조 라우팅, Antigravity (CLI·App 2.0·IDE) 플러그인 메타데이터(`assets/logo.svg`, 플러그인 `README.md`, `image-generator` 서브에이전트 지원)를 반영했습니다. |
+| 자동 회귀 검사 | 세 버전 전체 **239개 테스트**(v1.3.0 신규 32개, 패키지·XSD 39개, 수정 보존 54개 포함). 로컬 재검증에서 **235개 통과**했으며, `pdfplumber`가 필요한 PDF 추출 검사 4개는 v1.2.1(207개 통과) 검증 기록을 유지합니다. |
+| 엔진·스킬 개선 (v1.3.0) | PptxGenJS 텍스트 여백 순서(`[left, right, bottom, top]`) 수정, `<a:noFill/>` 및 커넥터 잔여 채우기 제거, U자형 동일 면 엘보 경로, WebP→PNG 자동 변환, 반복 이미지 미디어 중복 제거, 논문 게재 폭 기준 타이포그래피 위계(`publicationWidthMm`/`f.pt()`, 굵은 모듈·패널 기본값, 공개 엔진 리치 텍스트·`subtitle`, `pptx.py inspect --pub-width-mm` 소형 글꼴·평탄 위계 경고), `pptx.py`의 `<a:ln>`·`<a:br/>`·`bool`·0-크기 그룹 가드 및 `images` 계약 검사, `.venv` 자동 탐지, UTF-8 출력, MIT `LICENSE` 패키지 포함, `SKILL.md` 조건부 참조 라우팅, Antigravity (CLI·App 2.0·IDE) 플러그인 메타데이터(`assets/logo.svg`, 플러그인 `README.md`, `image-generator` 서브에이전트 지원)를 반영했습니다. |
 | PPTX 패키지 검증 (v1.2.1+) | 새 출력은 저장 전에 `ppt/presentation.xml` 요소 순서와 ZIP 배치를 정규화하고 포함된 오프라인 Transitional/OPC XSD 검사를 통과합니다. 기존 파일은 무손실 정규화(`pptx.py normalize`) 명령을 제공합니다. |
 | 공개 제작 엔진 fixture 검사 | 새로 생성한 파일에서 연결 누락·역방향, 오래된 수정 요청, 이미지 자르기, 변경하지 않은 파일 내용 보존 등을 포함해 **33개 통과**. |
 | Claude 엔진으로 복잡한 기존 figure 재구성 | 저장된 PPTX에서 **네이티브 도형 196개, 연결선 10개, 그룹 16개, 독립 이미지 1개** 유지. |

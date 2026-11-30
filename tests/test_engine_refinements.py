@@ -119,6 +119,34 @@ class SharedScriptFixes:
         skill_md = (self.edition / 'SKILL.md').read_text(encoding='utf8')
         self.assertIn('license: MIT', skill_md.split('---', 2)[1])
 
+    def test_inspect_pub_width_typography_warnings(self):
+        # Halving publication width shrinks 10.5pt labels to 5.25pt -> warns on small printed text.
+        shrunk = self.P.inspect(SAMPLE, pub_width_mm=88.9)
+        self.assertTrue(shrunk['passed'])
+        typo = shrunk['slides'][0]['typography']
+        self.assertAlmostEqual(typo['scaleFactor'], 0.5, places=3)
+        self.assertTrue(any('small printed text' in w for w in shrunk['warnings']), shrunk['warnings'])
+
+        # All-regular uniform shapes + pre-shrunk baseline script trigger both warnings.
+        parts = self.P.load(SAMPLE)
+        root = self.P.xml(parts['ppt/slides/slide1.xml'])
+        for rpr in root.xpath('.//p:sp/p:txBody//a:rPr | .//p:sp/p:txBody//a:defRPr', namespaces=self.P.NS):
+            rpr.attrib.pop('b', None)
+            rpr.set('sz', '1000')
+        first_rpr = root.xpath('.//p:sp/p:txBody//a:rPr', namespaces=self.P.NS)[0]
+        first_rpr.set('sz', '700')
+        first_rpr.set('baseline', '-25000')
+        parts['ppt/slides/slide1.xml'] = self.P.serial(root)
+        target = self.dir / 'flat-and-script.pptx'
+        self.P.save(parts, target)
+        flat_report = self.P.inspect(target)
+        self.assertTrue(any('small printed script' in w for w in flat_report['warnings']), flat_report['warnings'])
+        self.assertTrue(any('flat typography hierarchy' in w for w in flat_report['warnings']), flat_report['warnings'])
+
+        for bad in (True, 0, -50, float('nan')):
+            with self.assertRaises(ValueError):
+                self.P.inspect(SAMPLE, pub_width_mm=bad)
+
 
 class PortableEngineRefinements:
     def setUp(self):
@@ -220,6 +248,39 @@ await f.export({json.dumps(str(out))}, {{
         )
         self.assertEqual(res.returncode, 0, res.stderr)
         self.assertEqual(Path(res.stdout.strip()).resolve(), venv_py.resolve())
+
+    def test_typography_pt_scaling_subtitle_and_rich_runs(self):
+        out = self.dir / 'typography-check.pptx'
+        fig_url = (self.edition / 'scripts/figure.mjs').resolve().as_uri()
+        self.run_js(f"""
+import {{Figure}} from {json.dumps(fig_url)};
+const f = new Figure({{width: 1008, height: 540, publicationWidthMm: 177.8, title: 'Typography checks'}});
+if (f.pt(10) !== 20) throw new Error('Expected f.pt(10) === 20 on 1.5x canvas, got ' + f.pt(10));
+f.panel('stage', 'Stage 1: Encoding', 24, 24, 960, 492);
+f.module('enc', 'Encoder', 80, 140, 260, 96, {{subtitle: '6x Transformer blocks'}});
+f.module('dec', 'Decoder', 520, 140, 260, 96, {{subtitle: 'Linear projection'}});
+f.label('eq', [
+  {{text: 'z', italic: true, size: f.pt(10.5)}},
+  {{text: 't', italic: true, size: f.pt(10.5), subscript: true}},
+  {{text: ' = f(x)', size: f.pt(10.5)}},
+], 340, 290, 220, 44);
+f.connect('flow', 'enc', 'dec');
+await f.export({json.dumps(str(out))});
+""")
+        self.assertTrue(self.P.validate(out)['passed'])
+        insp = self.P.inspect(out, pub_width_mm=177.8)
+        self.assertTrue(insp['passed'], insp['errors'])
+        self.assertEqual(insp['warnings'], [], insp['warnings'])
+        typo = insp['slides'][0]['typography']
+        self.assertAlmostEqual(typo['scaleFactor'], 2 / 3, places=3)
+        self.assertGreaterEqual(typo['boldRuns'], 3)
+        self.assertGreaterEqual(typo['printedPtRange'][0], 6.5)
+        self.assertLessEqual(typo['printedPtRange'][1], 12.0)
+        objs = {o['name']: o for o in insp['slides'][0]['objects']}
+        self.assertEqual(objs['enc']['text'], 'Encoder\n6x Transformer blocks')
+        self.assertEqual(objs['eq']['text'], 'zt = f(x)')
+        self.assertGreater(objs['stage.title']['fontPt'][0], objs['enc']['fontPt'][0])
+        self.assertEqual(len(objs['enc']['fontPt']), 2)
 
 
 for edition_name, edition_path in EDITIONS.items():

@@ -94,6 +94,8 @@ def materialize(source,destination,manifest):
             ln=sp.find('p:spPr/a:ln',P.NS)
             if ln is not None and not len(ln) and not ln.attrib:
                 ln.set('w','0');P.sub(ln,'a:noFill')
+            for para in sp.findall('p:txBody/a:p',P.NS):
+                for extra in para.findall('a:pPr',P.NS)[1:]:para.remove(extra)
         for item in spec.get('paths',[]):
             obj=P.lookup(root,item['name']);pr=obj.find('p:spPr',P.NS)
             if item['kind']=='connector':
