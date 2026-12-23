@@ -1,3 +1,4 @@
+
 name: Repository badges
 
 on:
@@ -15,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: repository-badges
@@ -25,17 +27,44 @@ jobs:
     if: github.repository == 'JYS1025/paper-figure'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: main
+
       - name: Read repository counters
         env:
           GH_TOKEN: ${{ secrets.REPO_STATS_TOKEN || github.token }}
         run: python3 scripts/update-repo-badges.py
+
       - name: Save changed counters
         run: |
           git add docs/images/readme/badge-stars.svg docs/images/readme/badge-forks.svg docs/images/readme/badge-watchers.svg docs/images/readme/badge-views.svg docs/images/readme/github-stats.json
-          if git diff --cached --quiet; then exit 0; fi
+
+          if git diff --cached --quiet; then
+            echo "No changes to save."
+            exit 0
+          fi
+
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'docs: refresh repository counters'
-          git push origin HEAD:main
+
+      - name: Create or update Pull Request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="automation/repository-badges"
+
+          git push --force origin "HEAD:refs/heads/${BRANCH}"
+
+          OPEN_PR=$(gh pr list --state open --head "$BRANCH" --json number --jq 'length')
+
+          if [ "$OPEN_PR" -eq 0 ]; then
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "docs: refresh repository counters" \
+              --body "Automatically updated repository statistics and badge images."
+          else
+            echo "Existing Pull Request updated."
+          fi
