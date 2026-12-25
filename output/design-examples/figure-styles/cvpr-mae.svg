@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88.9mm" height="38.1mm" viewBox="0 0 252 108" font-family="Arial, Helvetica, Liberation Sans, sans-serif" role="img" aria-label="Records ordered by decreasing score">
+<title>Ranking four synthetic scores, preserving IDs</title>
+<rect width="252" height="108" fill="#FFFFFF"/>
+<text id="a" x="7" y="13.74" text-anchor="middle" fill="#172734" font-size="11" font-weight="700">a</text>
+<text id="b" x="175" y="13.74" text-anchor="middle" fill="#172734" font-size="11" font-weight="700">b</text>
+<text id="set" x="49" y="13.4" text-anchor="middle" fill="#172734" font-size="10" font-weight="700">Input</text>
+<text id="rank" x="218" y="13.4" text-anchor="middle" fill="#172734" font-size="10" font-weight="700">Ranked</text>
+<path id="left" d="M2 20L82 20" stroke="#808285" stroke-width="0.396" fill="none"/>
+<path id="right" d="M170 20L250 20" stroke="#808285" stroke-width="0.396" fill="none"/>
+<path id="link-A" d="M80 34L172 76" stroke="#808285" stroke-width="0.792" fill="none"/>
+<rect id="before-A" x="4" y="26" width="76" height="16" fill="#A5DCE0" stroke="#172734" stroke-width="0.396"/>
+<text id="before-A-id" x="19" y="36.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">A</text>
+<text id="before-A-value" x="57" y="37.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">2</text>
+<rect id="after-A" x="172" y="68" width="76" height="16" fill="#A5DCE0" stroke="#172734" stroke-width="0.396"/>
+<text id="after-A-id" x="187" y="78.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">A</text>
+<text id="after-A-value" x="225" y="79.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">2</text>
+<path id="link-B" d="M80 55L172 34" stroke="#808285" stroke-width="0.792" fill="none"/>
+<rect id="before-B" x="4" y="47" width="76" height="16" fill="#A7A9AC" stroke="#172734" stroke-width="0.396"/>
+<text id="before-B-id" x="19" y="57.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">B</text>
+<text id="before-B-value" x="57" y="58.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">5</text>
+<rect id="after-B" x="172" y="26" width="76" height="16" fill="#A7A9AC" stroke="#172734" stroke-width="0.396"/>
+<text id="after-B-id" x="187" y="36.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">B</text>
+<text id="after-B-value" x="225" y="37.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">5</text>
+<path id="link-C" d="M80 76L172 97" stroke="#808285" stroke-width="0.792" fill="none"/>
+<rect id="before-C" x="4" y="68" width="76" height="16" fill="#EA7E73" stroke="#172734" stroke-width="0.396"/>
+<text id="before-C-id" x="19" y="78.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">C</text>
+<text id="before-C-value" x="57" y="79.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">1</text>
+<rect id="after-C" x="172" y="89" width="76" height="16" fill="#EA7E73" stroke="#172734" stroke-width="0.396"/>
+<text id="after-C-id" x="187" y="99.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">C</text>
+<text id="after-C-value" x="225" y="100.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">1</text>
+<path id="link-D" d="M80 97L172 55" stroke="#808285" stroke-width="0.792" fill="none"/>
+<rect id="before-D" x="4" y="89" width="76" height="16" fill="#F2F4F6" stroke="#687785" stroke-width="0.396"/>
+<text id="before-D-id" x="19" y="99.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">D</text>
+<text id="before-D-value" x="57" y="100.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">4</text>
+<rect id="after-D" x="172" y="47" width="76" height="16" fill="#F2F4F6" stroke="#687785" stroke-width="0.396"/>
+<text id="after-D-id" x="187" y="57.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">D</text>
+<text id="after-D-value" x="225" y="58.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">4</text>
+</svg>

@@ -1,0 +1,7 @@
+id,name,stabilizer,association,smoothing
+S0,Reference,rigid,nearest,off
+S1,No alignment,off,nearest,off
+S2,Adaptive,local,nearest,off
+S3,Assignment,rigid,global,off
+S4,Smooth,rigid,nearest,on
+S5,Combined,local,global,on

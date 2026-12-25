@@ -1,0 +1,44 @@
+{
+  "publicationWidthMm": 183,
+  "minBodyPt": 7.5,
+  "minScriptPt": 5.5,
+  "slides": [
+    {
+      "nodes": {
+        "a-title": "One simulated track",
+        "b-title": "Error by lead time",
+        "c-title": "Error at 24 h",
+        "paths": "16 tracks",
+        "lead-caption": "Lead time (h)",
+        "bend-caption": "Heading change (°)",
+        "field": "Tracer",
+        "summary": "Median and IQR"
+      },
+      "groups": [
+        "tracer",
+        "map-axes",
+        "path-0",
+        "path-1",
+        "path-2",
+        "distribution-0",
+        "distribution-1",
+        "trial-1",
+        "trial-2",
+        "trial-3",
+        "trial-4",
+        "trial-5",
+        "trial-6",
+        "trial-7",
+        "trial-8",
+        "trial-9",
+        "trial-10",
+        "trial-11",
+        "trial-12",
+        "trial-13",
+        "trial-14",
+        "trial-15",
+        "trial-16"
+      ]
+    }
+  ]
+}

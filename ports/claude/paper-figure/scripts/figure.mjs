@@ -1,15 +1,68 @@
+/**
+ * Optional, dependency-free scene for editable SVG and PowerPoint.
+ * All geometry is CSS px. A stand-alone SVG can also be authored directly.
+ */
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
-import {pptxgen,python} from './runtime.mjs';
+import {isDeepStrictEqual} from 'node:util';
+import {python} from './runtime.mjs';
+
 const here=path.dirname(fileURLToPath(import.meta.url));
+function paint(value,allowNone=true){
+  if(value==='none'&&allowNone)return value;
+  if(typeof value!=='string'||!/^#?[0-9a-f]{6}$/i.test(value))
+    throw new Error(`Use a six-digit RGB color: ${value}`);
+  return '#'+value.replace('#','');
+}
+function validateText(style,id) {
+  if(!Number.isFinite(style.fontSize)||style.fontSize<=0||!style.typeface)
+    throw new Error(`Invalid font in ${id}`);
+  if(style.subscript&&style.superscript)throw new Error(`Conflicting baselines in ${id}`);
+  style.color=paint(style.color,false);
+}
+const d=Math.SQRT1_2;
+const sites={
+  top:[0,-1], left:[-1,0], bottom:[0,1], right:[1,0],
+  topLeft:[-d,-d], bottomLeft:[-d,d], bottomRight:[d,d], topRight:[d,-d],
+};
+function port(shape,peer,side) {
+  const [x,y,w,h]=shape.bounds, [px,py,pw,ph]=peer.bounds;
+  const dx=px+pw/2-(x+w/2), dy=py+ph/2-(y+h/2);
+  const choices=Object.keys(sites).slice(0,shape.geometry==='ellipse'?8:4);
+  if(side==='auto') {
+    const score=k=>dx/w*sites[k][0]+dy/h*sites[k][1];
+    side=choices.reduce((a,b)=>score(b)>score(a)?b:a);
+  }
+  if(!choices.includes(side)) throw new Error(`Unknown connector side ${side} for ${shape.name}`);
+  const [sx,sy]=sites[side];
+  return {side,point:[x+(1+sx)*w/2,y+(1+sy)*h/2]};
+}
+
+const arity={M:2,L:2,Q:4,C:6,Z:0};
+function pathGeometry(id,points,closed) {
+  if(!Array.isArray(points)||points.length<2) throw new Error(`Invalid path: ${id}`);
+  const commands=[],xs=[],ys=[];
+  for(const p of points){
+    if(!Array.isArray(p)) throw new Error(`Invalid path: ${id}`);
+    const [op,...args]=typeof p[0]==='string'?p:[commands.length?'L':'M',...p];
+    if(arity[op]!==args.length||!args.every(Number.isFinite)||(!commands.length&&op!=='M'))
+      throw new Error(`Invalid path command in ${id}: ${op}`);
+    commands.push([op,...args]);
+    for(let i=0;i<args.length;i+=2){xs.push(args[i]);ys.push(args[i+1]);}
+  }
+  if(closed&&commands.at(-1)[0]!=='Z') commands.push(['Z']);
+  // Control points may be outside the curve. Include them in the native transform.
+  let x=Infinity,y=Infinity,right=-Infinity,bottom=-Infinity;
+  for(let i=0;i<xs.length;i++){
+    x=Math.min(x,xs[i]);y=Math.min(y,ys[i]);
+    right=Math.max(right,xs[i]);bottom=Math.max(bottom,ys[i]);
+  }
+  return {commands,bounds:[x,y,Math.max(.01,right-x),Math.max(.01,bottom-y)]};
+}
 export const palette={ink:'#1B2A38',muted:'#4A5B68',blue:'#E4EEF7',blueLine:'#436D91',green:'#E2F0E9',greenLine:'#427462',orange:'#FAECD7',orangeLine:'#A36E26',purple:'#EEE7F6',purpleLine:'#785896',gray:'#F1F3F5',grayLine:'#84929C',white:'#FFFFFF'};
-const color=v=>{if(!/^#?[0-9a-f]{6}$/i.test(v))throw new Error(`Use a six-digit RGB color: ${v}`);return v.replace('#','');};
-const fill=v=>v==='none'?undefined:{color:color(v)};
-const line=o=>o.stroke==='none'||o.strokeWidth===0?undefined:{color:color(o.stroke),width:o.strokeWidth*.75,...(o.dashed?{dashType:'dash'}:{})};
-const pos=b=>({x:b[0]/96,y:b[1]/96,w:b[2]/96,h:b[3]/96});
-const sidePoint=(b,s)=>({left:[b[0],b[1]+b[3]/2],right:[b[0]+b[2],b[1]+b[3]/2],top:[b[0]+b[2]/2,b[1]],bottom:[b[0]+b[2]/2,b[1]+b[3]]})[s];
+
 const sideVector={left:[-1,0],right:[1,0],top:[0,-1],bottom:[0,1]};
 function route(a,b,fromSide,toSide,kind,detour=24) {
   if(kind==='straight')return [a,b];
@@ -28,13 +81,6 @@ function route(a,b,fromSide,toSide,kind,detour=24) {
   if(v[1]&&z[1])return [a,[a[0],(a[1]+b[1])/2],[b[0],(a[1]+b[1])/2],b];
   return [a,v[0]?[b[0],a[1]]:[a[0],b[1]],b];
 }
-function webpToPng(bytes) {
-  const conv=spawnSync(python,['-c','import io,sys; from PIL import Image; im=Image.open(io.BytesIO(sys.stdin.buffer.read())); out=io.BytesIO(); im.save(out,format="PNG"); sys.stdout.buffer.write(out.getvalue())'],{input:bytes});
-  if(conv.status!==0)throw new Error(`Failed to convert WebP image via Pillow: ${conv.error?.message||conv.stderr?.toString('utf8')||'unknown error'}`);
-  return Buffer.from(conv.stdout);
-}
-
-/** Native PowerPoint drawing helper. Coordinates and font sizes are CSS px at 96 dpi. */
 export class Figure {
   constructor({width=672,height=360,publicationWidthMm,font='Arial',title='',notes=''}={}) {
     if(![width,height].every(v=>Number.isFinite(v)&&v>0))throw new Error('Invalid canvas');
@@ -51,10 +97,21 @@ export class Figure {
   register(id,item) {
     if(typeof id!=='string'||!id||this.objects.has(id)||this.groups.some(g=>g.name===id))throw new Error(`Duplicate or invalid object name: ${id}`);
     if(!item.bounds.every(Number.isFinite)||item.bounds[2]<=0||item.bounds[3]<=0)throw new Error(`Invalid bounds: ${id}`);
-    item.name=id;this.objects.set(id,item);return item;
+    if(item.kind!=='image'){
+      if(!Number.isFinite(item.strokeWidth)||item.strokeWidth<0)throw new Error(`Invalid stroke in ${id}`);
+      item.fill=paint(item.fill);
+      item.stroke=paint(item.stroke);
+    }
+    if(item.text){
+      validateText(item.text.style,id);
+      for(const run of item.text.runs||[])validateText(run,id);
+    }
+    item.name=id;
+    this.objects.set(id,item);
+    return item;
   }
   add(id,text,x,y,w,h,opts={}) {
-    const style={typeface:opts.font||this.font,fontSize:opts.size??this.pt(10.5),color:opts.color||palette.ink,bold:opts.bold??false,italic:opts.italic??false,alignment:opts.align||'center',verticalAlignment:opts.valign||'middle',wrap:'square',insets:{left:opts.pad??5,right:opts.pad??5,top:opts.padY??2,bottom:opts.padY??2}};
+    const style={typeface:opts.font||this.font,fontSize:opts.size??this.pt(10.5),color:opts.color||palette.ink,bold:opts.bold??false,italic:opts.italic??false,alignment:opts.align||'center',verticalAlignment:opts.valign||'middle',wrap:opts.wrap||'square',insets:{left:opts.pad??5,right:opts.pad??5,top:opts.padY??2,bottom:opts.padY??2}};
     let payload=null;
     if(text!==null&&text!==undefined){
       if(Array.isArray(text)){
@@ -77,10 +134,9 @@ export class Figure {
   }
   module(id,text,x,y,w,h,opts={}) {return this.add(id,text,x,y,w,h,{fill:palette.blue,stroke:palette.blueLine,strokeWidth:1.25,bold:true,size:this.pt(10.5),...opts});}
   label(id,text,x,y,w,h,opts={}) {return this.add(id,text,x,y,w,h,{geometry:'textbox',fill:'none',stroke:'none',strokeWidth:0,pad:0,size:this.pt(9.5),...opts});}
+  /** Pairs are a polyline. Alternatively pass absolute SVG M/L/Q/C/Z command arrays. */
   path(id,points,{fill='none',color=palette.ink,width=1,closed=false,dashed=false}={}) {
-    if(points.length<2||points.some(p=>p.length!==2||!p.every(Number.isFinite)))throw new Error(`Invalid path: ${id}`);
-    const x=Math.min(...points.map(p=>p[0])),y=Math.min(...points.map(p=>p[1]));
-    return this.register(id,{kind:'path',bounds:[x,y,Math.max(.01,Math.max(...points.map(p=>p[0]))-x),Math.max(.01,Math.max(...points.map(p=>p[1]))-y)],points,closed,fill,stroke:color,strokeWidth:width,dashed});
+    return this.register(id,{kind:'path',...pathGeometry(id,points,closed),closed,fill,stroke:color,strokeWidth:width,dashed});
   }
   image(id,bytes,x,y,w,h,{alt=id,crop,contentType='image/png',fit='contain'}={}) {
     if(!['contain','cover','stretch'].includes(fit))throw new Error(`Unsupported picture fit: ${fit}`);
@@ -102,62 +158,82 @@ export class Figure {
     const ids=[];rows.forEach((row,r)=>row.forEach((t,c)=>{const n=`${id}.${r}.${c}`;this.add(n,String(t),x+c*(cell+gap),y+r*(cell+gap),cell,cell,{fill:highlight(r,c)?fill:mutedFill,stroke,strokeWidth,color,size,bold,pad:0});ids.push(n);}));this.group(id,ids);return ids;
   }
   group(id,children) {
-    if(!id||this.objects.has(id)||this.groups.some(g=>g.name===id))throw new Error(`Duplicate group: ${id}`);
-    if(children.length<2||new Set(children).size!==children.length||children.some(n=>!this.objects.has(n)))throw new Error('Groups need at least two distinct existing objects');
-    if(this.groups.some(g=>g.children.some(n=>children.includes(n))))throw new Error('Overlapping groups are unsupported');
-    this.groups.push({name:id,children});
+    if(typeof id!=='string'||!id||this.objects.has(id)||this.groups.some(g=>g.name===id))
+      throw new Error(`Duplicate or invalid group: ${id}`);
+    const known=n=>this.objects.has(n)||this.groups.some(g=>g.name===n);
+    if(children.length<2||new Set(children).size!==children.length||!children.every(known))
+      throw new Error('Groups need at least two distinct existing objects or groups');
+    if(this.groups.some(g=>g.children.some(n=>children.includes(n))))
+      throw new Error('Overlapping groups are unsupported. Nest the child group instead.');
+    this.groups.push({name:id,children:[...children]});
+    return id;
   }
-  connect(id,from,to,{fromSide='right',toSide='left',kind='straight',detour=24,color=palette.ink,width=2.6,dashed=false,arrowWidth='med',arrowLength='med'}={}) {
-    if(!sideVector[fromSide]||!sideVector[toSide])throw new Error('Unknown connector side');
-    if(!Number.isFinite(width)||width<=0||!['sm','med','lg'].includes(arrowWidth)||!['sm','med','lg'].includes(arrowLength))throw new Error(`Invalid connector styling: ${id}`);
+  connect(id,from,to,options={}) {
+    const {kind='straight',detour=24,color=palette.ink,width=2.6,dashed=false,
+      directed=true,arrowWidth='med',arrowLength='med',behind=false}=options;
+    if(color==='none'||!Number.isFinite(width)||width<=0||typeof directed!=='boolean'||
+       ![arrowWidth,arrowLength].every(v=>['sm','med','lg'].includes(v)))
+      throw new Error(`Invalid connector styling: ${id}`);
     const a=this.objects.get(from),b=this.objects.get(to);
-    if(!a||!b||[a,b].some(o=>o.kind!=='shape'||!['rect','roundRect','textbox'].includes(o.geometry)))throw new Error('Connector endpoints must be existing native rectangles');
-    const points=route(sidePoint(a.bounds,fromSide),sidePoint(b.bounds,toSide),fromSide,toSide,kind,detour);
+    if([a,b].some(o=>o?.kind!=='shape'||!['rect','roundRect','textbox','ellipse'].includes(o.geometry)))
+      throw new Error('Connector endpoints must be existing native rectangles, text boxes or ellipses');
+    const auto=kind==='straight'&&(a.geometry==='ellipse'||b.geometry==='ellipse');
+    const start=port(a,b,options.fromSide??(auto?'auto':'right'));
+    const end=port(b,a,options.toSide??(auto?'auto':'left'));
+    const fromSide=start.side,toSide=end.side;
+    if(kind==='elbow'&&(!sideVector[fromSide]||!sideVector[toSide]))
+      throw new Error('Elbows use cardinal ports');
+    const points=route(start.point,end.point,fromSide,toSide,kind,detour);
     if(points[0].every((v,i)=>v===points.at(-1)[i]))throw new Error('Zero-length connector');
-    const sh=this.path(id,points,{color,width,dashed});sh.kind='connector';sh.connectorKind=kind;
-    this.edges.push({name:id,from,to,fromSide,toSide,kind,arrowWidth,arrowLength});return sh;
+    const sh=this.path(id,points,{color,width,dashed});
+    const edge={name:id,from,to,fromSide,toSide,kind,directed,arrowWidth,arrowLength};
+    Object.assign(sh,{kind:'connector',connectorKind:kind,edge,points});
+    this.edges.push(edge);
+    if(behind){
+      const entries=[...this.objects.entries()].slice(0,-1);
+      entries.splice(entries.findIndex(([n])=>n===from||n===to),0,[id,sh]);
+      this.objects=new Map(entries);
+    }
+    return sh;
+  }
+  /** Generate an SVG string without loading any presentation or raster library. */
+  async svg() {
+    const {toSVG}=await import('./vector.mjs');
+    return toSVG(this);
   }
   async export(file,{contract}={}) {
     file=path.resolve(file);
-    if(!file.endsWith('.pptx'))throw new Error('Use a .pptx output filename');
-    try{await fs.access(file);throw new Error(`Output exists: ${file}`);}catch(e){if(e.code!=='ENOENT')throw e;}
-    const PptxGenJS=pptxgen(),pptx=new PptxGenJS();
-    pptx.defineLayout({name:'FIGURE',width:this.width/96,height:this.height/96});pptx.layout='FIGURE';pptx.title=this.title;pptx.subject='Editable research figure';pptx.author='';pptx.company='';pptx.lang='en-US';
-    const slide=pptx.addSlide();slide.background={color:'FFFFFF'};slide.addNotes(`${this.title}\n${this.notes}`);
-    for(const [id,o] of this.objects){
-      if(o.kind==='image'){
-        const isWebp=o.contentType==='image/webp';
-        const dataBytes=isWebp?webpToPng(o.bytes):o.bytes;
-        const mime=isWebp?'image/png':o.contentType;
-        slide.addImage({...pos(o.bounds),data:`data:${mime};base64,${dataBytes.toString('base64')}`,objectName:id,altText:o.alt});continue;
-      }
-      const geometry=o.geometry==='textbox'?'rect':o.geometry||'rect';
-      if(!pptx.ShapeType[geometry])throw new Error(`Unsupported native shape: ${geometry}`);
-      const options={...pos(o.bounds),objectName:id};
-      const fopt=fill(o.fill),lopt=line(o);
-      if(fopt)options.fill=fopt;
-      if(lopt)options.line=lopt;
-      if(o.text){
-        const t=o.text.style,p=t.insets||{};
-        // PptxGenJS maps margin array indices as [left, right, bottom, top] -> lIns, rIns, bIns, tIns.
-        const boxOpts={...options,shape:pptx.ShapeType[geometry],align:t.alignment||'center',valign:t.verticalAlignment==='middle'?'mid':t.verticalAlignment||'mid',margin:[p.left??5,p.right??5,p.bottom??2,p.top??2].map(v=>v*.75),wrap:t.wrap!=='none',paraSpaceAfterPt:0,charSpacing:0};
-        if(o.text.runs){
-          const runs=o.text.runs.map(r=>({text:r.text,options:{fontFace:r.typeface||t.typeface||this.font,fontSize:(r.fontSize??t.fontSize??this.pt(10.5))*.75,color:color(r.color||t.color||palette.ink),bold:!!r.bold,italic:!!r.italic,...(r.subscript?{subscript:true}:{}),...(r.superscript?{superscript:true}:{}),...(r.breakLine?{breakLine:true}:{})}}));
-          slide.addText(runs,boxOpts);
-        }else{
-          slide.addText(o.text.value,{...boxOpts,fontFace:t.typeface||this.font,fontSize:(t.fontSize??this.pt(10.5))*.75,color:color(t.color||palette.ink),bold:!!t.bold,italic:!!t.italic,breakLine:false});
-        }
-      }else slide.addShape(pptx.ShapeType[geometry],options);
-    }
+    const ext=path.extname(file);
+    if(!['.svg','.pptx'].includes(ext)) throw new Error('Use a .svg or .pptx output filename');
     await fs.mkdir(path.dirname(file),{recursive:true});
+    try{await fs.access(file);throw new Error(`Output exists: ${file}`);}catch(e){if(e.code!=='ENOENT')throw e;}
+    const specFile=file.slice(0,-ext.length)+'.contract.json';
+    if(contract?.publicationWidthMm!==undefined&&(!Number.isFinite(contract.publicationWidthMm)||Math.abs(contract.publicationWidthMm-this.publicationWidthMm)>.01))
+      throw new Error('Use the same publicationWidthMm in Figure and contract');
+    const spec=contract&&{publicationWidthMm:this.publicationWidthMm,...contract};
     const dir=await fs.mkdtemp(path.join(path.dirname(file),'.figure-'));
     try{
-      const raw=path.join(dir,'raw.pptx'),manifest=path.join(dir,'manifest.json');
-      await pptx.writeFile({fileName:raw});
-      await fs.writeFile(manifest,JSON.stringify({slides:[{edges:this.edges,groups:this.groups,images:this.images,paths:[...this.objects.values()].filter(o=>['path','connector'].includes(o.kind))}]}));
-      const result=spawnSync(python,[path.join(here,'materialize.py'),raw,file,'--manifest',manifest],{encoding:'utf8'});
-      if(result.status!==0)throw new Error(result.error?.message||result.stderr||result.stdout);
-      if(contract)await fs.writeFile(file.replace(/\.pptx$/,'.contract.json'),JSON.stringify(contract,null,2),{flag:'wx'});
+      const result=path.join(dir,'result'+ext);
+      if(ext==='.svg') await fs.writeFile(result,await this.svg());
+      else{
+        const {powerpoint}=await import('./powerpoint.mjs');
+        const raw=path.join(dir,'raw.pptx'),manifest=path.join(dir,'manifest.json');
+        const adapter=await powerpoint(this,raw);
+        const paths=[...this.objects.values()].filter(o=>['path','connector'].includes(o.kind));
+        await fs.writeFile(manifest,JSON.stringify({slides:[{edges:this.edges,groups:this.groups,images:this.images,paths,...adapter}]}));
+        const build=spawnSync(python,[path.join(here,'materialize.py'),raw,result,'--manifest',manifest],{encoding:'utf8'});
+        if(build.status!==0)throw new Error(build.error?.message||build.stderr||build.stdout);
+      }
+      // Two formats of one figure may share the same independently authored assertions.
+      if(spec) {
+        try{await fs.writeFile(specFile,JSON.stringify(spec,null,2)+'\n',{flag:'wx'});}
+        catch(e){
+          if(e.code!=='EEXIST')throw e;
+          if(!isDeepStrictEqual(JSON.parse(await fs.readFile(specFile,'utf8')),spec))
+            throw new Error(`Different contract already exists: ${specFile}`);
+        }
+      }
+      await fs.copyFile(result,file,fs.constants.COPYFILE_EXCL);
     }finally{await fs.rm(dir,{recursive:true,force:true});}
     return file;
   }

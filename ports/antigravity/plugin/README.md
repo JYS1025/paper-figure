@@ -1,44 +1,13 @@
-# Paper Figure — Antigravity Plugin
+# Paper Figure for Antigravity
 
-Create and revise editable PowerPoint (`.pptx`) research figures—model architectures, methodology diagrams, process flows, and conceptual illustrations—where labels, formulas, matrix cells, shapes, and arrows stay individually editable.
+Create and revise editable scientific diagrams in SVG and native PowerPoint. Start with the manuscript, equations, code or data and design for the paper's final width. Check the saved artifact with a full-size render, print-width proof and grayscale preview.
 
-## What this plugin includes
+## Install and run
 
-- **Skill (`skills/paper-figure`)**: Full research-figure workflow with 16 curated color books, math typography review, relationship checks, offline OOXML/XSD validation, and conservative revision patching.
-- **Portable authoring engine**: Public Node.js (`PptxGenJS`) and Python (`lxml`, `Pillow`, optional `pdfplumber`) scripts with no proprietary host runtime dependencies.
+Use `agy plugin install /path/to/paper-figure` for the folder containing `plugin.json`, or place the full plugin in the appropriate App or IDE plugin directory. See [host setup](skills/paper-figure/references/antigravity-environment.md) for locations and dependencies. Use the [skill entry point](skills/paper-figure/SKILL.md) in an environment with local file and code tools.
 
-## Image workflow in Antigravity
+From `skills/paper-figure`, use `node scripts/preflight.mjs --svg` for SVG review or `node scripts/preflight.mjs` for native PowerPoint creation. Figure authoring uses Node with PptxGenJS for PowerPoint and Python for checks. Direct SVG generation is independent of the PowerPoint library. Try `node examples/coarsening.mjs OUT both`, then check each saved file using [the review guide](skills/paper-figure/references/review-and-editing.md).
 
-- **Default**: Uses the current session's built-in image capability when available—`generate_image` in **Antigravity CLI**, or the built-in `image-generator` subagent (`invoke_subagent`) in **Antigravity App / IDE**—to explore a full composition draft, then reconstructs explanatory elements as editable native PowerPoint objects.
-- **No unsolicited API onboarding**: Uses your host account session without presenting an external provider menu or inspecting API keys. External Gemini Image API setup is loaded only if you explicitly request it.
-- **Direct native authoring**: Supported whenever you ask to skip image generation or when revising an existing PPTX.
+## Optional imagery
 
-## Installation
-
-### Antigravity CLI (`agy`)
-
-```sh
-agy plugin install /path/to/paper-figure/ports/antigravity/plugin
-agy plugin list
-```
-
-### Antigravity App 2.0 / IDE
-
-Copy this plugin directory (`plugin.json`, `assets/`, `skills/`) to:
-
-- **User-wide**: `~/.gemini/config/plugins/paper-figure/`
-- **Project-scoped**: `.agents/plugins/paper-figure/`
-
-It activates automatically on the next turn and can be toggled from the Customizations page.
-
-> **Workspace note**: Antigravity discovers workspace `.agents/skills/` before user plugins. If a project already has the Codex edition installed at `.agents/skills/paper-figure/`, check which entry point is loaded so Antigravity uses this portable plugin instead of the Codex runtime.
-
-## Runtime check
-
-From the installed `skills/paper-figure` directory:
-
-```sh
-node scripts/preflight.mjs
-```
-
-Requires Node.js 20+, Python 3.10+ (`lxml`, `Pillow`, plus `pdfplumber` for PDF math review), and a saved-PPTX renderer (such as LibreOffice + Poppler `pdftoppm`) for visual inspection. If a skill-local `.venv` exists, `runtime.mjs` detects it automatically when `FIGURE_PYTHON` is unset.
+No image-model draft is required for normal work. For requested imagery, check whether `generate_image` or the `image-generator` subagent is available in this session. Keep data and annotations editable. See [image options](skills/paper-figure/references/image-options.md).

@@ -1,0 +1,194 @@
+{
+  "codex": {
+    "archive": "output/paper-figure-skill.zip",
+    "sha256": "d43d654028ffa8fea84d1fd325815a567a18744f39330e1c43187566b538230b",
+    "files": 104,
+    "proofs": [
+      {
+        "file": "coarsening.svg",
+        "counts": {
+          "text": 75,
+          "groups": 13,
+          "images": 0,
+          "edges": 14
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "coarsening.pptx",
+        "counts": {
+          "sp": 78,
+          "cxnSp": 14,
+          "grpSp": 13,
+          "pic": 0,
+          "graphicFrame": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "token-encoding.svg",
+        "counts": {
+          "text": 25,
+          "groups": 4,
+          "images": 0,
+          "edges": 11
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "token-encoding.pptx",
+        "counts": {
+          "sp": 30,
+          "cxnSp": 11,
+          "grpSp": 4,
+          "pic": 0,
+          "graphicFrame": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "chirp.svg",
+        "counts": {
+          "text": 40,
+          "groups": 85,
+          "images": 0,
+          "edges": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      }
+    ]
+  },
+  "claude": {
+    "archive": "output/paper-figure-claude-skill.zip",
+    "sha256": "88383aae87d4941b8ebb046a840b9db4403396909e00dfa70ec2b5874330a3db",
+    "files": 104,
+    "proofs": [
+      {
+        "file": "coarsening.svg",
+        "counts": {
+          "text": 75,
+          "groups": 13,
+          "images": 0,
+          "edges": 14
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "coarsening.pptx",
+        "counts": {
+          "sp": 78,
+          "cxnSp": 14,
+          "grpSp": 13,
+          "pic": 0,
+          "graphicFrame": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "token-encoding.svg",
+        "counts": {
+          "text": 25,
+          "groups": 4,
+          "images": 0,
+          "edges": 11
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "token-encoding.pptx",
+        "counts": {
+          "sp": 30,
+          "cxnSp": 11,
+          "grpSp": 4,
+          "pic": 0,
+          "graphicFrame": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "chirp.svg",
+        "counts": {
+          "text": 40,
+          "groups": 85,
+          "images": 0,
+          "edges": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      }
+    ]
+  },
+  "antigravity": {
+    "archive": "output/paper-figure-antigravity-plugin.zip",
+    "sha256": "8f9ddba932545c6cc61c8ae508795428e3f9c696dfb3b8ca98677e697051542d",
+    "files": 108,
+    "proofs": [
+      {
+        "file": "coarsening.svg",
+        "counts": {
+          "text": 75,
+          "groups": 13,
+          "images": 0,
+          "edges": 14
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "coarsening.pptx",
+        "counts": {
+          "sp": 78,
+          "cxnSp": 14,
+          "grpSp": 13,
+          "pic": 0,
+          "graphicFrame": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "token-encoding.svg",
+        "counts": {
+          "text": 25,
+          "groups": 4,
+          "images": 0,
+          "edges": 11
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "token-encoding.pptx",
+        "counts": {
+          "sp": 30,
+          "cxnSp": 11,
+          "grpSp": 4,
+          "pic": 0,
+          "graphicFrame": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "chirp.svg",
+        "counts": {
+          "text": 40,
+          "groups": 85,
+          "images": 0,
+          "edges": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      }
+    ]
+  }
+}

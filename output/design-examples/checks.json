@@ -1,0 +1,68 @@
+[
+  {
+    "file": "tracking-ablation.svg",
+    "sha256": "6643819004d236be6faf41be2306dd4781618e413b28c0e5a41bfd18387ef8f5",
+    "renderer": "sharp 0.35.5 / librsvg 2.63.2",
+    "publicationWidthMm": 178,
+    "previewWidthPx": 673,
+    "counts": {
+      "text": 101,
+      "groups": 27,
+      "images": 0,
+      "edges": 0
+    },
+    "checksPassed": true,
+    "warnings": [],
+    "textPt": [
+      8,
+      10.3
+    ],
+    "textMeasurement": "declared sizes at placement width"
+  },
+  {
+    "file": "neighborhoods.svg",
+    "sha256": "53a9d8cc22b615663ad1129034772360d8e8f803b830e8667ca77da901e43d99",
+    "renderer": "sharp 0.35.5 / librsvg 2.63.2",
+    "publicationWidthMm": 177.8,
+    "previewWidthPx": 672,
+    "counts": {
+      "text": 17,
+      "groups": 9,
+      "images": 0,
+      "edges": 0
+    },
+    "checksPassed": true,
+    "warnings": [],
+    "textPt": [
+      8,
+      12
+    ],
+    "textMeasurement": "declared sizes at placement width"
+  },
+  {
+    "file": "neighborhoods.pptx",
+    "sha256": "8a87207e9f0be07209f95e72599415514db05e99643f66506b8659bab8cb7f46",
+    "renderer": "LibreOffice → PDF → Poppler",
+    "publicationWidthMm": 177.8,
+    "previewWidthPx": 672,
+    "counts": {
+      "sp": 79,
+      "cxnSp": 0,
+      "grpSp": 9,
+      "pic": 0,
+      "graphicFrame": 0
+    },
+    "checksPassed": true,
+    "warnings": [],
+    "textPt": [
+      7.99,
+      12
+    ],
+    "textMeasurement": "PDF glyph sizes",
+    "fonts": [
+      "LiberationSans",
+      "LiberationSans-Bold",
+      "LiberationSans-Italic"
+    ]
+  }
+]

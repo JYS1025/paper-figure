@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="88.9mm" height="54.6806mm" viewBox="0 0 252 155" role="img" aria-labelledby="title desc" font-family="Times New Roman, Times, Liberation Serif, serif">
+  <title id="title">Pooled and site-balanced means</title>
+  <desc id="desc">Synthetic example. Each cell is an observation. The two bars show weights proportional to sample count or equal per site. Each segment is labeled with its site.</desc>
+  <rect x="0" y="0" width="252" height="155" fill="#FFFFFF" stroke="none" stroke-width="0.65" id="paper" />
+  <g id="observations">
+    <text x="3" y="11" text-anchor="start" data-role="panel" fill="#172734" font-size="11" font-weight="700" id="a-panel">a</text>
+    <text x="18" y="11" text-anchor="start" data-role="heading" fill="#172734" font-size="10" font-weight="700" id="a-heading">Observations by site</text>
+    <text x="249" y="11" text-anchor="end" data-role="heading" fill="#172734" font-size="10" font-weight="700" id="a-numeric">Mean</text>
+    <path d="M3 16L249 16" fill="none" stroke="#334655" stroke-width="0.7" stroke-linejoin="round" />
+    <g id="site-A">
+      <text x="3" y="32" text-anchor="start" data-role="row" fill="#172734" font-size="8.5" font-weight="400" id="A-name">Site A</text>
+      <rect x="63" y="22" width="19.5" height="14" fill="#E2F0D9" stroke="#334655" stroke-width="0.55" id="A-0" data-site="A" />
+      <text x="72.75" y="32" text-anchor="middle" data-role="cell" fill="#172734" font-size="9" font-weight="400" id="A-0-label">1</text>
+      <rect x="85.5" y="22" width="19.5" height="14" fill="#E2F0D9" stroke="#334655" stroke-width="0.55" id="A-1" data-site="A" />
+      <text x="95.25" y="32" text-anchor="middle" data-role="cell" fill="#172734" font-size="9" font-weight="400" id="A-1-label">1</text>
+      <rect x="108" y="22" width="19.5" height="14" fill="#E2F0D9" stroke="#334655" stroke-width="0.55" id="A-2" data-site="A" />
+      <text x="117.75" y="32" text-anchor="middle" data-role="cell" fill="#172734" font-size="9" font-weight="400" id="A-2-label">2</text>
+      <rect x="130.5" y="22" width="19.5" height="14" fill="#E2F0D9" stroke="#334655" stroke-width="0.55" id="A-3" data-site="A" />
+      <text x="140.25" y="32" text-anchor="middle" data-role="cell" fill="#172734" font-size="9" font-weight="400" id="A-3-label">2</text>
+      <rect x="153" y="22" width="19.5" height="14" fill="#E2F0D9" stroke="#334655" stroke-width="0.55" id="A-4" data-site="A" />
+      <text x="162.75" y="32" text-anchor="middle" data-role="cell" fill="#172734" font-size="9" font-weight="400" id="A-4-label">3</text>
+      <rect x="175.5" y="22" width="19.5" height="14" fill="#E2F0D9" stroke="#334655" stroke-width="0.55" id="A-5" data-site="A" />
+      <text x="185.25" y="32" text-anchor="middle" data-role="cell" fill="#172734" font-size="9" font-weight="400" id="A-5-label">3</text>
+      <path d="M199 29L213 29" fill="none" stroke="#AAB6BD" stroke-width="0.5" stroke-linejoin="round" stroke-dasharray="1.5 2" />
+      <text x="249" y="32" text-anchor="end" data-role="result" fill="#172734" font-size="9.5" font-weight="700" id="A-mean">2.00</text>
+    </g>
+    <g id="site-B">
+      <text x="3" y="51" text-anchor="start" data-role="row" fill="#172734" font-size="8.5" font-weight="400" id="B-name">Site B</text>
+      <rect x="63" y="41" width="19.5" height="14" fill="#DEEBF7" stroke="#334655" stroke-width="0.55" id="B-0" data-site="B" />
+      <text x="72.75" y="51" text-anchor="middle" data-role="cell" fill="#172734" font-size="9" font-weight="400" id="B-0-label">4</text>
+      <rect x="85.5" y="41" width="19.5" height="14" fill="#DEEBF7" stroke="#334655" stroke-width="0.55" id="B-1" data-site="B" />
+      <text x="95.25" y="51" text-anchor="middle" data-role="cell" fill="#172734" font-size="9" font-weight="400" id="B-1-label">6</text>
+      <path d="M109 48L213 48" fill="none" stroke="#AAB6BD" stroke-width="0.5" stroke-linejoin="round" stroke-dasharray="1.5 2" />
+      <text x="249" y="51" text-anchor="end" data-role="result" fill="#172734" font-size="9.5" font-weight="700" id="B-mean">5.00</text>
+    </g>
+    <g id="site-C">
+      <text x="3" y="70" text-anchor="start" data-role="row" fill="#172734" font-size="8.5" font-weight="400" id="C-name">Site C</text>
+      <rect x="63" y="60" width="19.5" height="14" fill="#FBE5D6" stroke="#334655" stroke-width="0.55" id="C-0" data-site="C" />
+      <text x="72.75" y="70" text-anchor="middle" data-role="cell" fill="#172734" font-size="9" font-weight="400" id="C-0-label">8</text>
+      <path d="M86.5 67L213 67" fill="none" stroke="#AAB6BD" stroke-width="0.5" stroke-linejoin="round" stroke-dasharray="1.5 2" />
+      <text x="249" y="70" text-anchor="end" data-role="result" fill="#172734" font-size="9.5" font-weight="700" id="C-mean">8.00</text>
+    </g>
+  </g>
+  <g id="relative-weights">
+    <text x="3" y="94" text-anchor="start" data-role="panel" fill="#172734" font-size="11" font-weight="700" id="b-panel">b</text>
+    <text x="18" y="94" text-anchor="start" data-role="heading" fill="#172734" font-size="10" font-weight="700" id="b-heading">Relative weights</text>
+    <text x="249" y="94" text-anchor="end" data-role="heading" fill="#172734" font-size="10" font-weight="700" id="b-numeric">Estimate</text>
+    <path d="M3 99L249 99" fill="none" stroke="#334655" stroke-width="0.7" stroke-linejoin="round" />
+    <g id="pooled">
+      <text x="3" y="117" text-anchor="start" data-role="row" fill="#172734" font-size="8.5" font-weight="400" id="pooled-name">Per sample</text>
+      <rect x="63" y="107" width="90" height="14" fill="#E2F0D9" stroke="#334655" stroke-width="0.55" id="pooled-A" data-site="A" />
+      <text x="108" y="117" text-anchor="middle" data-role="key" fill="#172734" font-size="8.5" font-weight="700" id="pooled-A-label">A</text>
+      <rect x="153" y="107" width="30" height="14" fill="#DEEBF7" stroke="#334655" stroke-width="0.55" id="pooled-B" data-site="B" />
+      <text x="168" y="117" text-anchor="middle" data-role="key" fill="#172734" font-size="8.5" font-weight="700" id="pooled-B-label">B</text>
+      <rect x="183" y="107" width="15" height="14" fill="#FBE5D6" stroke="#334655" stroke-width="0.55" id="pooled-C" data-site="C" />
+      <text x="190.5" y="117" text-anchor="middle" data-role="key" fill="#172734" font-size="8.5" font-weight="700" id="pooled-C-label">C</text>
+      <text x="249" y="117" text-anchor="end" data-role="result" fill="#172734" font-size="9.5" font-weight="700" id="pooled-estimate">3.33</text>
+    </g>
+    <g id="balanced">
+      <text x="3" y="141" text-anchor="start" data-role="row" fill="#172734" font-size="8.5" font-weight="400" id="balanced-name">Per site</text>
+      <rect x="63" y="131" width="45" height="14" fill="#E2F0D9" stroke="#334655" stroke-width="0.55" id="balanced-A" data-site="A" />
+      <text x="85.5" y="141" text-anchor="middle" data-role="key" fill="#172734" font-size="8.5" font-weight="700" id="balanced-A-label">A</text>
+      <rect x="108" y="131" width="45" height="14" fill="#DEEBF7" stroke="#334655" stroke-width="0.55" id="balanced-B" data-site="B" />
+      <text x="130.5" y="141" text-anchor="middle" data-role="key" fill="#172734" font-size="8.5" font-weight="700" id="balanced-B-label">B</text>
+      <rect x="153" y="131" width="45" height="14" fill="#FBE5D6" stroke="#334655" stroke-width="0.55" id="balanced-C" data-site="C" />
+      <text x="175.5" y="141" text-anchor="middle" data-role="key" fill="#172734" font-size="8.5" font-weight="700" id="balanced-C-label">C</text>
+      <text x="249" y="141" text-anchor="end" data-role="result" fill="#172734" font-size="9.5" font-weight="700" id="balanced-estimate">5.00</text>
+    </g>
+  </g>
+</svg>

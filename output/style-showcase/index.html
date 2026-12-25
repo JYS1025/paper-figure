@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>논문 그림 세 가지 · Paper Figure</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152f36;--muted:#536967;--line:#d5dfdc;--green:#086354;--bg:#f4f6f3;color:var(--ink);background:var(--bg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0 auto;padding:0 clamp(15px,4vw,60px) 50px;max-width:1240px}
+header,nav,.top,.meta,.files,.tools,.palette,footer{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+header,nav,.top,.meta,footer{justify-content:space-between}
+header{padding:32px 0 15px}
+.brand{font:italic bold 27px Georgia,serif;color:var(--green);letter-spacing:-1px}
+header small{font-weight:600;font-size:12px;color:var(--muted);letter-spacing:.14em}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,3.25vw,42px);line-height:1.4;letter-spacing:-.05em}
+.intro{margin:7px 0 20px;font-size:15px;color:var(--muted)}
+a{color:var(--green);font-weight:600;text-decoration-thickness:1px;text-underline-offset:4px}
+a:focus-visible,input:focus-visible{outline:3px solid #dc9810;outline-offset:4px}
+a:hover{color:#903f17}
+nav{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0;font-size:14px;margin-bottom:22px}
+nav a{text-decoration:none}
+label{cursor:pointer;white-space:nowrap}
+input{accent-color:var(--green);margin:0 6px 1px 0;vertical-align:middle;width:15px;height:15px}
+.button{border:1px solid #b4c9c3;border-radius:6px;padding:6px 12px;font-size:14px;text-decoration:none}
+.button:first-child{background:var(--green);border-color:var(--green);color:white}
+.button:hover{background:#e7f1ed;color:var(--ink)}
+article{border:1px solid var(--line);background:white;border-radius:10px;margin:0 0 30px;padding:clamp(17px,3vw,34px);scroll-margin-top:16px}
+.top{padding-bottom:15px;border-bottom:1px solid var(--line)}
+.kicker{color:var(--green);font-size:13px;font-weight:700;letter-spacing:.03em}
+h2{font-size:clamp(20px,2.2vw,25px);line-height:1.4;margin:5px 0 0;letter-spacing:-.045em}
+.files{gap:7px}
+figure{margin:0}
+.art{display:block;max-width:100%;margin:25px auto 20px;line-height:0;cursor:zoom-in}
+.art img{width:100%;height:auto}
+body:has(#gray:checked) .art img{filter:grayscale(100%)}
+body:has(#paper:checked) .art{width:var(--print)}
+figcaption{font-size:15px;margin-top:23px;max-width:92ch}
+figcaption strong{color:var(--green)}
+.meta{border-top:1px solid var(--line);padding-top:15px;margin-top:19px;color:var(--muted);font-size:13px}
+.meta .files{gap:14px}
+.palette{gap:8px}
+.palette i{display:inline-block;width:18px;height:18px;background:var(--chip);border:1px solid #00000015;border-radius:50%}
+.palette span{margin-left:4px}
+details,footer{font-size:14px;color:var(--muted)}
+summary{cursor:pointer;color:var(--green);font-weight:600;display:list-item}
+details p{margin-top:8px;max-width:94ch}
+footer{border-top:1px solid var(--line);margin-top:24px;padding-top:14px}
+@media(max-width:680px){header{padding:18px 0 12px}nav .tools{gap:13px}.brand{font-size:24px}.files{flex-wrap:wrap}.art{margin:18px auto}figcaption{font-size:14px}.top .files{margin-top:3px}.meta{align-items:flex-start;flex-direction:column}.art img{min-width:0}}
+@media print{body{background:#fff;padding:0}header,h1,.intro,nav,.files,details,footer{display:none}article{padding:0;border:none;margin:0;break-inside:avoid;break-after:page}.art{width:var(--print)}article:last-child{break-after:auto}}
+</style>
+<body id="start">
+<header><div class="brand" lang="en">Paper Figure</div><small>STYLE STUDIES &nbsp; / &nbsp; 01–03</small></header>
+<h1>논문 그림 세 가지</h1>
+<p class="intro">세 논문의 색과 서체, 패널 구성에서 출발해 새로 그린 예제입니다. 모든 수치와 장면은 설명을 위해 만들었습니다.</p>
+<nav aria-label="그림 탐색과 보기 설정">
+  <div class="tools"><a href="#cvpr">01 &nbsp;CVPR</a><a href="#neurips">02 &nbsp;NeurIPS</a><a href="#nature">03 &nbsp;Nature</a></div>
+  <div class="tools"><label><input id="paper" type="checkbox">논문 폭으로 보기</label><label><input id="gray" type="checkbox">흑백</label><a href="samples.pdf">인쇄용 PDF ↗</a></div>
+</nav>
+<main>
+<article id="cvpr" style="--print:177.8mm">
+  <div class="top">
+    <div><div class="kicker">01 &nbsp; / &nbsp; CVPR &nbsp; · &nbsp; VGGT, Fig. 2</div><h2>서로 다른 세 시점에서 찾은 등대의 불빛</h2></div>
+    <div class="files"><a class="button" href="triangulation.svg" download>SVG</a><a class="button" href="triangulation.pptx" download>PPTX</a><a class="button" href="triangulation.png" download>PNG</a></div>
+  </div>
+  <figure>
+    <a class="art" href="triangulation.svg"><img width="1008" height="430" src="triangulation.svg" alt="세 시점의 등대에서 각 특징 맵과 점수 맵으로 이어지는 행 세 개. 오른쪽에서는 세 광선이 등대의 불빛에서 만난다."></a>
+    <figcaption><strong>시점마다 한 가지 색을 유지했습니다.</strong> 주황·연두·하늘색을 따라가면 입력 영상이 오른쪽의 어느 투영면에 해당하는지 알 수 있습니다. 두 시점에서 계산한 불빛의 위치는 (0, 0, 2.2)입니다. 세 번째 시점에서 위치를 다시 확인했습니다. 특징 맵과 점수 맵은 원리를 설명하는 예시입니다.</figcaption>
+  </figure>
+  <div class="meta">
+    <div class="palette" aria-label="카메라별 색"><i style="--chip:#F4B183" title="#F4B183"></i><i style="--chip:#A9D18E" title="#A9D18E"></i><i style="--chip:#9DC3E6" title="#9DC3E6"></i><span>Times New Roman &nbsp; · &nbsp; 177.8 mm</span></div>
+    <div class="files"><a href="triangulation.style.json">팔레트와 서체</a><a href="triangulation.data.json">카메라 좌표</a><a href="source/triangulation.mjs">그리기 코드</a></div>
+  </div>
+</article>
+<article id="neurips" style="--print:177.8mm">
+  <div class="top">
+    <div><div class="kicker">02 &nbsp; / &nbsp; NeurIPS &nbsp; · &nbsp; Flamingo, Fig. 3</div><h2>한 번의 학습으로 달라지는 저랭크 어댑터의 출력</h2></div>
+    <div class="files"><a class="button" href="adapter.svg" download>SVG</a><a class="button" href="adapter.pptx" download>PPTX</a><a class="button" href="adapter.png" download>PNG</a></div>
+  </div>
+  <figure>
+    <a class="art" href="adapter.svg"><img width="1008" height="384" src="adapter.svg" alt="고정된 행렬과 학습하는 두 벡터의 연산 경로, 두 벡터의 외적으로 만든 갱신 행렬, 네 출력의 갱신 전후 값과 목표를 나란히 표시한 그림."></a>
+    <figcaption><strong>고정된 행렬은 파랑, 학습하는 두 벡터는 연보라로 구분했습니다.</strong> 처음에는 b가 0이라 첫 단계에서 b만 변합니다. 학습률을 0.5로 두면 오른쪽의 네 출력이 각각 목표까지 거리의 절반만큼 이동합니다. 이 예제에서 손실은 5에서 1.25로 줄어듭니다.</figcaption>
+  </figure>
+  <div class="meta">
+    <div class="palette" aria-label="고정 층과 학습 층의 색"><i style="--chip:#6D9EEB" title="#6D9EEB"></i><i style="--chip:#E6D6FF" title="#E6D6FF"></i><i style="--chip:#E0F0FF" title="#E0F0FF"></i><span>Courier New · Times New Roman · Arial &nbsp; / &nbsp; 177.8 mm</span></div>
+    <div class="files"><a href="adapter.style.json">팔레트와 서체</a><a href="adapter.data.json">행렬과 계산값</a><a href="source/adapter.mjs">그리기 코드</a></div>
+  </div>
+</article>
+<article id="nature" style="--print:183mm">
+  <div class="top">
+    <div><div class="kicker">03 &nbsp; / &nbsp; Nature &nbsp; · &nbsp; Aurora, Fig. 4</div><h2>곡선 궤적 16개에서 비교한 두 예측 방식</h2></div>
+    <div class="files"><a class="button" href="tracks.svg" download>SVG</a><a class="button" href="tracks.pptx" download>PPTX</a><a class="button" href="tracks.png" download>PNG</a></div>
+  </div>
+  <figure>
+    <a class="art" href="tracks.svg"><img width="1038" height="424" src="tracks.svg" alt="모의 궤적 한 개, 시간별 예측 오차 중앙값과 사분위 범위, 16개 궤적별 두 예측의 24시간 오차 쌍."></a>
+    <figcaption><strong>같은 기호로 개별 궤적과 전체 결과를 연결했습니다.</strong> 주황 마름모는 직진 예측, 파란 원은 회전 예측입니다. 24시간 뒤 오차 중앙값은 각각 39.5 km와 9.3 km입니다. 회전 예측의 오차가 더 작은 궤적은 16개 중 14개입니다. a의 색은 모의 추적자 농도, b의 띠는 오차의 사분위 범위입니다.</figcaption>
+  </figure>
+  <div class="meta">
+    <div class="palette" aria-label="두 예측 방식과 기준 경로의 색"><i style="--chip:#B45F06" title="#B45F06"></i><i style="--chip:#0072B2" title="#0072B2"></i><i style="--chip:#242424" title="#242424"></i><span>Arial &nbsp; · &nbsp; 183 mm</span></div>
+    <div class="files"><a href="tracks.style.json">팔레트와 서체</a><a href="tracks.data.json">궤적과 오차</a><a href="source/tracks.mjs">그리기 코드</a></div>
+  </div>
+</article>
+</main>
+<details>
+  <summary>스타일을 재사용하거나 인쇄할 때</summary>
+  <p>논문명과 그림 번호는 시각적 참고 출처입니다. 각 학회와 저널의 공식 규격은 따로 확인해 주세요. 각 그림의 스타일 JSON을 paper-figure에서 불러오면 기본 팔레트와 서체 설정을 다시 쓸 수 있습니다. 실제 글자 크기와 보조색, 수식 서체 등의 조정은 각 그림의 코드에 남겼습니다.</p>
+  <p>그림을 누르면 SVG 원본이 열립니다. 화면에서의 논문 폭은 기기와 확대율에 따라 달라집니다. 정확한 폭으로 출력하려면 PDF를 실제 크기(100%)로 인쇄하세요. PPTX는 LibreOffice에서 검토했으며 PDF에는 대체 서체인 Liberation 계열이 들어 있습니다.</p>
+  <p><a href="source/drawing.mjs">공통 그리기 코드</a> &nbsp; · &nbsp; <a href="checks.json">검증 기록</a> &nbsp; · &nbsp; <a href="README.md">재생성 방법</a></p>
+</details>
+<footer><span>Paper Figure &nbsp; / &nbsp; 세 가지 합성 예제</span><a href="#start">처음으로 ↑</a></footer>
+</body>
+</html>

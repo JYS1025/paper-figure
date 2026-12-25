@@ -1,0 +1,156 @@
+{
+  "publicationWidthMm": 177.8,
+  "minBodyPt": 7.5,
+  "minScriptPt": 5.5,
+  "slides": [
+    {
+      "nodes": {
+        "v1": "1",
+        "s1A": "1",
+        "s1B": "0",
+        "s1C": "0",
+        "v2": "2",
+        "s2A": "1",
+        "s2B": "0",
+        "s2C": "0",
+        "v3": "3",
+        "s3A": "1",
+        "s3B": "0",
+        "s3C": "0",
+        "v4": "4",
+        "s4A": "0",
+        "s4B": "1",
+        "s4C": "0",
+        "v5": "5",
+        "s5A": "0",
+        "s5B": "1",
+        "s5C": "0",
+        "v6": "6",
+        "s6A": "0",
+        "s6B": "1",
+        "s6C": "0",
+        "v7": "7",
+        "s7A": "0",
+        "s7B": "0",
+        "s7C": "1",
+        "v8": "8",
+        "s8A": "0",
+        "s8B": "0",
+        "s8C": "1",
+        "wAA": "6",
+        "wAB": "2",
+        "wAC": "1",
+        "wBA": "2",
+        "wBB": "6",
+        "wBC": "1",
+        "wCA": "1",
+        "wCB": "1",
+        "wCC": "2",
+        "countAB": "2",
+        "countAC": "1",
+        "countBC": "1",
+        "part1": "Input graph",
+        "part2": "Assignment",
+        "part3": "Pooled graph",
+        "formula": "STAS ="
+      },
+      "groups": [
+        "assignment",
+        "adjacency"
+      ],
+      "members": {
+        "adjacency": [
+          "rowA",
+          "rowB",
+          "rowC"
+        ]
+      },
+      "edges": [
+        {
+          "from": "v1",
+          "to": "v2",
+          "directed": false,
+          "dashed": false
+        },
+        {
+          "from": "v2",
+          "to": "v3",
+          "directed": false,
+          "dashed": false
+        },
+        {
+          "from": "v1",
+          "to": "v3",
+          "directed": false,
+          "dashed": false
+        },
+        {
+          "from": "v3",
+          "to": "v4",
+          "directed": false,
+          "dashed": false
+        },
+        {
+          "from": "v2",
+          "to": "v5",
+          "directed": false,
+          "dashed": false
+        },
+        {
+          "from": "v4",
+          "to": "v5",
+          "directed": false,
+          "dashed": false
+        },
+        {
+          "from": "v5",
+          "to": "v6",
+          "directed": false,
+          "dashed": false
+        },
+        {
+          "from": "v4",
+          "to": "v6",
+          "directed": false,
+          "dashed": false
+        },
+        {
+          "from": "v6",
+          "to": "v7",
+          "directed": false,
+          "dashed": false
+        },
+        {
+          "from": "v7",
+          "to": "v8",
+          "directed": false,
+          "dashed": false
+        },
+        {
+          "from": "v3",
+          "to": "v8",
+          "directed": false,
+          "dashed": false
+        },
+        {
+          "from": "poolA",
+          "to": "poolB",
+          "directed": false,
+          "dashed": false
+        },
+        {
+          "from": "poolA",
+          "to": "poolC",
+          "directed": false,
+          "dashed": false
+        },
+        {
+          "from": "poolB",
+          "to": "poolC",
+          "directed": false,
+          "dashed": false
+        }
+      ]
+    }
+  ]
+}

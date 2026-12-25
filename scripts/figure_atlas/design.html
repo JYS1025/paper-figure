@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="pdf-root" content="<!--PDFROOT-->">
+<title>Figure Atlas · 논문 그림 설계 노트</title>
+<style>
+:root{font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--bg:#f7f8f5;--ink:#182e2b;--accent:#096553;--quiet:#516760;--rule:#dce3de;--light:#e8f2ed;--mark:#b64918;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink);background:var(--bg);letter-spacing:-.018em}
+*{box-sizing:border-box}body,h1,h2,h3,h4,p,figure,dl,dd{margin:0}body{word-break:keep-all;overflow-wrap:anywhere}button,select,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}button,select,a,summary{cursor:pointer}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+button{background:none;border:0;padding:0}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #c87d36;outline-offset:3px}button:hover{color:var(--accent)}
+[hidden]{display:none!important}header{background:#fff;border-bottom:1px solid var(--rule)}.wrap{max-width:1660px;margin:auto;padding-inline:clamp(18px,3vw,46px)}
+.mast,.row,.tools,.sideHeader,.cardHead,.legs,.figLinks,.call,.mini,.buttons,footer{display:flex;align-items:center;gap:12px}.mast{min-height:64px;justify-content:space-between;flex-wrap:wrap;padding-block:10px}
+.logo{font:600 24px Georgia,serif;letter-spacing:-1px;display:flex;align-items:center;gap:9px}.logo svg{color:var(--accent)}.crumb{border-left:1px solid var(--rule);padding-left:13px;color:var(--quiet);font-size:13px}
+.btn,select,.navToggle{font-size:13px;line-height:1.35;min-height:36px;border:1px solid #cbd7d0;border-radius:7px;background:#fff;padding:7px 12px;font-weight:570}.btn:hover,select:hover{background:#f1f6f2;text-decoration:none}.solid{background:var(--accent);color:white;border-color:var(--accent)}.solid:hover{background:#104d41;color:white}
+nav a,.tools button{font-size:13px;font-weight:560}.shell{display:grid;grid-template-columns:clamp(246px,20vw,303px) minmax(0,1fr);gap:clamp(18px,2.5vw,44px);align-items:start}
+aside{position:sticky;top:0;max-height:100vh;overflow:auto;padding:26px 4px 30px 1px;scrollbar-width:thin}.sideHeader{justify-content:space-between;margin-bottom:12px;font-size:16px;letter-spacing:-.03em}.num{font:12px/1.4 var(--mono);color:var(--quiet);font-variant-numeric:tabular-nums}
+#search{width:100%;padding:10px 12px;border:1px solid #ced9d2;border-radius:8px;background:#fff;font-size:14px}#nav{padding-bottom:8px}
+#nav h3,.kicker,.meta,.labels{font-size:12px;color:var(--quiet);font-weight:600}#nav h3{margin:21px 8px 5px;display:flex;gap:6px;align-items:center}#nav h3:after{content:"";height:1px;background:var(--rule);flex:1}
+.item{display:grid;grid-template-columns:24px auto 23px;align-items:baseline;gap:2px;font-size:13.5px;text-align:left;width:100%;line-height:1.4;padding:8px;border-radius:6px;letter-spacing:-.035em;color:#243a34}.item span:first-child,.item small{font:11.5px/1.3 var(--mono);color:var(--quiet)}.item small{text-align:right}
+.item:hover,.result:hover{background:#e9efeb;text-decoration:none}.item[aria-current=page]{color:var(--accent);background:#dfeee6;font-weight:700}.item[aria-current=page] span{color:inherit}
+.result{display:block;color:var(--ink);font-size:13px;line-height:1.5;border-bottom:1px solid var(--rule);padding:10px 6px}.result small{display:block;color:var(--quiet);font-size:12px;margin-top:2px}
+main{padding:25px 0 36px;min-width:0}.mini,.cardHead,.figLinks,footer{justify-content:space-between}.mini{flex-wrap:wrap}.scope{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px;color:var(--quiet)}.scope span:first-child{font-weight:670;color:var(--accent)}
+h1{font-size:clamp(25px,2.15vw,37px);line-height:1.27;letter-spacing:-.05em;margin:7px 0 8px}.question{font-size:16px;color:var(--quiet)}
+.ruleTop{display:flex;justify-content:space-between;align-items:center;gap:10px}.navigation{display:flex;gap:5px;flex-shrink:0}.arrow{font-size:17px;padding:3px;width:33px;min-height:32px;line-height:1}
+.focus{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--light);border:1px solid #d9e8df;border-radius:9px;margin:19px 0 22px;padding:15px 0}
+.focus section{display:flex;align-items:baseline;padding:0 20px;gap:12px}.focus section+section{border-left:1px solid #c9ddd0}.tag{font-size:12px;font-weight:700;flex:none;color:var(--accent)}.focus p{font-size:14px;line-height:1.55}
+.rowTitle{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:8px 0 10px;flex-wrap:wrap}
+h2{font-size:18px;line-height:1.45;letter-spacing:-.04em}h3{font-size:16px;letter-spacing:-.03em}small,.muted{font-size:12.5px;color:var(--quiet)}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;align-items:start}.pair.single{grid-template-columns:minmax(0,1fr)}
+figure{display:flex;flex-direction:column;background:white;border:1px solid var(--rule);border-radius:12px;min-width:0;overflow:hidden}
+.cardHead{padding:14px 16px 6px;gap:10px;flex-wrap:wrap}.cardHead select{max-width:100%;min-width:0;flex:1;background:#f9faf8;border:1px solid var(--rule);padding:6px 10px;font-size:14px}
+.figureID{color:var(--accent);font:650 17px Georgia,serif}.meta{font-size:12px;font-weight:480}.preview{--h:clamp(205px,19vw,333px);height:var(--h);display:flex;align-items:center;justify-content:center;margin:8px 16px 10px}
+.canvas{position:relative;width:min(100%,var(--w));display:block;cursor:zoom-in}.canvas img{width:100%;display:block;max-height:var(--h);object-fit:contain}.region{position:absolute;border:2px solid var(--mark);pointer-events:none;box-shadow:0 0 0 1px #fff,inset 0 0 0 1px #fffd;background:#ff8e1811;z-index:1}
+.legs{flex-wrap:wrap;gap:5px 6px;padding:0 16px;margin-bottom:11px}.mark{border:1px solid var(--rule);font-size:12px;padding:5px 8px;border-radius:6px;text-align:left;line-height:1.4;color:#354e46}.mark b{color:var(--mark);padding-right:5px;font:600 11px var(--mono)}.mark[aria-pressed=true],.mark:hover{border-color:#e1a67d;background:#fff4eb;color:#783914}
+.explain{padding:12px 16px 14px;display:grid;gap:10px;border-top:1px solid #ecf0ed;flex:1;align-content:start}.explain p{font-size:14px;line-height:1.62}.explain b{font-size:12px;color:var(--accent);margin-right:8px;white-space:nowrap}.explain p+p b{color:#824420}.figLinks{font-size:12px;color:var(--quiet);flex-wrap:wrap;gap:5px 10px;margin:0 16px;padding:11px 0;border-top:1px solid #ecf0ed}.figLinks .row{gap:10px;flex-wrap:wrap}
+.recipe{margin-top:24px;padding-bottom:16px}.recipe dl{border-block:1px solid var(--rule);font-size:14px;line-height:1.7;margin-top:11px}.recipe dl div{display:grid;grid-template-columns:95px 1fr;gap:14px;align-items:baseline;padding:12px 0}.recipe dl div+div{border-top:1px solid #e5eae5}.recipe dt{font-weight:650;color:var(--accent)}.recipe a{margin-left:6px;font-weight:650}
+.rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(177px,1fr));gap:10px}.tile{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:10px;min-width:0;text-align:left;display:flex;gap:7px;flex-direction:column;align-items:stretch;text-decoration:none;color:inherit}.tile:hover{border-color:var(--accent);text-decoration:none}.tile[aria-current=true]{border-color:#518e7f;box-shadow:inset 0 0 0 1px #518e7f}.tile img{width:100%;height:96px;object-fit:contain}.tile b{font-size:13px;line-height:1.25}.tile small{font-size:12px;line-height:1.45}
+footer{flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:26px;padding:18px 0;font-size:12px;color:var(--quiet)}dialog{color:inherit;padding:0;border:1px solid var(--rule);border-radius:14px;width:min(740px,94vw);max-height:92vh;overscroll-behavior:contain}dialog::backdrop{background:#12272285}
+.dhead{position:sticky;top:0;background:#fff;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:14px 20px}.dbody{padding:18px 20px;font-size:14px;line-height:1.65}.dbody p{margin:0 0 12px}.dbody h3{margin:18px 0 8px}.dbody h3:first-child{margin-top:0}
+.tables{overflow:auto;margin:10px 0 16px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}th,td{white-space:nowrap;text-align:right;border-bottom:1px solid var(--rule);padding:8px}th{background:var(--bg)}td:first-child,th:first-child{text-align:left}textarea{padding:15px;width:100%;height:295px;background:var(--bg);border:1px solid var(--rule);border-radius:8px;resize:vertical;font-size:14px;line-height:1.7}
+#zoom{width:min(1220px,96vw)}#zoom .preview{--h:min(62vh,730px);margin:12px 20px 15px}#zoom .canvas{cursor:zoom-out}body:has(dialog[open]){overflow:hidden}.navToggle{display:none}#toast{color:var(--accent);font-size:12px}
+@media(max-width:1170px){.wrap{padding-inline:23px}.shell{grid-template-columns:233px minmax(0,1fr);gap:22px}.cardHead .meta{width:100%;padding-left:25px}.cardHead{gap:5px 10px}.focus section{padding:0 12px;gap:8px}.item{font-size:13px}.cardHead select{font-size:13px}.tools{gap:8px}.crumb{display:none}}
+@media(max-width:955px){.shell{display:block}aside{position:static;max-height:none;padding:0}.sideHeader{display:none}.navToggle{display:inline-block}#side{display:none;padding:16px 0 8px}#side.open{display:block}#nav{columns:2;column-gap:20px}#nav section,.result{break-inside:avoid}.preview{--h:235px}.tools{gap:9px}main{padding-top:18px}.cardHead .meta{padding-left:0}.question{font-size:15px}}
+@media(max-width:690px){.wrap{padding-inline:15px}.logo{font-size:20px}.logo svg{width:22px}.mast{gap:8px}.mast .tools{width:100%;flex-wrap:wrap;justify-content:space-between}.mast .btn,.navToggle{min-height:32px;font-size:12.5px}.pair,.focus{grid-template-columns:1fr}.focus{padding:0 13px;margin:14px 0 18px}.focus section{padding:10px 0}.focus section+section{border:0;border-top:1px solid #c9ddd0}.preview{--h:220px}.cardHead .meta{width:auto}.recipe dl div{grid-template-columns:1fr;gap:2px}#nav{columns:1}.rail{grid-template-columns:1fr 1fr}.tile img{height:74px}.ruleTop{align-items:flex-start;flex-direction:column;gap:0}.rowTitle .muted{width:100%}.mini{gap:8px}.buttons{flex-wrap:wrap}.dbody{padding:13px}.dhead{padding:10px 13px}.figLinks{font-size:12.5px}}
+@media print{header,aside,.navToggle,.rail,.rowTitle,.navigation,.tools,footer,.legs,.region,.meta,.figLinks{display:none!important}.shell{display:block}main{padding:0}.preview{--h:48mm}figure,.recipe{break-inside:avoid}.focus,.cardHead select{background:white}.cardHead select{appearance:none;border:0}.explain p,.recipe dl{font-size:10pt}}
+.detail{font-size:13.5px;padding:0 16px 12px}.detail summary{font-weight:640;color:var(--accent);padding:4px 0}.detail dl{padding-top:6px}.detail dl div{margin-bottom:8px}.detail dt{font-size:12px;color:var(--quiet);font-weight:650}.detail dd{line-height:1.63}.samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px;margin-block:9px}.sample{font-size:12.5px;background:#f7f9f7;border:1px solid var(--rule);border-radius:5px;padding:6px 7px;display:flex;align-items:center;gap:8px}.sample i{display:block;flex:none;border:1px solid #162a2526;width:20px;height:20px;border-radius:2px}.sample code{font:11px/1.3 var(--mono);color:var(--quiet)}.study{font-size:11px;padding-left:4px;color:#98521c}.fine{font-size:12px;color:var(--quiet)}
+#deepList{width:100%;margin:0;padding:9px;margin-top:8px;background:white}
+@media print{#deepList{display:none}.detail:not([open]){display:none}}
+button.sample{text-align:left;cursor:crosshair}button.sample:hover,button.sample[aria-pressed=true]{border-color:var(--mark);background:#fff6ee}.sample i{background:var(--color)}.sample i.stroke{height:max(1px,calc(var(--pt)*4px));border:0;border-radius:0}
+#examples{width:min(910px,96vw)}.demo img{display:block;width:100%;margin:13px 0}.demo+.demo{border-top:1px solid var(--rule);margin-top:25px;padding-top:20px}.demo a{display:inline-block;font-weight:620}.demo .row{flex-wrap:wrap;font-size:13px}.demo .muted{margin-left:auto}#exampleBtn{white-space:nowrap}
+@media(max-width:490px){.tools{gap:6px}.tools a,.tools button{font-size:12px}.navToggle,.mast .btn{padding-inline:8px}}
+#exercise{display:grid;grid-template-columns:minmax(320px,41%) 1fr;gap:clamp(15px,2.2vw,32px);align-items:center;border:1px solid var(--rule);border-radius:10px;background:#fff;padding:19px 21px;margin:0 0 26px}
+#exercise img{display:block;width:100%}#exercise p{font-size:14px;line-height:1.65;margin:6px 0 12px}#exercise .row{gap:11px;font-size:12.5px;flex-wrap:wrap}#exercise details{margin:10px 0}#exercise summary{font-size:13px;font-weight:650;color:var(--accent)}#exercise h3{margin:5px 0 8px;font-size:17px;line-height:1.56}#exercise .tag{letter-spacing:-.01em}
+#exercise .btn{min-height:29px;padding:4px 9px;font-size:12px}#exercise .btn[aria-pressed=true]{color:#fff;background:#405350}
+@media(max-width:1020px){#exercise{grid-template-columns:minmax(275px,44%) 1fr;padding:16px}}
+@media(max-width:720px){#exercise{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media print{#exercise{break-inside:avoid}#exercise .row{display:none}}
+#pens,#pensOut,#proofTools{flex-wrap:wrap;gap:8px}#pens .btn[aria-pressed=true],#penGray[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.proof{padding:8px 0;margin-top:12px;border-block:1px solid var(--rule)}.proof img{display:block;width:100%}
+#proofTools{justify-content:space-between;padding:8px 0 4px}#proofTools .btn{padding:4px 8px;min-height:29px;font-size:12px}
+#pensOut{padding-top:7px;border-top:1px solid var(--rule);gap:9px 15px;font-size:13px}#pensOut a{font-weight:600}
+#strokeExplanation h3{margin:12px 0 6px}#strokeExplanation .samples{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px}
+@media(max-width:640px){#strokeExplanation .samples{grid-template-columns:minmax(0,1fr)}#strokeExplanation .sample br{display:none}#strokeExplanation .sample code{margin-left:1em}#pens .btn{font-size:12px;padding:4px 7px;min-height:31px}.mast .tools{justify-content:flex-start;gap:8px 14px}}
+nav.tools{flex-wrap:wrap}#look{font-weight:670;white-space:nowrap}
+.look summary{display:list-item}.strip{display:inline-flex;vertical-align:middle;border-radius:3px;overflow:hidden;margin-left:9px;box-shadow:0 0 0 1px #0001}
+.strip i{display:inline-block;width:18px;height:13px}.look h4{margin:10px 0 5px;font-weight:650;font-size:13px}
+.look .samples{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}.look .types{grid-template-columns:repeat(auto-fit,minmax(199px,1fr))}
+.look .sample{font-size:12px;line-height:1.55}.look .sample i{width:21px;height:21px}.look .sample span{min-width:0;overflow-wrap:anywhere}
+.look .types .sample i{display:grid;place-items:center;background:#f8f8f8;height:24px;width:24px;font:650 13px var(--mono);background:var(--paper);color:var(--color)}
+.look p{line-height:1.58;margin:5px 0}.look .tiny{font-weight:450;margin-left:7px;color:var(--quiet);font-size:12px}
+.region.point{width:15px!important;height:15px!important;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 1.3px #fff,inset 0 0 0 1.3px #fff}
+.region.word{outline:1px solid white;outline-offset:2px;box-shadow:0 0 0 2px var(--mark);border:0}
+@media(max-width:1140px){.crumb{display:none}}@media(max-width:395px){.look .tiny{display:block;margin-left:14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap mast">
+  <div class="row">
+   <div class="logo"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M2 2h12v28H2zm15 0h13v12H17z"/><circle fill="#be693b" cx="23.5" cy="23.5" r="6.5"/></svg>Figure Atlas</div>
+   <span class="crumb">논문 그림 설계 노트</span>
+  </div>
+  <nav class="tools">
+   <button class="navToggle" id="toggle" aria-expanded="false" aria-controls="side">규칙 찾기</button>
+   <a id="gallery" hidden>갤러리</a>
+   <a id="books" target="_blank" rel="noopener" hidden>학회별 팔레트 ↗</a>
+   <a id="look" target="_blank" rel="noopener" hidden>색감·서체 비교 ↗</a>
+   <button id="strokesBtn" hidden>선 스타일 비교</button>
+   <button id="exampleBtn" hidden>적용 예제</button>
+   <button id="methodsBtn">표본과 측정값</button>
+   <button id="reuseBtn" class="btn solid">규칙 가져가기</button>
+  </nav>
+ </div>
+</header>
+<div class="wrap shell">
+ <aside id="side">
+  <div class="sideHeader"><b>설계 규칙</b><span class="num" id="totals"></span></div>
+  <input type="search" id="search" aria-label="규칙 또는 논문 찾기" placeholder="논문, 서체, 색상 코드 검색" autocomplete="off">
+  <select id="deepList" aria-label="정밀 검토한 그림으로 이동"></select>
+  <nav id="nav" aria-label="설계 규칙과 검색 결과"></nav>
+ </aside>
+ <main id="main">
+  <div class="mini"><div class="scope" id="scope"></div><div class="navigation"><button id="prev" class="btn arrow" aria-label="이전 규칙">←</button><button id="next" class="btn arrow" aria-label="다음 규칙">→</button></div></div>
+  <article id="read"></article>
+  <footer><span>개인 연구용 · 원문 도판의 권리는 각 권리자에게 있습니다.</span><div class="row"><a href="design.md">전체 설계 노트</a><a href="evidence.json">근거 JSON</a></div></footer>
+ </main>
+</div>
+<dialog id="strokes" aria-labelledby="strokeTitle"><div class="dhead"><h2 id="strokeTitle">같은 도해, 다른 선 스타일</h2><button class="btn close">닫기</button></div><div class="dbody">
+ <p>세 표본을 두 개의 특징으로 각각 바꾼 뒤 평균을 구하는 합성 예제입니다. 내용·배치·채움·글자를 고정하고 선의 색과 굵기만 바꿨습니다.</p>
+ <div id="pens" class="row" role="group" aria-label="선 스타일"></div>
+ <div class="proof"><img id="penFigure" alt="입력 3행 4열을 3행 2열로 투영하고 행 평균으로 1행 2열 출력을 만드는 그림"></div>
+ <div class="row" id="proofTools"><span class="muted">삽입 폭 88.9 mm · 화면에서는 비교를 위해 확대</span><button class="btn" id="penGray" aria-pressed="false">흑백으로 보기</button></div>
+ <div id="strokeExplanation"></div>
+ <div id="pensOut" class="row"></div></div></dialog>
+<dialog id="examples"><div class="dhead"><h2>새 데이터에 적용한 예제</h2><button class="btn close">닫기</button></div><div id="demoBody" class="dbody"></div></dialog>
+<dialog id="methods"><div class="dhead"><h2>표본과 측정 방법</h2><button class="btn close">닫기</button></div><div id="methodBody" class="dbody"></div></dialog>
+<dialog id="zoom"><div class="dhead"><h2 id="zoomName">그림</h2><button class="btn close">닫기</button></div><div id="zoomBody"></div></dialog>
+<dialog id="reuse"><div class="dhead"><h2>현재 규칙을 새 그림에 적용하기</h2><button class="btn close">닫기</button></div><div class="dbody">
+ <p>원고와 데이터에 아래 지침을 덧붙일 수 있습니다. 적용 조건이 맞지 않으면 도해 방식을 바꾸세요.</p>
+ <textarea readonly id="prompt" aria-label="재사용 지침"></textarea>
+ <div class="buttons"><button id="copy" class="btn solid">지침 복사</button><button class="btn" id="save">텍스트 저장</button><span id="toast" aria-live="polite"></span></div>
+</div></dialog>
+<noscript>브라우저에서 JavaScript를 켜거나 <a href="design.md">설계 노트</a>를 여세요.</noscript>
+<script type="application/json" id="catalog"><!--CATALOG--></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[<>&"']/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&#39;"}[c]));
+const site=JSON.parse($("catalog").textContent), rules=site.rules, rows=site.readings, stats=site.summary;
+const files=document.querySelector('meta[name=pdf-root]').content;
+const ruleMap=new Map(rules.map((r,i)=>[r.id,{...r,n:i}]));
+const byId=new Map(rows.map(i=>[i.id,i]));
+const deep=rows.filter(x=>x.detail);
+$("deepList").hidden=!deep.length;
+const compact=s=>String(s).toLowerCase().replace(/[\s·_.-]+/g,"");
+const ref=x=>`${x.paper.name} · Fig. ${x.figure.number}`, tag=n=>String(n+1).padStart(2,"0");
+const link=(url,txt)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(txt)} ↗</a>`;
+let current,pair=[],members=[];
+if(site.books){$("books").href=site.books;$("books").hidden=false}
+if(site.styleLab){$("look").href=site.styleLab;$("look").hidden=false}
+if(site.gallery){$("gallery").href=site.gallery;$("gallery").hidden=false}
+$("totals").textContent=`${rules.length}개 · 그림 ${stats.figures}개`;
+function item(r){
+ const n=ruleMap.get(r.id).n;
+ return `<a class="item" href="#${r.id}" ${current.id===r.id?'aria-current="page"':""}><span>${tag(n)}</span><span>${esc(r.title)}</span><small>${r.summary.figures}</small></a>`;
+}
+function menu(){
+ const query=compact($("search").value);
+ if(!query){
+  $("nav").innerHTML=[...new Set(rules.map(x=>x.group))].map(g=>`<section><h3>${esc(g)}</h3>${rules.filter(x=>x.group===g).map(item).join("")}</section>`).join("");
+  return;
+ }
+ const hits=rules.filter(x=>compact([x.id,x.title,x.question,x.fixed,x.variable,x.draw,x.group].join(" ")).includes(query));
+ const found=rows.filter(x=>compact([ref(x),x.paper.title,x.paper.field,x.paper.venue,x.paper.year,x.id,x.figure.type,x.figure.label,x.seen,x.reuse,...Object.values(x.detail||{}),...x.metrics.marks.map(m=>m.label+" "+m.rgb),
+  ...x.metrics.flat_colors.map(m=>m.rgb),...x.metrics.type_samples.map(t=>[t.face,t.family,t.rgb].join(" "))].join(" ")).includes(query));
+ $("nav").innerHTML=(hits.length?`<h3>규칙 ${hits.length}</h3>${hits.map(item).join("")}`:"")
+  +`<h3>그림 ${found.length}개</h3>`+found.map(x=>`<a class="result" href="#${x.id}"><b>${esc(ref(x))}${x.detail?'<span class="study">정밀</span>':""}</b><small>${esc(x.figure.label)}</small></a>`).join("")
+  +(!found.length&&!hits.length?"<p>검색어를 줄이거나 다른 단어를 입력하세요.</p>":"");
+}
+function preview(x,large=false){
+ const m=x.metrics;
+ const h=large?"min(62vh, 730px)":"var(--h)";
+ return `<div class="preview"><button type="button" aria-label="${esc(ref(x))} ${large?'확대 닫기':'확대'}" class="canvas" data-zoom="${x.id}" style="--w:calc(${m.aspect} * ${h})"><img src="${site.images[x.id]}" alt="${esc(x.figure.label)}"><span class="region" hidden></span></button></div>`;
+}
+function spots(x){
+ if(!x.regions.length)return "";
+ return `<div class="legs" aria-label="근거 위치 표시">${x.regions.map((r,i)=>`<button type="button" aria-pressed="false" class="mark" data-fig="${x.id}" data-spot="${i}"><b>${i+1}</b>${esc(r.label)}</button>`).join("")}</div>`;
+}
+function links(x){
+ const p=x.paper,f=x.figure,m=x.metrics;
+ return `<div class="figLinks"><span>${m.width_mm.toFixed(1)} × ${m.height_mm.toFixed(1)} mm · ${m.aspect.toFixed(2)} ∶ 1</span><div class="row">
+  ${site.books?link(site.books+"#"+x.id,"팔레트로 저장"):""}
+  ${site.gallery?link(site.gallery+"#"+x.id,"갤러리"):""}
+  ${link(files+encodeURIComponent(p.file)+"#page="+f.page,"PDF "+f.page+"쪽")}${link(p.publication,"출처")}</div></div>`;
+}
+function textBlock(x){
+ return `<div class="explain"><p><b>관찰</b>${esc(x.seen)}</p><p><b>적용</b>${esc(x.reuse)}</p></div>`;
+}
+function detail(x,opened=false){
+ const d=x.detail, marks=x.metrics.marks||[];
+ if(!d&&!marks.length)return "";
+ const label=[d?"정밀 검토":"",marks.length?`벡터 표본 ${marks.length}곳`:""].filter(Boolean).join(" · ");
+ const samples=marks.map((m,i)=>`<button type="button" class="sample" data-fig="${x.id}" data-ink="${i}" aria-pressed="false"><i aria-hidden="true" class="${m.kind}" style="--color:${m.rgb};--pt:${m.pt||.5}"></i><span>${esc(m.label)}<br><code>${m.rgb}${m.pt?` / ${m.pt} pt`:m.kind==="stroke"?" / 선":""}</code></span></button>`).join("");
+ return `<details class="detail" ${opened?'open':''}><summary>${label}</summary>
+ ${d?`<dl><div><dt>구도</dt><dd>${esc(d.layout)}</dd></div><div><dt>색과 선의 역할</dt><dd>${esc(d.contrast)}</dd></div><div><dt>재현 점검</dt><dd>${esc(d.stress)}</dd></div></dl>`:""}
+ ${marks.length?`<div class="samples">${samples}</div><p class="fine">표본을 누르면 해당 객체의 범위를 표시합니다. 선 굵기는 비교를 위해 확대했습니다. PDF 경로의 색은 화면의 합성색과 다를 수 있습니다.</p>`:""}
+ </details>`;
+}
+function colorType(x,opened=false){
+ const m=x.metrics, flat=m.flat_colors||[], types=m.type_samples||[],ex=m.type_excluded||{};
+ const strip=flat.map(c=>`<i style="background:${c.rgb}"></i>`).join("");
+ const colors=flat.map((c,j)=>`<button class="sample" data-fig="${x.id}" data-flat="${j}" aria-pressed="false"><i style="--color:${c.rgb}"></i><span><code>${c.rgb}</code><br>${c.pct}%</span></button>`).join("");
+ const labels=types.map((t,j)=>{
+  const dark=parseInt(t.rgb.slice(1,3),16)+parseInt(t.rgb.slice(3,5),16)+parseInt(t.rgb.slice(5),16)>410;
+  return `<button class="sample" data-fig="${x.id}" data-type="${j}" aria-pressed="false">
+   <i aria-hidden="true" style="--color:${t.rgb};--paper:${dark?"#19232b":"#fff"}">A</i><span>${t.family?esc(t.face):"계열 미상 · "+esc(t.face)}
+   <br><code>${t.pt} pt · ${t.rgb} · ${t.count}자</code></span></button>`;
+ }).join("");
+ const omitted=[["hidden","비표시"],["no_change","표시 차이 미검출"],["transformed","회전·기울임 등"],["symbol","기호 글꼴"],["unsupported","이름·채움 등 미확인"]].filter(([k])=>ex[k]).map(([k,v])=>v+" "+ex[k]+"자");
+ return `<details class="detail look" ${opened?"open":""}><summary>색감과 서체<span class="strip" aria-hidden="true">${strip}</span><span class="tiny">${m.type_pt?"중앙값 "+m.type_pt+" pt":types.length?"글자 표본 "+m.type_count+"개":"서체 미확인"}</span></summary>
+  ${x.detail?.style?`<p>${esc(x.detail.style)}</p>`:""}
+  <h4>원문에서 반복된 단색</h4>
+  ${colors?`<div class="samples">${colors}</div><p class="fine">색을 누르면 표본 위치를 표시합니다. 비율은 그림 전체에서 주변 3 × 3픽셀이 같은 색인 중심점의 비중입니다. 사진·측정값의 색도 포함합니다.</p>`:'<p class="fine">넓게 반복되는 단색을 확인하지 못했습니다.</p>'}
+  <h4>글꼴 이름 · 조판 크기 · 글자색</h4>
+  ${labels?`<div class="samples types">${labels}</div><p class="fine">항목을 누르면 한 위치가 표시됩니다. A는 잉크 견본입니다. 서체 모양은 위의 원문에서 확인하세요. PDF에 그려진 수평 영문과 숫자를 셌습니다.</p>`:'<p class="fine">조건을 충족하는 텍스트 표본이 없습니다. 글자의 형태와 위계는 그림에서 확인하세요.</p>'}
+  ${omitted.length?`<p class="fine">집계에서 제외한 글자　${omitted.join(" · ")}</p>`:""}
+ </details>`;
+}
+function card(x,i){
+ return `<figure data-card="${x.id}">
+  <div class="cardHead"><b class="figureID">${i?"B":"A"}</b><select aria-label="${i?'오른쪽':'왼쪽'} 사례 선택" data-slot="${i}">${members.map(y=>`<option value="${y.id}" ${x.id===y.id?"selected":""}>${esc(ref(y))}</option>`).join("")}</select>
+  <span class="meta">${esc(x.paper.venue)} ${x.paper.year}</span></div>
+  ${preview(x)}${spots(x)}${textBlock(x)}${colorType(x)}${detail(x)}${links(x)}</figure>`;
+}
+let mono=false;
+function exercise(r){
+ const asset=site.drawings?.[r.id], ex=r.exercise;
+ if(!asset||!ex)return "";
+ return `<section id="exercise">
+   <a href="${esc(asset.svg)}" target="_blank" rel="noopener noreferrer" aria-label="편집 가능한 SVG 열기"><img src="${asset.image}" alt="${esc(r.title)} 합성 예제" style="filter:grayscale(${mono?1:0})"></a>
+   <div><div class="tag">한 단 폭 예제 · 88.9 mm · 합성 데이터</div><h3>${esc(ex.question)}</h3>
+   <details><summary>해설 보기</summary><p>${esc(ex.answer)}</p></details>
+   <div class="row"><button class="btn" id="mono" aria-pressed="${mono}">흑백으로 보기</button>${link(asset.svg,"편집용 SVG")}${link(asset.code,"생성 코드")}</div></div>
+ </section>`;
+}
+function resolvePair(hash,ruleMap,byId,rows){
+ const [key,b]=hash.slice(1).split("/");
+ const chosen=byId.get(key);
+ const current=ruleMap.get(chosen?.rule||key)||ruleMap.values().next().value;
+ const members=rows.filter(x=>x.rule===current.id);
+ const first=chosen||members[0], second=members.find(x=>x.id===b&&x!==first)||members.find(x=>x!==first);
+ return {current,members,pair:[first,second].filter(Boolean)};
+}
+function render(){
+ ({current,members,pair}=resolvePair(location.hash,ruleMap,byId,rows));
+ const r=current,s=r.summary;
+ $("scope").innerHTML=`<span>${esc(site.scope_label)} · ${stats.papers}편 / ${stats.figures}개</span> / ${esc(r.group)} / <b>${tag(r.n)} &nbsp;${esc(r.id.toUpperCase())}</b>`;
+ const other=ruleMap.get(r.related);
+ $("read").innerHTML=`<h1>${esc(r.title)}</h1><p class="question">${esc(r.question)}</p>
+  <div class="focus"><section><span class="tag">고정</span><p>${esc(r.fixed)}</p></section><section><span class="tag">변경</span><p>${esc(r.variable)}</p></section></div>
+  <div class="rowTitle"><h2>원문에서 확인하기</h2><span class="muted">${s.papers}편 · 그림 ${s.figures}개${s.papers===1?' · 한 논문 안에서만 확인':''}${pair.some(x=>x.regions.length)?'　번호를 누르면 근거 위치가 표시됩니다.':''}</span></div>
+  <div class="pair ${pair.length===1?'single':''}">${pair.map(card).join("")}</div>
+  <section class="recipe"><h2>새 그림에 적용하기</h2>
+    <dl><div><dt>그리는 법</dt><dd>${esc(r.draw)}</dd></div>
+    <div><dt>오독 점검</dt><dd>${esc(r.check)}</dd></div>
+    <div><dt>다르게 그릴 때</dt><dd>${esc(r.switch)}${other?` <a href="#${other.id}">${esc(other.title)} →</a>`:""}</dd></div></dl>
+  </section>
+  ${exercise(r)}
+  <section><div class="rowTitle"><h2>이 규칙의 근거 전체</h2><span class="muted">사례를 선택해 A 위치에서 비교하세요.</span></div>
+  <div class="rail">${members.map(x=>`<a class="tile" href="#${x.id}" aria-current="${pair.includes(x)}">
+   <img loading="lazy" alt="" src="${site.images[x.id]}"><b>${esc(ref(x))}${x.detail?'<span class="study">정밀</span>':""}</b><small>${esc(x.figure.label)}</small></a>`).join("")}</div></section>`;
+ $("deepList").innerHTML=`<option value="">추천 그림 정밀 검토 · ${deep.length}개</option>`+deep.map(x=>`<option value="${x.id}">${esc(ref(x))}</option>`).join("");
+ menu();
+ document.title=`${r.title} · Figure Atlas`;
+}
+function spotlight(btn,on){
+ const x=byId.get(btn.dataset.fig),d=btn.dataset;
+ const box=d.ink!==undefined?x.metrics.marks[d.ink]:d.flat!==undefined?x.metrics.flat_colors[d.flat]:
+  d.type!==undefined?x.metrics.type_samples[d.type]:x.regions[d.spot];
+ const card=btn.closest("[data-card]"),mark=card.querySelector(".region");
+ const [l,t,w,h]=box.xywh;
+ for(const node of card.querySelectorAll(".mark,.sample"))node.setAttribute("aria-pressed",String(on&&node===btn));
+ mark.hidden=!on;
+ mark.classList.toggle("point",d.flat!==undefined);mark.classList.toggle("word",d.type!==undefined);
+ Object.assign(mark.style,{left:(d.flat!==undefined?l+w/2:l)+"%",top:(d.flat!==undefined?t+h/2:t)+"%",width:w+"%",height:h+"%"});
+ if(on)mark.scrollIntoView({block:"nearest",inline:"nearest"});
+}
+function zoom(id){
+ const x=byId.get(id),m=x.metrics,p=x.paper;
+ $("zoomName").textContent=ref(x)+"　"+x.figure.label;
+ $("zoomBody").innerHTML=`<div data-card="${x.id}">${preview(x,true)}${spots(x)}${textBlock(x)}${colorType(x,true)}${detail(x,true)}${links(x)}
+  <div class="dbody"><strong>${esc(p.title)}</strong><p class="muted">${esc(p.authors)} · ${esc(p.venue)} ${p.year} · ${esc(p.edition)} · ${esc(p.article_license)}</p>
+  <p>흰색에 가까운 면적 ${m.near_white_pct}%　색 성분 차이가 큰 면적 ${m.chroma_pct}%　
+  ${m.glyph_height_pt===null?'글자 표본 부족':`글자 외곽 높이 중앙값 ${m.glyph_height_pt} pt`} (대문자·숫자 ${m.glyph_count}개)</p>
+  <small>원문 영역 [${x.figure.box.join(", ")}] pt · PDF SHA-256 ${esc(p.sha256)}</small></div></div>`;
+ $("zoom").showModal(); $("zoom").scrollTop=0;
+}
+const pens={
+ weight:["굵기로 구분","같은 회색을 쓰고 흐름을 두껍게","테두리와 흐름의 굵기가 1 대 2입니다. 작은 모듈 사이를 따라갈 때 유용합니다. 원문의 모듈 선을 격자와 바깥 틀에도 적용했습니다. 가는 경계가 인쇄에서 남는지 확인하세요."],
+ tone:["명암으로 구분","같은 굵기를 쓰고 흐름을 진하게","격자와 흐름의 농도를 다르게 했습니다. 원문의 인코더 선을 바깥 틀과 내부 모듈에 함께 썼습니다. 옅은 격자가 뭉개지면 셀 간격이나 굵기를 조정하세요."],
+ frame:["범위를 강조","안쪽에서 바깥쪽으로 단계별로 굵게","세 선 모두 검정입니다. 원문의 투영 모듈 선을 격자에도 썼습니다. 바깥 틀이 중요할 때 어울립니다. 테두리에 시선이 묶이면 틀을 옅게 하세요."]
+};
+const available=Object.keys(pens).filter(k=>site.lineStyles?.[k]);
+$("strokesBtn").hidden=!available.length;
+function drawPen(key){
+ const p=site.lineStyles[key], x=byId.get(p.source), role=p.roles;
+ $("penFigure").src=p.image;
+ for(const btn of $("pens").children)btn.setAttribute("aria-pressed",String(btn.dataset.pen===key));
+ const swatch=(title,m)=>`<div class="sample"><i class="stroke" style="--color:${m.rgb};--pt:${m.pt}"></i><span>${title}<br><code>${m.rgb} / ${m.pt.toFixed(3)} pt</code></span></div>`;
+ $("strokeExplanation").innerHTML=`<h3>${pens[key][1]}</h3><div class="samples">${swatch("격자",role.grid)}${swatch("흐름",role.flow)}${swatch("바깥 틀",role.frame)}</div>
+ <p>${pens[key][2]}</p><p class="fine">${esc(ref(x))}의 일부 경로에서 측정한 값입니다. 새 그림에서 각 선에 역할을 지정한 방식은 이 연구의 해석입니다.</p>`;
+ $("pensOut").innerHTML=`<a class="jump" href="#${x.id}">원문과 대조하기 →</a>${link(p.svg,"편집용 SVG")}${link(p.spec,"스타일 JSON")}${link(p.code,"생성 코드")}`;
+}
+$("strokesBtn").onclick=()=>{
+ $("pens").innerHTML=available.map(k=>`<button class="btn" data-pen="${k}">${esc(byId.get(site.lineStyles[k].source).paper.name)} · ${pens[k][0]}</button>`).join("");
+ drawPen(available[0]);$("strokes").showModal();$("strokes").scrollTop=0;
+};
+$("pens").onclick=e=>{if(e.target.dataset.pen)drawPen(e.target.dataset.pen)};
+$("penGray").onclick=e=>{
+ const on=e.currentTarget.getAttribute("aria-pressed")!=="true";
+ e.currentTarget.setAttribute("aria-pressed",String(on));$("penFigure").style.filter=`grayscale(${on?1:0})`;
+};
+const demos=[
+ {id:"neighborhoods",name:"위치를 고정하고 이웃의 정의를 바꾸면",label:"공간 비교",anchor:"geometry",width:"177.8",
+  body:"같은 표본 26개에 서로 다른 기준을 적용했습니다. 왼쪽은 반경 5 m를 고정해 A와 B에 각각 8개와 2개가 들어갑니다. 오른쪽은 네 개씩 고르면 반경이 3 m와 7 m로 달라집니다. 한 표본을 골라 양쪽에서 같은 위치에 있는지 비교해 보세요."},
+ {id:"tracking-ablation",name:"결측값이 있어도 두 지표를 같은 행에서 읽으려면",label:"패널 연결",anchor:"join",width:"178",
+  body:"두 표를 설정 ID와 조건으로 연결했습니다. 막대는 같은 조건의 기준 S0 대비 오차 변화, 점은 지연 시간입니다. S1의 Drift 행에서 오차와 차이는 비어 있어도 지연 시간 6.3 ms는 남습니다. 원자료 두 표의 순서를 거꾸로 뒤집어도 같은 SVG가 나옵니다."}
+].filter(x=>site.examples?.[x.id]);
+$("exampleBtn").hidden=!demos.length;
+$("exampleBtn").onclick=()=>{
+ $("demoBody").innerHTML=`<p>각 규칙의 아래에는 88.9 mm 폭의 예제와 해설이 있습니다. 여기서는 더 큰 지면에 여러 규칙을 적용한 두 가지 합성 실험을 살펴봅니다. 공간 비교 예제는 PowerPoint에서도 개별 점을 옮길 수 있습니다.</p>`+demos.map(d=>{
+  const item=site.examples[d.id];
+  return `<section class="demo"><h3>${d.name}</h3><img alt="${d.name}" src="${item.image}"><p>${d.body}</p><div class="row">
+   ${link(item.svg,"SVG")}${item.pptx?link(item.pptx,"PPTX"):""}${link(item.code,"생성 코드")}
+   ${ruleMap.has(d.anchor)?`<a class="jump" href="#${d.anchor}">${d.label} 규칙 →</a>`:""}
+   <span class="muted">인쇄 폭 ${d.width} mm</span></div></section>`;
+ }).join("");
+ $("examples").showModal();$("examples").scrollTop=0;
+};
+function methods(){
+ const s=stats;
+ const n=site.scope==="curated"||site.scope==="priority"
+  ?"편집 과정에서 선별한 표본입니다. 개인 채택 기록과 별개입니다."
+  :"검토 기록의 채택 항목만 포함했습니다. 규칙은 기존 선별본에서 해석했고, 그림과 수치는 이 부분집합으로 좁혔습니다.";
+ const row=(name,s)=>`<tr><td>${esc(name)}</td><td>${s.papers}</td><td>${s.figures}</td><td>${s.aspect.median.toFixed(2)}</td><td>${s.width_mm.median.toFixed(1)}</td><td>${s.type_pt?.median.toFixed(2)||"—"} (${s.type_pt?.n||0})</td><td>${s.near_white_pct.median.toFixed(1)}%</td><td>${s.chroma_pct.median.toFixed(1)}%</td></tr>`;
+ $("methodBody").innerHTML=`<h3>${esc(site.scope_label)} · 논문 ${s.papers}편과 그림 ${s.figures}개</h3>
+  <p>${n} 각 그림의 주된 설계 결정을 한 가지씩 기록했습니다. 추천 그림은 ${s.featured}개이고 정밀 검토한 그림은 ${s.studied}개입니다. 그림 ${s.annotated}개에 확인할 위치 ${s.regions}곳을 손으로 표시했습니다. 주황색 표시는 해석을 돕는 안내선입니다.</p>
+  <p>관찰은 원문에서 보이는 내용을, 적용은 새 그림에서 시험할 판단을 뜻합니다. 같은 논문이 여러 곳에 등장하므로 편수는 합산되지 않습니다. 선별 빈도만으로 디자인의 우수성이나 학술지의 형식을 판단할 수 없습니다.</p>
+  <h3>그림 유형별 중앙값</h3><div class="tables"><table><thead><tr><th>유형</th><th>논문</th><th>그림</th><th>폭/높이</th><th>폭 mm</th><th>글자 pt (그림)</th><th>흰색 근사</th><th>색 차이</th></tr></thead><tbody>
+  ${Object.entries(site.families).map(([k,v])=>row(k,v)).join("")}${row("전체",s)}</tbody></table></div>
+  <p>논문 PDF의 선택 영역을 측정했습니다. 본문에 실제 삽입된 전체 너비나 학술지 권장치와 다를 수 있습니다. 그림별 값을 하나씩 사용했고 폭/높이의 가운데 50%는 ${s.aspect.q1}–${s.aspect.q3}입니다.</p>
+  <p>PDF를 144 dpi로 읽어 RGB 최솟값이 245 이상인 면적과 최댓값·최솟값 차이가 32 이상인 면적을 셌습니다. 흰 물체와 사진 색도 포함되므로 여백이나 강조색의 권장 비율로 쓰지 않습니다.</p>
+  <h3>색감과 서체</h3>
+  <p>그림 ${s.with_flat}개에서 흰색에 가까운 영역을 제외하고 단색 표본을 구했습니다. 144 dpi에서 주변 3 × 3픽셀이 같은 중심점이 16개 이상이고 전체의 0.025% 이상인 색 중 최대 6개입니다. 원문의 실제 채움색은 벡터 표본에서 따로 확인하세요.</p>
+  <p>그림 ${s.with_type}개에서 조판 크기를, 이 중 ${s.named_type}개에서 글꼴 이름을 확인했습니다. 수평 영문·숫자의 글꼴 크기에 세로 배율을 반영했습니다. 비표시 글자와 이름 없는 글꼴, 회전, 기울임, 불투명 채움을 확인할 수 없는 표본 등을 제외했습니다. 메모리에서 후보를 숨겼을 때 글자 영역에서 RGB 한 채널이라도 5 이상 변해야 합니다. 겹친 글자나 잘못된 문자 매핑은 남을 수 있습니다.</p>
+  ${s.type_pt?`<p>12자 이상 남은 그림 ${s.type_pt.n}개의 그림별 중앙값은 가운데 50%가 ${s.type_pt.q1}–${s.type_pt.q3} pt이고 전체 중앙값은 ${s.type_pt.median} pt입니다. 눈금과 첨자도 포함하므로 새 그림의 권장 크기로 쓰지 않습니다.</p>`:""}
+  ${site.fonts.length?`<div class="tables"><table><thead><tr><th>서체 계열 또는 이름</th><th>논문</th><th>그림</th></tr></thead><tbody>
+  ${site.fonts.slice(0,10).map(f=>`<tr><td>${esc(f.name)}</td><td>${f.papers}</td><td>${f.figures}</td></tr>`).join("")}</tbody></table></div>
+  <p>상위 열 개까지 표시합니다. 계열별로 그림 한 장에서 한 번만 세고, 다른 계열이 섞이면 각각 셉니다. 검색창에 글꼴 이름이나 색상 코드를 넣어 원문을 찾을 수 있습니다.</p>`:""}
+  <p>수평 영문 대문자와 숫자가 12개 이상인 그림 ${s.glyph_height_pt?.n||0}개에서 글자 외곽의 높이를 측정했습니다. 글꼴 크기, 편집 가능 여부, 인쇄 가독성은 이 수치로 판정할 수 없습니다.</p>
+  <p>그림 ${s.vectors}개의 벡터 경로 ${s.marks}곳에서는 역할을 확인한 뒤 PDF의 채움색 또는 선색을 읽었습니다. 경로와 상위 그룹의 변환을 합치고 두 방향의 배율 차이가 2% 이내이며 전단이 무시할 만한 경우에만 선 굵기를 pt로 표시합니다. 측정값은 공식 팔레트나 권장 선 굵기를 뜻하지 않습니다.</p>
+  <h3>근거 찾아가기</h3><p>그림을 누르면 관찰 위치, 문헌, 쪽수, 영역 좌표와 판본 해시를 볼 수 있습니다. PDF는 프로젝트 안의 원문을 열고, 출처는 게재 페이지로 이동합니다. 검토 메모는 포함하지 않았습니다.</p>`;
+ $("methods").showModal();
+}
+$("deepList").onchange=e=>{if(e.target.value){toggle(false);location.hash=e.target.value;e.target.value=""}};
+function reuse(){
+ const r=current;
+ $("toast").textContent="";
+ $("prompt").value=[`$paper-figure · ${r.title}`,"",r.question,r.fixed,r.variable,r.draw,r.check,r.switch,"",...pair.flatMap(x=>[`${ref(x)} 사례에서 확인할 점　${x.reuse}`,...(x.detail?.style?[`색과 서체에 관한 관찰　${x.detail.style}`]:[])]),"",
+ "색을 역할별로 정하고 작은 글자와 바로 아래 배경의 명암을 확인해 주세요. 원문의 서체와 크기는 참고하되 새 원고의 폭과 글꼴 환경을 우선해 주세요.",
+ "제공한 원고와 자료를 우선해 새로운 구도로 그려 주세요. 대상 편집기에서 레이블과 핵심 요소를 따로 수정할 수 있게 하고, 실제 삽입 폭에서 흑백으로도 관계가 읽히는지 확인해 주세요."].join("\n");
+ $("reuse").showModal();
+}
+$("copy").onclick=async()=>{
+ const a=$("prompt");
+ try {await navigator.clipboard.writeText(a.value); $("toast").textContent="복사했습니다."}
+ catch {a.focus();a.select();$("toast").textContent="선택한 문장을 ⌘C 또는 Ctrl+C로 복사하세요."}
+};
+$("save").onclick=()=>{
+ const node=document.createElement("a");
+ const u=URL.createObjectURL(new Blob([$("prompt").value],{type:"text/plain;charset=utf-8"}));
+ node.href=u;node.download="paper-figure-"+current.id+".txt";node.click();setTimeout(()=>URL.revokeObjectURL(u),3000);
+};
+function swap(e){
+ const index=Number(e.target.dataset.slot),chosen=byId.get(e.target.value),old=pair[index];
+ const twin=pair.indexOf(chosen);
+ if(twin>=0)pair[twin]=old;
+ pair[index]=chosen;
+ location.hash=pair.map(e=>e.id).join("/");
+}
+function toggle(open){
+ $("side").classList.toggle("open",open);$("toggle").setAttribute("aria-expanded",String(open));
+}
+$("search").oninput=menu;
+$("toggle").onclick=()=>{const show=!$("side").classList.contains("open");toggle(show);if(show)$("search").focus()};
+$("read").onchange=e=>{if(e.target.matches("[data-slot]"))swap(e)};
+$("prev").onclick=()=>location.hash=rules[(current.n+rules.length-1)%rules.length].id;
+$("next").onclick=()=>location.hash=rules[(current.n+1)%rules.length].id;
+$("prev").hidden=$("next").hidden=rules.length<2;
+document.addEventListener("click",e=>{
+ const target=e.target.closest("button, a");if(!target)return;
+ if(target.id==="mono"){
+  mono=!mono;
+  target.setAttribute("aria-pressed",String(mono));
+  $("exercise").querySelector("img").style.filter=`grayscale(${mono?1:0})`;
+ }
+ if(target.matches("[data-spot],[data-ink],[data-type],[data-flat]"))spotlight(target,target.getAttribute("aria-pressed")!=="true");
+ if(target.matches("[data-zoom]"))$("zoom").open?$("zoom").close():zoom(target.dataset.zoom);
+ if(target.matches(".close,.jump"))target.closest("dialog").close();
+ if(target.matches('a[href^="#"]')){toggle(false);if(target.hash===location.hash)window.scrollTo(0,0)}
+});
+$("methodsBtn").onclick=methods;
+$("reuseBtn").onclick=reuse;
+window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0)});
+render();
+</script>
+</body>
+</html>

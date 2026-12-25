@@ -13,7 +13,7 @@ def skill_files(root):
             continue
         if file.name == 'gemini-api-key' or file.suffix in {'.pyc', '.pyo', '.pem', '.key'}:
             continue
-        if parts[0] in {'scripts', 'references', 'assets', 'examples'} or parts in {('SKILL.md',), ('LICENSE',), ('package.json',), ('requirements.txt',)}:
+        if parts[0] in {'scripts', 'references', 'assets', 'examples'} or parts in {('agents','openai.yaml'), ('SKILL.md',), ('LICENSE',), ('package.json',), ('requirements.txt',)}:
             files.append(file)
     return files
 

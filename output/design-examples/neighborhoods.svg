@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="177.8mm" height="67.38056mm" viewBox="0 0 1008 382" stroke-linecap="round" stroke-linejoin="round">
+<title>Which samples belong to a spatial neighborhood?</title>
+<desc>Synthetic locations in metres. Queries A and B are not part of the sample set. Distances are Euclidean. No ties occur at the fourth neighbor.</desc>
+<g id="fixedPanel">
+<g id="fixedLetter" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="17" y="27.4"><tspan font-family="Arial" font-size="24" fill="#163344" font-weight="bold">a</tspan></tspan></text></g>
+<g id="fixedTitle" data-shape="textbox"><text xml:space="preserve" text-anchor="start"><tspan data-line="0" x="35" y="26.7"><tspan font-family="Arial" font-size="22" fill="#163344" font-weight="bold">Fixed radius of 5 m</tspan></tspan></text></g>
+<g id="fixedFields">
+<g id="fixedFieldA" data-shape="ellipse"><ellipse cx="128" cy="159" rx="80" ry="80" fill="#E9F4F1" stroke="#47877F" stroke-width="1.5"/></g>
+<g id="fixedFieldB" data-shape="ellipse"><ellipse cx="360" cy="159" rx="80" ry="80" fill="#E9F4F1" stroke="#47877F" stroke-width="1.5"/></g>
+</g>
+<g id="fixedSummaryA" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="128" y="311.3"><tspan font-family="Arial" font-size="18" fill="#163344" font-weight="bold">8 neighbors</tspan></tspan></text></g>
+<g id="fixedSummaryB" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="360" y="311.3"><tspan font-family="Arial" font-size="18" fill="#163344" font-weight="bold">2 neighbors</tspan></tspan></text></g>
+<g id="fixedSamples">
+<g id="fixed_p01" data-shape="ellipse"><ellipse cx="152.8" cy="148.6" rx="7.4" ry="7.4" fill="#00695F" stroke="#FFFFFF" stroke-width="1.8"/></g>
+<g id="fixed_p02" data-shape="ellipse"><ellipse cx="97.6" cy="176.6" rx="7.4" ry="7.4" fill="#00695F" stroke="#FFFFFF" stroke-width="1.8"/></g>
+<g id="fixed_p03" data-shape="ellipse"><ellipse cx="139.2" cy="197.4" rx="7.4" ry="7.4" fill="#00695F" stroke="#FFFFFF" stroke-width="1.8"/></g>
+<g id="fixed_p04" data-shape="ellipse"><ellipse cx="99.2" cy="120.6" rx="7.4" ry="7.4" fill="#00695F" stroke="#FFFFFF" stroke-width="1.8"/></g>
+<g id="fixed_p05" data-shape="ellipse"><ellipse cx="153.6" cy="106.2" rx="7.4" ry="7.4" fill="#00695F" stroke="#FFFFFF" stroke-width="1.8"/></g>
+<g id="fixed_p06" data-shape="ellipse"><ellipse cx="189.6" cy="136.6" rx="7.4" ry="7.4" fill="#00695F" stroke="#FFFFFF" stroke-width="1.8"/></g>
+<g id="fixed_p07" data-shape="ellipse"><ellipse cx="59.2" cy="155.8" rx="7.4" ry="7.4" fill="#00695F" stroke="#FFFFFF" stroke-width="1.8"/></g>
+<g id="fixed_p08" data-shape="ellipse"><ellipse cx="179.2" cy="211.8" rx="7.4" ry="7.4" fill="#00695F" stroke="#FFFFFF" stroke-width="1.8"/></g>
+<g id="fixed_p09" data-shape="ellipse"><ellipse cx="402.4" cy="143" rx="7.4" ry="7.4" fill="#00695F" stroke="#FFFFFF" stroke-width="1.8"/></g>
+<g id="fixed_p10" data-shape="ellipse"><ellipse cx="308.8" cy="125.4" rx="7.4" ry="7.4" fill="#00695F" stroke="#FFFFFF" stroke-width="1.8"/></g>
+<g id="fixed_p11" data-shape="ellipse"><ellipse cx="393.6" cy="248.6" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="fixed_p12" data-shape="ellipse"><ellipse cx="292.8" cy="248.6" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="fixed_p13" data-shape="ellipse"><ellipse cx="24" cy="101.4" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="fixed_p14" data-shape="ellipse"><ellipse cx="43.2" cy="210.2" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="fixed_p15" data-shape="ellipse"><ellipse cx="86.4" cy="71" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="fixed_p16" data-shape="ellipse"><ellipse cx="137.6" cy="253.4" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="fixed_p17" data-shape="ellipse"><ellipse cx="206.4" cy="80.6" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="fixed_p18" data-shape="ellipse"><ellipse cx="227.2" cy="180.6" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="fixed_p19" data-shape="ellipse"><ellipse cx="248" cy="105.4" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="fixed_p20" data-shape="ellipse"><ellipse cx="257.91999999999996" cy="230.2" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="fixed_p21" data-shape="ellipse"><ellipse cx="292" cy="55.8" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="fixed_p22" data-shape="ellipse"><ellipse cx="436.8" cy="58.2" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="fixed_p23" data-shape="ellipse"><ellipse cx="464" cy="87.8" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="fixed_p24" data-shape="ellipse"><ellipse cx="457.6" cy="242.2" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="fixed_p25" data-shape="ellipse"><ellipse cx="33.599999999999994" cy="259.8" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="fixed_p26" data-shape="ellipse"><ellipse cx="94.4" cy="253.72" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+</g>
+<g id="fixedQueries">
+<g id="fixedQueryA" data-shape="ellipse"><ellipse cx="128" cy="159" rx="15.5" ry="15.5" fill="#163344" stroke="#FFFFFF" stroke-width="1.6"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="128" y="164.6"><tspan font-family="Arial" font-size="16" fill="#FFFFFF" font-weight="bold">A</tspan></tspan></text></g>
+<g id="fixedQueryB" data-shape="ellipse"><ellipse cx="360" cy="159" rx="15.5" ry="15.5" fill="#163344" stroke="#FFFFFF" stroke-width="1.6"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="360" y="164.6"><tspan font-family="Arial" font-size="16" fill="#FFFFFF" font-weight="bold">B</tspan></tspan></text></g>
+</g>
+</g>
+<g id="nearestPanel">
+<g id="nearestLetter" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="537" y="27.4"><tspan font-family="Arial" font-size="24" fill="#163344" font-weight="bold">b</tspan></tspan></text></g>
+<g id="nearestTitle" data-shape="textbox"><text xml:space="preserve" text-anchor="start"><tspan data-line="0" x="555" y="26.7"><tspan font-family="Arial" font-size="22" fill="#163344" font-weight="bold">Four nearest neighbors</tspan></tspan></text></g>
+<g id="nearestFields">
+<g id="nearestFieldA" data-shape="ellipse"><ellipse cx="648" cy="159" rx="48" ry="48" fill="#E9F4F1" stroke="#47877F" stroke-width="1.5"/></g>
+<g id="nearestFieldB" data-shape="ellipse"><ellipse cx="880" cy="159" rx="112" ry="112" fill="#E9F4F1" stroke="#47877F" stroke-width="1.5"/></g>
+</g>
+<g id="nearestSummaryA" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="648" y="311.3"><tspan font-family="Arial" font-size="18" fill="#163344" font-weight="bold">3 m radius</tspan></tspan></text></g>
+<g id="nearestSummaryB" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="880" y="311.3"><tspan font-family="Arial" font-size="18" fill="#163344" font-weight="bold">7 m radius</tspan></tspan></text></g>
+<g id="nearestSamples">
+<g id="nearest_p01" data-shape="ellipse"><ellipse cx="672.8" cy="148.6" rx="7.4" ry="7.4" fill="#00695F" stroke="#FFFFFF" stroke-width="1.8"/></g>
+<g id="nearest_p02" data-shape="ellipse"><ellipse cx="617.6" cy="176.6" rx="7.4" ry="7.4" fill="#00695F" stroke="#FFFFFF" stroke-width="1.8"/></g>
+<g id="nearest_p03" data-shape="ellipse"><ellipse cx="659.2" cy="197.4" rx="7.4" ry="7.4" fill="#00695F" stroke="#FFFFFF" stroke-width="1.8"/></g>
+<g id="nearest_p04" data-shape="ellipse"><ellipse cx="619.2" cy="120.6" rx="7.4" ry="7.4" fill="#00695F" stroke="#FFFFFF" stroke-width="1.8"/></g>
+<g id="nearest_p05" data-shape="ellipse"><ellipse cx="673.6" cy="106.2" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="nearest_p06" data-shape="ellipse"><ellipse cx="709.6" cy="136.6" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="nearest_p07" data-shape="ellipse"><ellipse cx="579.2" cy="155.8" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="nearest_p08" data-shape="ellipse"><ellipse cx="699.2" cy="211.8" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="nearest_p09" data-shape="ellipse"><ellipse cx="922.4" cy="143" rx="7.4" ry="7.4" fill="#00695F" stroke="#FFFFFF" stroke-width="1.8"/></g>
+<g id="nearest_p10" data-shape="ellipse"><ellipse cx="828.8" cy="125.4" rx="7.4" ry="7.4" fill="#00695F" stroke="#FFFFFF" stroke-width="1.8"/></g>
+<g id="nearest_p11" data-shape="ellipse"><ellipse cx="913.6" cy="248.6" rx="7.4" ry="7.4" fill="#00695F" stroke="#FFFFFF" stroke-width="1.8"/></g>
+<g id="nearest_p12" data-shape="ellipse"><ellipse cx="812.8" cy="248.6" rx="7.4" ry="7.4" fill="#00695F" stroke="#FFFFFF" stroke-width="1.8"/></g>
+<g id="nearest_p13" data-shape="ellipse"><ellipse cx="544" cy="101.4" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="nearest_p14" data-shape="ellipse"><ellipse cx="563.2" cy="210.2" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="nearest_p15" data-shape="ellipse"><ellipse cx="606.4" cy="71" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="nearest_p16" data-shape="ellipse"><ellipse cx="657.6" cy="253.4" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="nearest_p17" data-shape="ellipse"><ellipse cx="726.4" cy="80.6" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="nearest_p18" data-shape="ellipse"><ellipse cx="747.2" cy="180.6" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="nearest_p19" data-shape="ellipse"><ellipse cx="768" cy="105.4" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="nearest_p20" data-shape="ellipse"><ellipse cx="777.92" cy="230.2" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="nearest_p21" data-shape="ellipse"><ellipse cx="812" cy="55.8" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="nearest_p22" data-shape="ellipse"><ellipse cx="956.8" cy="58.2" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="nearest_p23" data-shape="ellipse"><ellipse cx="984" cy="87.8" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="nearest_p24" data-shape="ellipse"><ellipse cx="977.6" cy="242.2" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="nearest_p25" data-shape="ellipse"><ellipse cx="553.6" cy="259.8" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="nearest_p26" data-shape="ellipse"><ellipse cx="614.4" cy="253.72" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+</g>
+<g id="nearestQueries">
+<g id="nearestQueryA" data-shape="ellipse"><ellipse cx="648" cy="159" rx="15.5" ry="15.5" fill="#163344" stroke="#FFFFFF" stroke-width="1.6"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="648" y="164.6"><tspan font-family="Arial" font-size="16" fill="#FFFFFF" font-weight="bold">A</tspan></tspan></text></g>
+<g id="nearestQueryB" data-shape="ellipse"><ellipse cx="880" cy="159" rx="15.5" ry="15.5" fill="#163344" stroke="#FFFFFF" stroke-width="1.6"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="880" y="164.6"><tspan font-family="Arial" font-size="16" fill="#FFFFFF" font-weight="bold">B</tspan></tspan></text></g>
+</g>
+</g>
+<path id="between" d="M504 5L504 318" fill="none" stroke="#BCCBD0" stroke-width="1"/>
+<path id="aboveKey" d="M6 331L1002 331" fill="none" stroke="#BCCBD0" stroke-width="1"/>
+<g id="legend">
+<g id="querySymbol" data-shape="ellipse"><ellipse cx="23" cy="356" rx="9" ry="9" fill="#163344" stroke="#163344" stroke-width="1"/></g>
+<g id="queries" data-shape="textbox"><text xml:space="preserve" text-anchor="start"><tspan data-line="0" x="40" y="361.6"><tspan font-family="Arial" font-size="16" fill="#163344">Query locations A and B</tspan></tspan></text></g>
+<g id="selectedSymbol" data-shape="ellipse"><ellipse cx="270" cy="356" rx="7.4" ry="7.4" fill="#00695F" stroke="#FFFFFF" stroke-width="1.8"/></g>
+<g id="inside" data-shape="textbox"><text xml:space="preserve" text-anchor="start"><tspan data-line="0" x="285" y="361.6"><tspan font-family="Arial" font-size="16" fill="#163344">Selected</tspan></tspan></text></g>
+<g id="otherSymbol" data-shape="ellipse"><ellipse cx="398" cy="356" rx="5.4" ry="5.4" fill="#FFFFFF" stroke="#80929C" stroke-width="1.8"/></g>
+<g id="outside" data-shape="textbox"><text xml:space="preserve" text-anchor="start"><tspan data-line="0" x="413.5" y="361.6"><tspan font-family="Arial" font-size="16" fill="#163344">Other samples</tspan></tspan></text></g>
+<g id="origin" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="714" y="361.6"><tspan font-family="Arial" font-size="16" fill="#607887" font-style="italic">Synthetic example</tspan></tspan></text></g>
+<path id="scaleBar" d="M860 350L860 360L940 360L940 350" fill="none" stroke="#163344" stroke-width="2.4"/>
+<g id="scale" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="971" y="361.6"><tspan font-family="Arial" font-size="16" fill="#163344">5 m</tspan></tspan></text></g>
+</g>
+</svg>

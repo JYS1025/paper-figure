@@ -4,14 +4,14 @@ Use this before laying out a figure and when reviewing its saved render. Apply o
 
 ## Before drawing: a compact private plan
 
-Record the following alongside the content contract; it is an authoring aid, not another document the user must approve.
+Use the questions that help resolve this figure. For complex relationships, turn the important invariants into checks independent of the drawing code.
 
 | Question | Decision needed |
 |---|---|
 | What does one mark mean? | Sample, token, vector, vector component, feature plane, operation or illustrative identity marker. Do not silently change this unit between views. |
 | What does each edge carry? | One item, a named collection, a control signal, a gradient or a relationship callout. Distinguish process flow from an expansion guide. |
 | Where does it attach? | Visible source and destination boundary, or a port on a visibly delimited set. A transparent textbox used for a caption is not a substitute for the represented object. |
-| What stays the same? | Stable item identity or spatial correspondence across states. Use labels, position, patterns or small markers as needed; do not imply a correspondence the brief does not specify. |
+| What stays the same? | Stable item identity or spatial correspondence across states. If a view is packed, transposed, sorted or subsetted, follow the key through its actual transform. Use labels, position, patterns or small markers as needed; do not imply a correspondence the brief does not specify. |
 | What changes? | Selection, spatial resolution, representation, weighting, repetition or another stated transformation. Show the relevant change; omit decorative changes. |
 | What defines the state? | Distinguish a measured property, a classification and an acquisition/processing status. A change of fill after measurement need not mean that the item's physical contents changed. Define decision symbols and state encodings in the figure or its adjacent caption; for standalone use, keep the necessary definitions with the figure. |
 | Which detail belongs where? | Link an expanded block to its actual overview region. Separate one-step input/output from whole-sequence input/output. |
@@ -46,12 +46,15 @@ Keep each observation concrete: **location → visible evidence → effect on in
 
 ## Reusable artifact check
 
+For a saved SVG, review named groups, marks and any endpoint metadata with `scripts/svg.py`. Trace the actual visible endpoints in the render. Edit the source geometry to reroute a moved SVG object.
+
+
 Run the read-only audit on the latest saved file:
 
 ```sh
 python scripts/flow_audit.py latest.pptx --output flow-audit.json
 ```
 
-It reports the saved file hash, each native connector's endpoints, directly declared boundary visibility and endpoint coordinate differences for supported rectangular shapes. It flags transparent anchors even when their native references are valid. A transparent proxy may coincide with a valid visible bracket or image; inspect that case in the render instead of adding a box automatically. Rotated/scaled group spaces and unsupported connector geometry are reported as unchecked. Inherited styles can leave visibility unresolved.
+It reports the saved file hash, each native connector's endpoints, directly declared boundary visibility and endpoint coordinate differences for supported rectangular and elliptical shapes. It flags transparent anchors even when their native references are valid. A transparent proxy may coincide with a valid visible bracket or image; inspect that case in the render instead of adding a box automatically. Rotated/scaled group spaces and unsupported connector geometry are reported as unchecked. Inherited styles can leave visibility unresolved.
 
 Resolve every relevant flag through a correction or a specific rendered observation. A clean audit does not verify set membership, item identity, matrix meaning, typography or overall aesthetics; those remain part of the review above.

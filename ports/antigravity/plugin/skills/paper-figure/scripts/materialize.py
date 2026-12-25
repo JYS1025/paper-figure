@@ -54,10 +54,40 @@ def custom_geometry(pr, item):
     for tag in ('a:avLst','a:gdLst','a:ahLst','a:cxnLst'):P.sub(g,tag)
     P.sub(g,'a:rect',l='0',t='0',r='r',b='b');paths=P.sub(g,'a:pathLst')
     x,y,w,h=item['bounds'];unit=10000
-    path=P.sub(paths,'a:path',w=round(w*unit),h=round(h*unit),fill='norm' if item['closed'] else 'none',stroke='1')
-    for i,(px,py) in enumerate(item['points']):
-        command=P.sub(path,'a:moveTo' if i==0 else 'a:lnTo');P.sub(command,'a:pt',x=round((px-x)*unit),y=round((py-y)*unit))
-    if item['closed']:P.sub(path,'a:close')
+    path=P.sub(paths,'a:path',w=round(w*unit),h=round(h*unit),
+               fill='norm' if item.get('fill','none')!='none' else 'none',stroke='1')
+    operations={'M':'a:moveTo','L':'a:lnTo','Q':'a:quadBezTo','C':'a:cubicBezTo','Z':'a:close'}
+    commands=item.get('commands')
+    if commands is None: # Version 1 generation manifests.
+        commands=[['L' if i else 'M',*point] for i,point in enumerate(item['points'])]
+        if item['closed']:commands.append(['Z'])
+    for op,*values in commands:
+        command=P.sub(path,operations[op])
+        for px,py in zip(values[::2],values[1::2]):
+            P.sub(command,'a:pt',x=round((px-x)*unit),y=round((py-y)*unit))
+
+def rich_text(root,item):
+    """Write real DrawingML paragraphs, runs and baseline offsets on generated shapes."""
+    body=P.lookup(root,item['name']).find('p:txBody',P.NS)
+    style=body.find('a:p/a:pPr',P.NS)
+    for para in body.findall('a:p',P.NS):body.remove(para)
+    def paragraph():
+        p=P.sub(body,'a:p')
+        if style is not None:p.append(copy.deepcopy(style))
+        return p
+    para=paragraph()
+    for i,r in enumerate(item['runs']):
+        for j,s in enumerate(r['text'].split('\n')):
+            if j:para=paragraph()
+            if not s:continue
+            run=P.sub(para,'a:r')
+            props=P.sub(run,'a:rPr',sz=round(r['fontSize']*75),b=int(r['bold']),i=int(r['italic']))
+            if r['subscript'] or r['superscript']:
+                props.set('baseline','-23000' if r['subscript'] else '30000')
+            P.sub(P.sub(props,'a:solidFill'),'a:srgbClr',val=r['color'].lstrip('#').upper())
+            P.sub(props,'a:latin',typeface=r['typeface'])
+            P.sub(run,'a:t').text=s
+        if r['breakLine'] and i+1<len(item['runs']):para=paragraph()
 
 def fit_images(root,parts,part,spec):
     relpath=posixpath.join(posixpath.dirname(part),'_rels',posixpath.basename(part)+'.rels')
@@ -65,10 +95,14 @@ def fit_images(root,parts,part,spec):
     pictures=root.findall('.//p:pic',P.NS)
     if len(pictures)!=len(spec.get('images',[])):raise ValueError('Picture manifest mismatch')
     for pic,item in zip(pictures,spec.get('images',[])):
-        if P.name(pic)!=item['name']:raise ValueError('Picture order mismatch')
+        if spec.get('picturesByPosition'):
+            if any(abs(a-b*P.EMU)>P.EMU for a,b in zip(P.bounds(pic),item['bounds'])):
+                raise ValueError('Picture order/bounds mismatch')
+        elif P.name(pic)!=item['name']:raise ValueError('Picture order mismatch')
         blip=pic.find('p:blipFill/a:blip',P.NS)
         rid=blip.get('{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed')
         media=posixpath.normpath(posixpath.join(posixpath.dirname(part),rels[rid]))
+        media=media.lstrip('/')
         with Image.open(io.BytesIO(parts[media])) as im:iw,ih=im.size
         crop=item.get('crop',dict(left=0,top=0,right=0,bottom=0)).copy()
         ew,eh=iw*(1-crop['left']-crop['right']),ih*(1-crop['top']-crop['bottom'])
@@ -96,6 +130,7 @@ def materialize(source,destination,manifest):
                 ln.set('w','0');P.sub(ln,'a:noFill')
             for para in sp.findall('p:txBody/a:p',P.NS):
                 for extra in para.findall('a:pPr',P.NS)[1:]:para.remove(extra)
+        for item in spec.get('richText',[]):rich_text(root,item)
         for item in spec.get('paths',[]):
             obj=P.lookup(root,item['name']);pr=obj.find('p:spPr',P.NS)
             if item['kind']=='connector':

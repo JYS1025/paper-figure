@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="177.8mm" height="73.025mm" viewBox="0 0 1008 414" stroke-linecap="round" stroke-linejoin="round">
+<title>Graph coarsening by hard assignment</title>
+<desc>Illustrative, unweighted undirected graph. One group per node. No self-loops. Show off-diagonal counts as edges and the full two-sided adjacency as a matrix.</desc>
+<g id="letter1" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="18" y="29.4"><tspan font-family="Arial" font-size="24" fill="#152435" font-weight="bold">a</tspan></tspan></text></g>
+<g id="part1" data-shape="textbox"><text xml:space="preserve" text-anchor="start"><tspan data-line="0" x="40" y="28.35"><tspan font-family="Arial" font-size="21" fill="#152435" font-weight="bold">Input graph</tspan></tspan></text></g>
+<g id="letter2" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="403" y="29.4"><tspan font-family="Arial" font-size="24" fill="#152435" font-weight="bold">b</tspan></tspan></text></g>
+<g id="part2" data-shape="textbox"><text xml:space="preserve" text-anchor="start"><tspan data-line="0" x="425" y="28.35"><tspan font-family="Arial" font-size="21" fill="#152435" font-weight="bold">Assignment</tspan></tspan></text></g>
+<g id="letter3" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="656" y="29.4"><tspan font-family="Arial" font-size="24" fill="#152435" font-weight="bold">c</tspan></tspan></text></g>
+<g id="part3" data-shape="textbox"><text xml:space="preserve" text-anchor="start"><tspan data-line="0" x="678" y="28.35"><tspan font-family="Arial" font-size="21" fill="#152435" font-weight="bold">Pooled graph</tspan></tspan></text></g>
+<path id="hullA" d="M30 93C65 53 163 36 193 71C213 94 190 190 154 229C122 264 34 211 18 164Q5 121 30 93Z" fill="#DDF2ED" stroke="none" stroke-width="1"/>
+<path id="hullB" d="M201 191C216 123 242 50 302 74C353 93 379 205 352 253C330 294 276 268 233 249Q191 231 201 191Z" fill="#FCEADD" stroke="none" stroke-width="1"/>
+<path id="hullC" d="M44 305C70 268 203 272 250 303C301 336 255 390 186 393C99 399 3 364 44 305Z" fill="#ECEBFA" stroke="none" stroke-width="1"/>
+<path id="edge1_2" d="M84 128L138 97" fill="none" stroke="#42566A" stroke-width="1.7" data-from="v1" data-to="v2" data-from-side="right" data-to-side="left"/>
+<path id="edge1_3" d="M78.43503 141.43503L106.56497 185.56497" fill="none" stroke="#42566A" stroke-width="1.7" data-from="v1" data-to="v3" data-from-side="bottomRight" data-to-side="topLeft"/>
+<g id="v1" data-shape="ellipse"><ellipse cx="65" cy="128" rx="19" ry="19" fill="#FFFFFF" stroke="#006F68" stroke-width="2"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="65" y="134.65"><tspan font-family="Arial" font-size="19" fill="#152435">1</tspan></tspan></text></g>
+<path id="edge2_3" d="M157 116L120 180" fill="none" stroke="#42566A" stroke-width="1.7" data-from="v2" data-to="v3" data-from-side="bottom" data-to-side="top"/>
+<path id="edge2_5" d="M176 97L256 113" fill="none" stroke="#42566A" stroke-width="1.7" data-from="v2" data-to="v5" data-from-side="right" data-to-side="left"/>
+<g id="v2" data-shape="ellipse"><ellipse cx="157" cy="97" rx="19" ry="19" fill="#FFFFFF" stroke="#006F68" stroke-width="2"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="157" y="103.65"><tspan font-family="Arial" font-size="19" fill="#152435">2</tspan></tspan></text></g>
+<path id="edge3_4" d="M139 199L223 208" fill="none" stroke="#42566A" stroke-width="1.7" data-from="v3" data-to="v4" data-from-side="right" data-to-side="left"/>
+<path id="edge3_8" d="M120 218L85 313" fill="none" stroke="#42566A" stroke-width="1.7" data-from="v3" data-to="v8" data-from-side="bottom" data-to-side="top"/>
+<g id="v3" data-shape="ellipse"><ellipse cx="120" cy="199" rx="19" ry="19" fill="#FFFFFF" stroke="#006F68" stroke-width="2"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="120" y="205.65"><tspan font-family="Arial" font-size="19" fill="#152435">3</tspan></tspan></text></g>
+<path id="edge4_5" d="M242 189L261.56497 126.43503" fill="none" stroke="#42566A" stroke-width="1.7" data-from="v4" data-to="v5" data-from-side="top" data-to-side="bottomLeft"/>
+<path id="edge4_6" d="M261 208L301 232" fill="none" stroke="#42566A" stroke-width="1.7" data-from="v4" data-to="v6" data-from-side="right" data-to-side="left"/>
+<g id="v4" data-shape="ellipse"><ellipse cx="242" cy="208" rx="19" ry="19" fill="#FFFFFF" stroke="#AD4D1D" stroke-width="2"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="242" y="214.65"><tspan font-family="Arial" font-size="19" fill="#152435">4</tspan></tspan></text></g>
+<path id="edge5_6" d="M275 132L320 213" fill="none" stroke="#42566A" stroke-width="1.7" data-from="v5" data-to="v6" data-from-side="bottom" data-to-side="top"/>
+<g id="v5" data-shape="ellipse"><ellipse cx="275" cy="113" rx="19" ry="19" fill="#FFFFFF" stroke="#AD4D1D" stroke-width="2"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="275" y="119.65"><tspan font-family="Arial" font-size="19" fill="#152435">5</tspan></tspan></text></g>
+<path id="edge6_7" d="M306.56497 245.43503L235.43503 326.56497" fill="none" stroke="#42566A" stroke-width="1.7" data-from="v6" data-to="v7" data-from-side="bottomLeft" data-to-side="topRight"/>
+<g id="v6" data-shape="ellipse"><ellipse cx="320" cy="232" rx="19" ry="19" fill="#FFFFFF" stroke="#AD4D1D" stroke-width="2"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="320" y="238.65"><tspan font-family="Arial" font-size="19" fill="#152435">6</tspan></tspan></text></g>
+<path id="edge7_8" d="M203 340L104 332" fill="none" stroke="#42566A" stroke-width="1.7" data-from="v7" data-to="v8" data-from-side="left" data-to-side="right"/>
+<g id="v7" data-shape="ellipse"><ellipse cx="222" cy="340" rx="19" ry="19" fill="#FFFFFF" stroke="#56519F" stroke-width="2"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="222" y="346.65"><tspan font-family="Arial" font-size="19" fill="#152435">7</tspan></tspan></text></g>
+<g id="v8" data-shape="ellipse"><ellipse cx="85" cy="332" rx="19" ry="19" fill="#FFFFFF" stroke="#56519F" stroke-width="2"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="85" y="338.65"><tspan font-family="Arial" font-size="19" fill="#152435">8</tspan></tspan></text></g>
+<g id="communityA" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="55" y="188.35"><tspan font-family="Arial" font-size="21" fill="#006F68" font-weight="bold">A</tspan></tspan></text></g>
+<g id="communityB" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="324" y="164.35"><tspan font-family="Arial" font-size="21" fill="#AD4D1D" font-weight="bold">B</tspan></tspan></text></g>
+<g id="communityC" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="149" y="372.35"><tspan font-family="Arial" font-size="21" fill="#56519F" font-weight="bold">C</tspan></tspan></text></g>
+<g id="assignment">
+<g id="columnA" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="465" y="74.3"><tspan font-family="Arial" font-size="18" fill="#006F68" font-weight="bold">A</tspan></tspan></text></g>
+<g id="columnB" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="506" y="74.3"><tspan font-family="Arial" font-size="18" fill="#AD4D1D" font-weight="bold">B</tspan></tspan></text></g>
+<g id="columnC" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="547" y="74.3"><tspan font-family="Arial" font-size="18" fill="#56519F" font-weight="bold">C</tspan></tspan></text></g>
+<g id="sourceRow1">
+<g id="id1" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="420" y="110.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">1</tspan></tspan></text></g>
+<g id="s1A" data-shape="rect"><rect x="446" y="87.5" width="38" height="35" fill="#006F68" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="465" y="110.95"><tspan font-family="Arial" font-size="17" fill="#FFFFFF" font-weight="bold">1</tspan></tspan></text></g>
+<g id="s1B" data-shape="rect"><rect x="487" y="87.5" width="38" height="35" fill="#F0F3F5" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="506" y="110.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">0</tspan></tspan></text></g>
+<g id="s1C" data-shape="rect"><rect x="528" y="87.5" width="38" height="35" fill="#F0F3F5" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="547" y="110.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">0</tspan></tspan></text></g>
+</g>
+<g id="sourceRow2">
+<g id="id2" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="420" y="148.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">2</tspan></tspan></text></g>
+<g id="s2A" data-shape="rect"><rect x="446" y="125.5" width="38" height="35" fill="#006F68" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="465" y="148.95"><tspan font-family="Arial" font-size="17" fill="#FFFFFF" font-weight="bold">1</tspan></tspan></text></g>
+<g id="s2B" data-shape="rect"><rect x="487" y="125.5" width="38" height="35" fill="#F0F3F5" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="506" y="148.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">0</tspan></tspan></text></g>
+<g id="s2C" data-shape="rect"><rect x="528" y="125.5" width="38" height="35" fill="#F0F3F5" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="547" y="148.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">0</tspan></tspan></text></g>
+</g>
+<g id="sourceRow3">
+<g id="id3" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="420" y="186.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">3</tspan></tspan></text></g>
+<g id="s3A" data-shape="rect"><rect x="446" y="163.5" width="38" height="35" fill="#006F68" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="465" y="186.95"><tspan font-family="Arial" font-size="17" fill="#FFFFFF" font-weight="bold">1</tspan></tspan></text></g>
+<g id="s3B" data-shape="rect"><rect x="487" y="163.5" width="38" height="35" fill="#F0F3F5" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="506" y="186.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">0</tspan></tspan></text></g>
+<g id="s3C" data-shape="rect"><rect x="528" y="163.5" width="38" height="35" fill="#F0F3F5" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="547" y="186.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">0</tspan></tspan></text></g>
+</g>
+<g id="sourceRow4">
+<g id="id4" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="420" y="224.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">4</tspan></tspan></text></g>
+<g id="s4A" data-shape="rect"><rect x="446" y="201.5" width="38" height="35" fill="#F0F3F5" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="465" y="224.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">0</tspan></tspan></text></g>
+<g id="s4B" data-shape="rect"><rect x="487" y="201.5" width="38" height="35" fill="#AD4D1D" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="506" y="224.95"><tspan font-family="Arial" font-size="17" fill="#FFFFFF" font-weight="bold">1</tspan></tspan></text></g>
+<g id="s4C" data-shape="rect"><rect x="528" y="201.5" width="38" height="35" fill="#F0F3F5" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="547" y="224.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">0</tspan></tspan></text></g>
+</g>
+<g id="sourceRow5">
+<g id="id5" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="420" y="262.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">5</tspan></tspan></text></g>
+<g id="s5A" data-shape="rect"><rect x="446" y="239.5" width="38" height="35" fill="#F0F3F5" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="465" y="262.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">0</tspan></tspan></text></g>
+<g id="s5B" data-shape="rect"><rect x="487" y="239.5" width="38" height="35" fill="#AD4D1D" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="506" y="262.95"><tspan font-family="Arial" font-size="17" fill="#FFFFFF" font-weight="bold">1</tspan></tspan></text></g>
+<g id="s5C" data-shape="rect"><rect x="528" y="239.5" width="38" height="35" fill="#F0F3F5" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="547" y="262.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">0</tspan></tspan></text></g>
+</g>
+<g id="sourceRow6">
+<g id="id6" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="420" y="300.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">6</tspan></tspan></text></g>
+<g id="s6A" data-shape="rect"><rect x="446" y="277.5" width="38" height="35" fill="#F0F3F5" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="465" y="300.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">0</tspan></tspan></text></g>
+<g id="s6B" data-shape="rect"><rect x="487" y="277.5" width="38" height="35" fill="#AD4D1D" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="506" y="300.95"><tspan font-family="Arial" font-size="17" fill="#FFFFFF" font-weight="bold">1</tspan></tspan></text></g>
+<g id="s6C" data-shape="rect"><rect x="528" y="277.5" width="38" height="35" fill="#F0F3F5" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="547" y="300.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">0</tspan></tspan></text></g>
+</g>
+<g id="sourceRow7">
+<g id="id7" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="420" y="338.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">7</tspan></tspan></text></g>
+<g id="s7A" data-shape="rect"><rect x="446" y="315.5" width="38" height="35" fill="#F0F3F5" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="465" y="338.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">0</tspan></tspan></text></g>
+<g id="s7B" data-shape="rect"><rect x="487" y="315.5" width="38" height="35" fill="#F0F3F5" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="506" y="338.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">0</tspan></tspan></text></g>
+<g id="s7C" data-shape="rect"><rect x="528" y="315.5" width="38" height="35" fill="#56519F" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="547" y="338.95"><tspan font-family="Arial" font-size="17" fill="#FFFFFF" font-weight="bold">1</tspan></tspan></text></g>
+</g>
+<g id="sourceRow8">
+<g id="id8" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="420" y="376.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">8</tspan></tspan></text></g>
+<g id="s8A" data-shape="rect"><rect x="446" y="353.5" width="38" height="35" fill="#F0F3F5" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="465" y="376.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">0</tspan></tspan></text></g>
+<g id="s8B" data-shape="rect"><rect x="487" y="353.5" width="38" height="35" fill="#F0F3F5" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="506" y="376.95"><tspan font-family="Arial" font-size="17" fill="#4E6270">0</tspan></tspan></text></g>
+<g id="s8C" data-shape="rect"><rect x="528" y="353.5" width="38" height="35" fill="#56519F" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="547" y="376.95"><tspan font-family="Arial" font-size="17" fill="#FFFFFF" font-weight="bold">1</tspan></tspan></text></g>
+</g>
+</g>
+<g id="assignmentSymbol" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="560" y="28.35"><tspan font-family="Arial" font-size="21" fill="#152435" font-style="italic">S</tspan></tspan></text></g>
+<path id="linkAB" d="M742 104L902 104" fill="none" stroke="#42566A" stroke-width="3.6" data-from="poolA" data-to="poolB" data-from-side="right" data-to-side="left"/>
+<path id="linkAC" d="M732.92031 125.92031L800.07969 196.07969" fill="none" stroke="#42566A" stroke-width="1.8" data-from="poolA" data-to="poolC" data-from-side="bottomRight" data-to-side="topLeft"/>
+<g id="poolA" data-shape="ellipse"><ellipse cx="711" cy="104" rx="31" ry="31" fill="#DDF2ED" stroke="#006F68" stroke-width="2"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="711" y="112.4"><tspan font-family="Arial" font-size="24" fill="#006F68" font-weight="bold">A</tspan></tspan></text></g>
+<path id="linkBC" d="M911.07969 125.92031L843.92031 196.07969" fill="none" stroke="#42566A" stroke-width="1.8" data-from="poolB" data-to="poolC" data-from-side="bottomLeft" data-to-side="topRight"/>
+<g id="poolB" data-shape="ellipse"><ellipse cx="933" cy="104" rx="31" ry="31" fill="#FCEADD" stroke="#AD4D1D" stroke-width="2"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="933" y="112.4"><tspan font-family="Arial" font-size="24" fill="#AD4D1D" font-weight="bold">B</tspan></tspan></text></g>
+<g id="poolC" data-shape="ellipse"><ellipse cx="822" cy="218" rx="31" ry="31" fill="#ECEBFA" stroke="#56519F" stroke-width="2"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="822" y="226.4"><tspan font-family="Arial" font-size="24" fill="#56519F" font-weight="bold">C</tspan></tspan></text></g>
+<g id="countAB" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="822" y="85"><tspan font-family="Arial" font-size="20" fill="#152435" font-weight="bold">2</tspan></tspan></text></g>
+<g id="countAC" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="740" y="182"><tspan font-family="Arial" font-size="20" fill="#152435" font-weight="bold">1</tspan></tspan></text></g>
+<g id="countBC" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="904" y="182"><tspan font-family="Arial" font-size="20" fill="#152435" font-weight="bold">1</tspan></tspan></text></g>
+<g id="outColA" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="834" y="278.95"><tspan font-family="Arial" font-size="17" fill="#006F68" font-weight="bold">A</tspan></tspan></text></g>
+<g id="outRowA" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="782" y="312.95"><tspan font-family="Arial" font-size="17" fill="#006F68" font-weight="bold">A</tspan></tspan></text></g>
+<g id="adjacency">
+<g id="rowA">
+<g id="wAA" data-shape="rect"><rect x="812" y="291" width="44" height="32" fill="#DDF2ED" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="834" y="312.95"><tspan font-family="Arial" font-size="17" fill="#152435">6</tspan></tspan></text></g>
+<g id="wAB" data-shape="rect"><rect x="859" y="291" width="44" height="32" fill="#F0F3F5" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="881" y="312.95"><tspan font-family="Arial" font-size="17" fill="#152435">2</tspan></tspan></text></g>
+<g id="wAC" data-shape="rect"><rect x="906" y="291" width="44" height="32" fill="#F0F3F5" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="928" y="312.95"><tspan font-family="Arial" font-size="17" fill="#152435">1</tspan></tspan></text></g>
+</g>
+<g id="rowB">
+<g id="wBA" data-shape="rect"><rect x="812" y="325" width="44" height="32" fill="#F0F3F5" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="834" y="346.95"><tspan font-family="Arial" font-size="17" fill="#152435">2</tspan></tspan></text></g>
+<g id="wBB" data-shape="rect"><rect x="859" y="325" width="44" height="32" fill="#FCEADD" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="881" y="346.95"><tspan font-family="Arial" font-size="17" fill="#152435">6</tspan></tspan></text></g>
+<g id="wBC" data-shape="rect"><rect x="906" y="325" width="44" height="32" fill="#F0F3F5" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="928" y="346.95"><tspan font-family="Arial" font-size="17" fill="#152435">1</tspan></tspan></text></g>
+</g>
+<g id="rowC">
+<g id="wCA" data-shape="rect"><rect x="812" y="359" width="44" height="32" fill="#F0F3F5" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="834" y="380.95"><tspan font-family="Arial" font-size="17" fill="#152435">1</tspan></tspan></text></g>
+<g id="wCB" data-shape="rect"><rect x="859" y="359" width="44" height="32" fill="#F0F3F5" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="881" y="380.95"><tspan font-family="Arial" font-size="17" fill="#152435">1</tspan></tspan></text></g>
+<g id="wCC" data-shape="rect"><rect x="906" y="359" width="44" height="32" fill="#ECEBFA" stroke="none" stroke-width="1"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="928" y="380.95"><tspan font-family="Arial" font-size="17" fill="#152435">2</tspan></tspan></text></g>
+</g>
+</g>
+<g id="outColB" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="881" y="278.95"><tspan font-family="Arial" font-size="17" fill="#AD4D1D" font-weight="bold">B</tspan></tspan></text></g>
+<g id="outRowB" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="782" y="346.95"><tspan font-family="Arial" font-size="17" fill="#AD4D1D" font-weight="bold">B</tspan></tspan></text></g>
+<g id="outColC" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="928" y="278.95"><tspan font-family="Arial" font-size="17" fill="#56519F" font-weight="bold">C</tspan></tspan></text></g>
+<g id="outRowC" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="782" y="380.95"><tspan font-family="Arial" font-size="17" fill="#56519F" font-weight="bold">C</tspan></tspan></text></g>
+<g id="formula" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="700" y="348.35"><tspan font-family="Arial" font-size="21" fill="#152435" font-style="italic">S</tspan><tspan font-family="Arial" font-size="14.7" fill="#152435" dy="-7.98" data-script="true">T</tspan><tspan font-family="Arial" font-size="21" fill="#152435" font-style="italic" dy="7.98">AS</tspan><tspan font-family="Arial" font-size="21" fill="#152435"> =</tspan></tspan></text></g>
+</svg>

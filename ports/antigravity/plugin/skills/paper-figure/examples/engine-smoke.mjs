@@ -1,4 +1,4 @@
-/** Engine capability test only. It is NOT an image-first production run. */
+/** Engine capability fixture for the portable host. */
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {Figure} from '../scripts/figure.mjs';

@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="88.9mm" height="52.5639mm" viewBox="0 0 252 149" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+  <title id="title">One lateral location in two horizontal sections</title>
+  <desc id="desc">Synthetic example. At fixed x and y the marked location lies in two parallel slices separated vertically by 10 m.</desc>
+  <rect x="0" y="0" width="252" height="149" fill="#FFFFFF" stroke="none" stroke-width="0.65" id="paper" />
+  <path d="M10 110L10 52" fill="none" stroke="#8097A4" stroke-width="0.7" stroke-linejoin="round" stroke-dasharray="2 2" />
+  <path d="M55 80L55 22" fill="none" stroke="#8097A4" stroke-width="0.7" stroke-linejoin="round" stroke-dasharray="2 2" />
+  <path d="M160 105L160 47" fill="none" stroke="#8097A4" stroke-width="0.7" stroke-linejoin="round" stroke-dasharray="2 2" />
+  <path d="M115 135L115 77" fill="none" stroke="#8097A4" stroke-width="0.7" stroke-linejoin="round" stroke-dasharray="2 2" />
+  <g id="z0">
+    <path d="M10 110L115 135L160 105L55 80Z" fill="#DFECF9" stroke="#255F97" stroke-width="0.9" stroke-linejoin="round" />
+    <path d="M31 115L76 85" fill="none" stroke="#FFFFFF" stroke-width="0.85" stroke-linejoin="round" />
+    <path d="M52 120L97 90" fill="none" stroke="#FFFFFF" stroke-width="0.85" stroke-linejoin="round" />
+    <path d="M73 125L118 95" fill="none" stroke="#FFFFFF" stroke-width="0.85" stroke-linejoin="round" />
+    <path d="M94 130L139 100" fill="none" stroke="#FFFFFF" stroke-width="0.85" stroke-linejoin="round" />
+    <path d="M25 100L130 125" fill="none" stroke="#FFFFFF" stroke-width="0.85" stroke-linejoin="round" />
+    <path d="M40 90L145 115" fill="none" stroke="#FFFFFF" stroke-width="0.85" stroke-linejoin="round" />
+    <path d="M160 105L181 105" fill="none" stroke="#255F97" stroke-width="0.75" stroke-linejoin="round" />
+    <text x="186" y="108" fill="#255F97" font-size="9.5" text-anchor="start" font-weight="bold">z = 0 m</text>
+  </g>
+  <g id="z10">
+    <path d="M10 52L115 77L160 47L55 22Z" fill="#D9EFEB" stroke="#006F68" stroke-width="0.9" stroke-linejoin="round" />
+    <path d="M31 57L76 27" fill="none" stroke="#FFFFFF" stroke-width="0.85" stroke-linejoin="round" />
+    <path d="M52 62L97 32" fill="none" stroke="#FFFFFF" stroke-width="0.85" stroke-linejoin="round" />
+    <path d="M73 67L118 37" fill="none" stroke="#FFFFFF" stroke-width="0.85" stroke-linejoin="round" />
+    <path d="M94 72L139 42" fill="none" stroke="#FFFFFF" stroke-width="0.85" stroke-linejoin="round" />
+    <path d="M25 42L130 67" fill="none" stroke="#FFFFFF" stroke-width="0.85" stroke-linejoin="round" />
+    <path d="M40 32L145 57" fill="none" stroke="#FFFFFF" stroke-width="0.85" stroke-linejoin="round" />
+    <path d="M160 47L181 47" fill="none" stroke="#006F68" stroke-width="0.75" stroke-linejoin="round" />
+    <text x="186" y="50" fill="#006F68" font-size="9.5" text-anchor="start" font-weight="bold">z = 10 m</text>
+  </g>
+  <g id="same-xy">
+    <path d="M88 57L88 115" fill="none" stroke="#AB4916" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="3 1.6" />
+    <circle cx="88" cy="115" r="3.5" fill="#AB4916" stroke="#FFFFFF" stroke-width="0.7" id="point-0" />
+    <text x="94" y="118" fill="#AB4916" font-size="9" text-anchor="start" font-weight="bold">P</text>
+    <circle cx="88" cy="57" r="3.5" fill="#AB4916" stroke="#FFFFFF" stroke-width="0.7" id="point-10" />
+    <text x="94" y="60" fill="#AB4916" font-size="9" text-anchor="start" font-weight="bold">P</text>
+    <text x="186" y="78" fill="#AB4916" font-size="8.5" text-anchor="start">Same x, y</text>
+  </g>
+</svg>

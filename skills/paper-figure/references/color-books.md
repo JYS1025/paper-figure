@@ -1,10 +1,14 @@
 # Color books for research diagrams
 
+For a venue, named preset or reusable combination, [choose and save a style](style-books.md). The [offline catalog](../assets/style-books.html) filters by publication and figure type.
+
 Use this reference when choosing or revising diagram colors. The reusable values are in [color-books.json](../assets/color-books.json); the visual catalog is [color-books.html](../assets/color-books.html). These are author-curated starting combinations, not official journal palettes or exact reproductions of the cited papers.
+
+To compare measured fills and type choices at constant geometry, open the [type and color proof](../assets/type-color/index.html) or read [when to change ink or font](type-and-color.md). The measured examples and these authored books have separate sources.
 
 ## Choose a family and assign meaning
 
-Respect an existing manuscript palette and user-assigned meanings first. Otherwise choose a book that fits the diagram's relationships and desired emphasis. Do not choose randomly, cycle books merely for variety, or assign a new hue to each successive box. Pastel is neither a defect nor evidence of AI authorship. Palette choice alone cannot repair a generic composition or an ambiguous relationship.
+Respect an existing manuscript palette and user-assigned meanings first. If useful, choose a book that fits the diagram's relationships and desired emphasis. A custom palette is equally valid. Do not choose randomly, cycle books merely for variety, or assign a new hue to each successive box. Pastel is neither a defect nor evidence of AI authorship. Palette choice alone cannot repair a generic composition or an ambiguous relationship.
 
 | Book ID | Character | Useful starting context |
 |---|---|---|

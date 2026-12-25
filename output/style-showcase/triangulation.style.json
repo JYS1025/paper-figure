@@ -1,0 +1,171 @@
+{
+  "schema": "paper-figure.style.v1",
+  "id": "vggt-f2",
+  "name": "Three views",
+  "note": "Apricot, leaf and sky identify the three cameras. A ring marks the beacon. Its image coordinates change with the view.",
+  "options": {
+    "palette": "apricot",
+    "font": "serif",
+    "lines": "weight",
+    "scale": "standard"
+  },
+  "evidence": {
+    "venue": "CVPR",
+    "paperCount": 19,
+    "figureCount": 28,
+    "paper": {
+      "name": "VGGT",
+      "year": 2025,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/CVPR2025/html/Wang_VGGT_Visual_Geometry_Grounded_Transformer_CVPR_2025_paper.html"
+    },
+    "figure": 2,
+    "fonts": [
+      "Times New Roman"
+    ],
+    "observation": "일반 단계명은 검은 Times New Roman 약 7.5 pt다. 카메라 토큰을 덧붙이는 짧은 문구만 약 6.1 pt 주황으로 기호에 연결한다. 색을 따라 읽지 않아도 삽입 위치가 보이게 한다.",
+    "rule": "identity",
+    "apply": "같은 색을 추적하면 소속 프레임을, 별도 표식을 추적하면 출력 헤드를 읽을 수 있어야 한다. 프레임 정체성과 토큰 종류를 한 가지 색으로 함께 표현하지 않는다.",
+    "title": "항목의 정체성과 상태를 나눈다",
+    "draw": "ID가 붙은 원래 슬롯을 먼저 그리고 하나의 인덱스 목록으로 압축열과 복원열을 만든다. 새로 들어온 항목에는 별도 기호를 붙인다.",
+    "check": "하나는 남기고 하나는 뺀 뒤 복원한다. 사라진 항목이 0으로 계산되거나 새 항목이 기존 항목처럼 보이는가?",
+    "switch": "위치가 곧 물리 좌표인 지도에서는 압축하지 않는다."
+  },
+  "palette": {
+    "name": "프레임 추적",
+    "kind": "sampled",
+    "source": "vggt-f2",
+    "colors": {
+      "apricot": {
+        "fill": "#F4B183",
+        "stroke": "#172734",
+        "accent": "#7A5841",
+        "text": "#172734"
+      },
+      "leaf": {
+        "fill": "#A9D18E",
+        "stroke": "#172734",
+        "accent": "#546847",
+        "text": "#172734"
+      },
+      "sky": {
+        "fill": "#9DC3E6",
+        "stroke": "#172734",
+        "accent": "#4E6173",
+        "text": "#172734"
+      }
+    },
+    "neutral": {
+      "canvas": "#FFFFFF",
+      "ink": "#172734",
+      "connector": "#334655",
+      "surface": "#F2F4F6",
+      "secondary_text": "#465863",
+      "stroke": "#687785"
+    },
+    "samples": {
+      "apricot": {
+        "role": "첫 프레임",
+        "xywh": [
+          17.7,
+          24.4,
+          1.8,
+          4.9
+        ]
+      },
+      "leaf": {
+        "role": "둘째 프레임",
+        "xywh": [
+          17.7,
+          48.8,
+          1.8,
+          4.9
+        ]
+      },
+      "sky": {
+        "role": "셋째 프레임",
+        "xywh": [
+          17.7,
+          72.9,
+          1.8,
+          4.9
+        ]
+      }
+    },
+    "cropLock": "9e6bbbc80fdc4aa74d22117e80a53a1833f1ff679eaab6db560b45ef9bb30d7c",
+    "reference": {
+      "id": "vggt-f2",
+      "figure": 2,
+      "venue": "CVPR",
+      "name": "VGGT",
+      "year": 2025,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/CVPR2025/html/Wang_VGGT_Visual_Geometry_Grounded_Transformer_CVPR_2025_paper.html"
+    }
+  },
+  "type": {
+    "families": [
+      "Times New Roman",
+      "Times",
+      "Liberation Serif",
+      "serif"
+    ],
+    "roles": {
+      "panel": [
+        11,
+        700
+      ],
+      "heading": [
+        10,
+        700
+      ],
+      "row": [
+        8.5,
+        400
+      ],
+      "cell": [
+        9,
+        400
+      ],
+      "key": [
+        8.5,
+        700
+      ],
+      "result": [
+        9.5,
+        700
+      ]
+    },
+    "units": "pt at final print size"
+  },
+  "lines": {
+    "source": "mae-f1",
+    "roles": {
+      "grid": {
+        "pt": 0.396,
+        "rgb": "#808285"
+      },
+      "module": {
+        "pt": 0.396,
+        "rgb": "#808285"
+      },
+      "frame": {
+        "pt": 0.396,
+        "rgb": "#808285"
+      },
+      "flow": {
+        "pt": 0.792,
+        "rgb": "#808285"
+      }
+    },
+    "reference": {
+      "id": "mae-f1",
+      "figure": 1,
+      "venue": "CVPR",
+      "name": "MAE",
+      "year": 2022,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/CVPR2022/html/He_Masked_Autoencoders_Are_Scalable_Vision_Learners_CVPR_2022_paper.html"
+    }
+  }
+}

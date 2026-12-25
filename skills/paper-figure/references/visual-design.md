@@ -1,74 +1,54 @@
-# Represent the method, not just its module names
+# Draw the scientific argument
 
-The first implementation produced technically editable but generic flowcharts. It flattened samples, operations and representations into equally important labeled rectangles. The corrections below address that observed failure; they are not a mandatory visual template.
+Set the target dimensions first. A reader should be able to tell what varies, what is held constant and what the procedure produces before reading the caption. If two layouts seem equally plausible, compare quick code renders of the most demanding region at the final scale. Keep the one that makes a mistaken reading harder.
 
-## Study what is actually visible
+## Give space to the mechanism
 
-Open the source figure, not only its caption. Look for the concrete sample, the representation that changes, the key relationship, the organizing spatial metaphor, the reading order, and the smallest labels. Decide which elements explain something and which are only styling. Compare the new draft with the reference at a similar publication width. State when the source image itself could not be inspected.
+Find the smallest concrete example that exposes the contribution. An eight-node graph can show exactly which edges become a weight of two. A long rectangle called “graph pooling” cannot show that correspondence. Use the actual geometry of the domain, including cross sections, bands, coordinate systems, vector fields, stacks, masks, rays, branches and nested structures. Use conventional boxes for real modules and interfaces.
 
-MAE's input patches and latent tokens are different visual objects. CLIP carries concrete image/text examples into an indexed correspondence matrix. U-Net uses feature-map dimensions and paired levels to encode architecture. The Transformer uses nested operations and precise residual joins; a photograph would add nothing there. See the [source cards](reference-cards.md).
+For structures with several plausible readings, pick the relevant [design pattern](design-patterns.md). Separate the identity of an item from its position. A mask may preserve slots, a packed representation may remove gaps, and restoration may need the original index. Match coordinates only where the underlying relation justifies them. For a supplied exemplar, [extract the decision and test it](learn-from-figures.md).
 
-## Choose marks by information type
+Draw the main relationship before adding callouts. Use distance, common baselines and alignment to group elements. Consolidate repetitive annotations into one local legend. Keep the caption's explanation in the caption. Put essential conditions, units, direction, reference, scale and short labels next to their marks. Use panel letters when the paper refers to panels. Choose nesting, symmetry or a shared axis when that explains more than a left-to-right chain.
 
-| Information in the brief | Useful representation | Avoid |
+## Work in physical units
+
+For a canvas of width `W` user units printed at `M` mm, convert a target `p` pt to `p × W × 25.4 / (72 × M)` user units. This applies to type, stroke weights and spacing. Check the actual PDF inclusion width and any crop. Figure margins count toward scaled width. The helper's `f.pt(p)` performs this conversion.
+
+Use the destination's current instructions or supplied template. These are examples for specific venues. They illustrate why a single style preset is insufficient.
+
+| Destination | Dimensions | Type and line treatment |
 |---|---|---|
-| Visual input, crop, specimen, reconstruction | Actual supplied sample, or a clearly illustrative generated/source image when appropriate, with separate native region marks and captions | A generic "Image" box when spatial content matters; synthetic output presented as measured evidence |
-| Source category or function, such as a camera input | A restrained pictogram with a recognizable silhouette and native labels/connections; generate the asset when appropriate | Glossy product detail that carries no information at the intended size; baking labels or arrows into the icon |
-| Apparatus, material or specimen whose appearance matters | A meaningful independent photograph or illustration, with native explanatory annotations | Substituting a generic pictogram for scientifically relevant appearance or geometry |
-| Feature channels and spatial hierarchy | Sized feature planes, short stacks, dimension annotations, matched skip levels | Arbitrary 3D thickness implying a channel count; identical boxes with scale written beneath |
-| Patch/token selection | Stable position identities, visible masked/kept states, a clearly reduced sequence | Arbitrarily recoloring token identities between stages |
-| Correspondence or pairwise operations | Indexed rows/columns, complete relevant pairs, meaningful diagonal or grouping, a compact formula | Decorative heatmaps with no defined axes or fabricated scores |
-| Temporal alignment or uncertainty | Observed samples, intervals, uncertainty marks and aligned support; measured data when supplied | Invented curves that imply an accuracy gain |
-| Hierarchy or repetition | One expanded unit plus the state sequence or a repeat enclosure; explicit weight sharing/separation | Filling space with extra modules or confusing repetition with a feedback loop |
-| Retrieval, evidence or documents | Candidate snippets/stacks, provenance, a worked scoring decomposition | Generic icons that merely repeat the adjacent label |
+| Nature | [89 or 183 mm wide, up to 170 mm high](https://research-figure-guide.nature.com/figures/building-and-exporting-figure-panels/) | [5–7 pt editable sans-serif text, 8 pt bold upright lowercase panel letters](https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/). Check [production requirements](https://www.nature.com/nature/for-authors/final-submission) for stroke weights |
+| IEEE conference guidance | [88.9 or 182 mm wide](https://conferences.ieeeauthorcenter.ieee.org/write-your-paper/improve-your-graphics/) | [Approximately 9–10 pt lettering](https://conferences.ieeeauthorcenter.ieee.org/write-your-paper/improve-your-graphics/). Check the particular conference and template |
 
-Use only the representations the method needs. This is not a quota for photos, panels, token strips or a standard number of visual layers. If inputs are abstract and relationships are the core idea, a restrained diagram may be correct.
+With no venue specified, try 89 mm for a compact drawing or 178 mm for a wide comparison. Start around 8–9 pt for labels and 0.5–0.9 pt for structural lines. Adjust for the typeface, visual load and manuscript. Reduce redundancy or split panels before reducing essential labels. Use a small set of sizes, align baselines and reserve emphasis for real hierarchy. A carefully aligned plot may need little variation in weight.
 
-## Composition and restraint
+Choose [color and type together](type-and-color.md) for the densest region. In the [side-by-side proof](../assets/type-color/index.html), hold one variable fixed before mixing palettes and fonts.
 
-For new figures and substantial composition redesigns, explore the whole composition with the [required image-model draft](image-first.md) before native PPTX construction. The design principles here guide that prompt, its review and the reconstruction; they do not authorize skipping the draft because the diagram seems simple. Keep effective visual relationships from the inspected draft and correct its scientific errors against the content contract.
+## Choose a visual hierarchy
 
-Give the central contribution enough room to be inspected. Let support elements use less contrast and space. A large slide-style heading is often unnecessary in a paper figure that already has a caption. Use asymmetry when the method is asymmetric. Empty space should separate semantic groups, not substitute for missing detail. Choose meaningful color roles and keep them stable across views; the method determines how many are needed.
+These are measurements of specific paths in the [source PDFs](reference-cards.md#atlas-sources), before transparency and compositing. They illustrate different ways to get separation. Choose the one that protects the scientific distinction. Recalculate sizes for the new document.
 
-Use [color books](color-books.md) for several compatible palettes and their fill/stroke/accent recipes. Select by semantic roles and emphasis, not by a blanket preference for or against pastel. Large pale regions, stronger small marks and dark structure can coexist, as the RLDX reference illustrates. Colors supplied by a user or established elsewhere in the manuscript take precedence over the catalog.
+| When the drawing needs… | What the source does | Try this at the target width |
+|---|---|---|
+| Flow stronger than enclosures | MAE Fig. 1 uses the same `#808285` for a 0.396 pt module outline and a 0.792 pt arrow. | Draw one quiet boundary and a stronger connector in the same ink. Follow the connector through a close pass. A heavier arrowhead must still fit. |
+| A dense grid that recedes | CLIP Fig. 1 has 0.449 pt strokes for a grid `#999999`, encoder `#82B366` and link `#4D4D4D`. | Keep weight constant, darken the link and check the grid still resolves in grayscale. Avoid drawing shared cell borders twice. |
+| Nested blocks with clear outer scope | Mamba Fig. 3 uses black strokes of 0.514 pt inside, 0.770 pt for a connection and 1.156 pt for the frame. | Use a compact weight progression if enclosure matters. If the frame draws more attention than the change between variants, lighten or remove it. |
+| A sparse exception in a dense table | Kilosort4 Fig. 5 pairs a 0.25 pt matrix boundary with a 1.386 pt red deletion mark. | Reserve a strong, shaped mark for the intervention. Reduce repeated dividers first. Make the intervention distinguishable without hue. |
+| A bridge between two panels | FlashAttention Fig. 1 repeats HBM `#58A24E` and SRAM `#F38E27` in two views. Timing bars switch to `#4E79A7`. | Reuse the entity key only where it still names that entity. Label the new measure at its axis. Trace a single object, then read one bar without the original key. |
 
-Do not imitate a reference's surface style by adding gradients, shadows, random heatmap cells or tiny equations. Ask whether a reader can learn something from the marks before reading every label. Also ask whether replacing the method names would leave the figure unchanged; if so, method-specific information may be missing.
+Try the same set encoder with [weight contrast](../assets/line-styles/weight.svg), [equal weight and different inks](../assets/line-styles/tone.svg) or [strong outer scope](../assets/line-styles/frame.svg). Geometry, arrowhead dimensions, fills of the cells and all text are fixed. We assign each measured path to analogous roles in a new diagram. The MAE boundary doubles as grid and frame, CLIP's encoder ink serves both frame and modules, and Mamba's projection outline serves the internal grid. The page-level rules and letterforms of those papers are outside this experiment.
 
-Separate raster media from editable explanations using [visual assets](visual-assets.md). Keep photos, generated object illustrations and suitable icons as independent picture objects, not thousands of traced shapes. Keep text, formulas, scientific geometry, cells, contours, annotations and arrows native when they need editing. "Zero pictures" is not a quality metric. Do not flatten the whole composition into an image or an SVG.
+Run `python3 examples/line_styles.py NEW_FOLDER`. The [program](../examples/line_styles.py) maps `data-pen` to the stroke and `data-paint` to the arrowhead. Each role in [line-styles.json](../examples/line-styles.json) stores color, printed points and the sampled path's bounds in percentages of its original crop. Use `pt × W × 25.4 / (72 × M)` if your canvas is not in points. If the thin boundary disappears or the outer box dominates, adjust it before styling the full figure.
 
-## Give the flow a visual hierarchy
+Keep style values by role, for example `guide`, `flow`, `enclosure` and `selected`. Start with one distinction. Proof a dense detail, a plain label and one important exception together at final width. Check both a color and grayscale render before propagating the choice.
 
-Inspect connectors at publication width, not only while zoomed in. In the reviewed 177.8 mm examples, 1.3 px shafts (0.975 pt) with the smallest arrowheads made the flow recede behind the boxes. A useful starting point for this scale is 2.6 px (1.95 pt) for the main flow, 1.7–1.9 px for secondary/conditioning/update paths, and about 0.8–1 px for object borders. These are adjustable starting values, not publication standards.
+## Encoding and finishing
 
-Choose the shaft, arrowhead width/length, color, dash and join together. A thicker shaft with the old tiny arrowhead can still look weak; making every path equally heavy removes hierarchy. The revised helper exposes arrowhead sizes and preserves them on export. Check short gaps, merge points, arrow tips touching shapes, nearly-horizontal diagonals and unnecessary elbow detours. Native round joins soften corners without rasterizing them. Keep the main route visually continuous, reserve secondary lanes, and use dashed lines only for a defined role.
+- Keep a stable mapping from entities to hue, stroke pattern or symbol across linked panels. When a new variable needs its own mapping, make the boundary explicit and give it a local legend. Use sequential lightness for ordered values and a diverging scale only around a meaningful center. Label units, limits, saturation and missing data. Pair color with shape, number, texture or position for distinctions that must survive grayscale.
+- Keep the principal structure strongest. Fade construction lines before fading labels. A few purposeful accents work well. The [color books](color-books.md) are optional swatches. Respect established colors and accessibility.
+- Distinguish an information-flow arrow, an undirected relation, a dimension line and a callout leader. Place arrowheads on visible boundaries. Keep connectors away from text. Use explicit junctions for joins and reserve a lane for feedback.
+- Save detail for regions that explain something. Remove unrelated shadows, frames, logos, decorative icons, redundant stage numbers and redundant headings. Leave enough edge space for ascenders, arrow tips and print trimming.
+- For a supplied specimen or microscopy panel, preserve aspect and provenance. Align scale bars, insets, annotations and channels with the actual source. For data plots, keep the plotting code, units, processing choices and uncertainty definitions. Never infer measurements by decorating a schematic.
 
-Thickness alone cannot fix a generic composition. Evaluate it alongside module proportions, semantic detail, spacing and typography. To isolate its effect, compare the same saved figure before and after restyling its connectors.
-
-## Typography hierarchy and paper-scale readability
-
-Thin, uniform, undersized labels make an editable figure look generic or auto-generated once reduced to journal column width. Design typography at the **printed** width, not the zoomed-in PowerPoint viewport:
-
-- **Match canvas width to publication width (or scale fonts deliberately):** Default `672 px` equals `177.8 mm` (full two-column width, `1 px = 0.75 pt`, 1:1 with print). For a single-column figure (`88.9 mm`), use `336 px` or pass `publicationWidthMm: 88.9` to `new Figure(...)` and size text with `f.pt(targetPt)` so shrinking never leaves 5–6 pt labels.
-- **Use a deliberate weight and size ladder (printed `pt` at target width):**
-  - **Panel / stage headers:** `10.5–12 pt` **Bold** (`panel()` defaults to `11.5 pt` bold).
-  - **Primary module / component titles:** `9.5–11 pt` **Bold** or **SemiBold** (`module()` defaults to `10.5 pt` bold with a `1.25 px` border).
-  - **Subtitles, dimensions, edge annotations, secondary labels:** `8.5–9.5 pt` Regular/Medium in readable muted ink (never faint light gray).
-  - **Token / matrix cells:** `8.5–9.5 pt` (`tokens()`/`matrix()` default to `9.5 pt`); widen cells before shrinking text below `7.5 pt`.
-  - **Smallest essential subscript / superscript:** `≥ 6.5–7 pt` effective printed size; do not pre-shrink a run that also uses automatic sub/superscript baseline.
-- **Avoid the "thin / AI-generated diagram" look:**
-  - Never leave an entire figure in uniform Regular weight at one font size; separate primary headings/modules from annotations through clear weight and size contrast.
-  - Use crisp print-grade ink (`#1B2A38`–`#111827` on light fills, `#FFFFFF` on dark fills) and generous box breathing room rather than cramming long descriptions into shrinking text.
-  - Avoid ultra-light or thin display weights (`Thin`, `UltraLight`, `Hairline`), and check what font the actual renderer uses instead of accepting silent fallback metrics uninspected.
-- **Verify automatically before visual review:** Run `scripts/pptx.py inspect --pub-width-mm <target-mm>` and resolve `small printed text`, `small printed script`, or `flat typography hierarchy` warnings before finalizing the render.
-
-## Make relationships traceable without reading every label
-
-Use [relationship planning and review](relationship-review.md) to define the unit represented by each mark, visible edge endpoints, collection scope and identity across views before arranging the diagram. This addresses the observed endpoint and correspondence gaps that persisted after the arrows were thicker. A simple overview can be adequate, and a generated figure can be comparable to a published one. Add only the detail that resolves a demonstrated explanatory gap; keep successful regions.
-
-## Honest worked examples
-
-Use real data when provided. When an example is necessary but no data exist, clearly identify it as illustrative and choose only the detail needed to explain the operation. Do not claim that a hand-drawn curve or generated image came from the method. Indicate when feature planes have unspecified channel counts. A colored feature glyph is schematic, not an activation measurement.
-
-## Review the actual result
-
-Inspect every final figure at full size and intended publication width. Check whether the contribution, data transitions and correspondence are legible; whether detail supports the story; and whether photographs, native marks and type form a coherent composition. Fix clipping, collisions and ambiguous paths. Structure checks establish neither visual quality nor source fidelity. Do not report aesthetic scores or reference-level equivalence without an actual evaluation.
+Use [reference cards](reference-cards.md) if an unfamiliar visual convention needs a precedent. Prefer the user's manuscript. Borrow ideas about how a relation is expressed and draw an original composition. No literature search is required for routine figure layout.

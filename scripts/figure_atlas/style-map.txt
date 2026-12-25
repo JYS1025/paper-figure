@@ -1,0 +1,128 @@
+# Each row gives an authored palette, preferred type stack, line treatment and applicable readings.
+# These are associations for new drawings. Only the vector fills in the measured books are sampled.
+# CVPR
+apricot serif weight vggt-f2
+mae arial weight mae-f1
+blue-apricot sans frame video-depth-f2 motioncrafter-f2
+graphite-silver helvetica weight convnext-f4
+celadon-blush arial frame ldm-f3
+sage-lavender sans weight flowformer-f2
+teal-coral neue tone odise-f2
+cyan-lilac sans frame foundationpose-f2
+teal-coral serif tone pixelsplat-f3
+amethyst-honey sans weight d4rt-f1
+blue-apricot sans tone must3r-f2
+ink-cobalt sans weight p3sim-f2
+moss-clay serif tone pixelsplat-f2
+plum-sand serif frame o-voxel-f3
+graphite-silver serif tone marigold-f1 marigold-f4 depth-anything-f1
+ink-cobalt serif weight flowformer-f4 gs-slam-f4 d4rt-f6 vggt-f1 sgsst-f6
+graphite-silver serif frame ldm-f7 p3sim-f7
+ink-cobalt serif frame video-depth-f1
+plum-sand helvetica tone convnext-f2
+blue-apricot serif weight dinov-f3
+# ICCV
+pistachio-rose serif frame swin-f3
+dit arial frame dit-f3
+ink-cobalt serif weight controlnet-f2
+graphite-silver serif weight dino-f2
+mist serif tone sam-f1
+blue-apricot helvetica frame humans4d-f2
+pistachio-rose serif tone sam-f4
+moss-clay sans tone swin-f1
+plum-sand serif tone mipnerf-f1
+graphite-silver sans tone humans4d-f1 dino-f1
+ink-cobalt serif weight mipnerf-f5
+graphite-silver serif frame controlnet-f7
+blue-apricot helvetica tone dit-f2 dit-f9
+delta serif tone sam-f7
+# ICML
+graphite-silver serif weight gns-f2
+blue-apricot arial frame whisper-f1
+sky-leaf roboto weight vit22b-f3
+royal-wheat neue frame blip-f2
+clip helvetica tone clip-f1
+graphite-silver neue tone gns-f1
+blue-apricot arial tone blip-f6
+moss-clay sans weight palm-f4
+delta dejavu tone clip-f4
+ink-cobalt dejavu tone whisper-f4
+teal-coral dejavu weight clip-f7
+# NeurIPS
+mae arial weight videomae-f1
+blue-apricot serif tone decision-transformer-f1 decision-transformer-f2
+teal-coral sans weight mixer-f1
+blue-apricot sans frame transformer-f1
+blue mono frame flamingo-f3
+periwinkle-orchid mono weight flamingo-f4
+teal-coral arial tone cot-f1
+graphite-silver serif weight ddpm-f2 stylegan3-f2
+ink-cobalt serif tone cot-f4
+ink-cobalt myriad tone flashattention-f3
+mist serif weight mixer-f4
+sage-lavender sans weight gated-attention-f1
+flash myriad weight flashattention-f1
+sage-lavender serif tone stylegan3-f4
+# Nature
+pistachio-rose neue frame alphafold-f3
+teal-coral neue weight dreamer-f1
+pistachio-rose neue weight alphatensor-f2
+graphite-silver neue weight microns-f1
+cyan-lilac neue tone stam-f2
+blue-apricot neue tone pangu-weather-f1
+sage-lavender neue frame stam-f4
+graphite-silver neue tone mouse-cortex-f1 microns-f4
+blue-apricot neue weight dreamer-f5
+teal-coral neue tone ocean-f3
+graphite-ochre neue tone alphatensor-f3
+ink-cobalt neue tone mouse-cortex-f5 aurora-f4 pangu-weather-f2 alphafold-f2
+plum-sand neue tone aurora-f5
+graphite-silver neue frame flywire-f4 microns-f7
+blue-apricot neue tone ocean-f2
+plum-sand neue weight ocean-f4
+delta neue weight alphafold-f1
+ink-cobalt neue frame aurora-f1
+graphite-ochre neue frame flywire-f2
+# ICLR / IEEE VIS
+vit serif frame vit-f1
+graphite-silver myriad weight meshgraphnets-f2 meshgraphnets-f4
+graphite-silver dejavu tone lora-f4
+ink-cobalt dejavu tone vit-f7
+ink-cobalt neue frame cnnexplainer-f5 cnnexplainer-f1
+ink-cobalt roboto weight conceptviz-f1
+blue-apricot sans tone revisit2-f4
+sage-lavender roboto frame conceptviz-f4
+# RSS / Scientific Data
+teal-coral sans weight fast-f4
+ink-cobalt arial weight diffusion-policy-f1
+teal-coral roboto tone diffusion-policy-f4
+graphite-silver sans frame feast-f4
+blue-apricot nunito tone aloha-f4
+blue-apricot nunito weight aloha-f6
+ink-cobalt roboto tone diffusion-policy-f8
+moss-clay sans tone fast-f6
+graphite-silver nunito frame aloha-f3
+moss-clay sans frame reef-cover-f1
+teal-coral sans weight habitat-f3
+graphite-silver sans tone reef-cover-f3 globmap-f8
+# Nature Methods / Nature Ecology & Evolution / Nature Neuroscience
+teal-coral graphik weight kilosort4-f2
+kilosort graphik tone kilosort4-f5
+graphite-silver helvetica tone squidpy-f4
+plum-sand helvetica frame squidpy-f1
+blue-apricot graphik tone canopy-f1
+graphite-silver graphik tone canopy-f2 canopy-f4
+rastermap graphik tone rastermap-f2
+graphite-silver graphik tone rastermap-f6
+ink-cobalt graphik frame rastermap-f1
+# COLM / CoRL / ECCV / NAACL / SIGGRAPH / TMLR
+mist sans frame mamba-f3
+olive-copper sans weight mamba-f1
+amethyst-honey neue frame rt2-f1
+sky-leaf helvetica weight detr-f2
+graphite-silver dejavu tone detr-f3
+bert arial weight bert-f2
+plum-sand serif frame tokenverse-f3
+graphite-silver serif tone tokenverse-f7
+graphite-silver serif frame dino2-f1
+teal-coral serif tone dino2-f2

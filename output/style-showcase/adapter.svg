@@ -1,0 +1,273 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="177.8mm" height="67.73333mm" viewBox="0 0 1008 384" stroke-linecap="round" stroke-linejoin="round">
+<title>How a rank-one branch changes a frozen linear map</title>
+<desc>Illustrative calculation. With an identity backbone and b initialized to zero, the first step updates b alone. Both factors are trainable. The loss is half the squared error.</desc>
+<defs>
+<marker id="arrow-0" orient="auto" markerUnits="userSpaceOnUse" markerWidth="5.29134" markerHeight="5.29134" refX="5.29134" refY="2.64567"><path d="M0 0L5.29134 2.64567L0 5.29134Z" fill="#172734" stroke="none"/></marker>
+</defs>
+<g id="a" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="16" y="24.91"><tspan font-family="Courier New" font-size="22.6" fill="#172734" font-weight="bold">a</tspan></tspan></text></g>
+<g id="a-title" data-shape="textbox"><text xml:space="preserve" text-anchor="start"><tspan data-line="0" x="37" y="23.79"><tspan font-family="Courier New" font-size="19.4" fill="#172734" font-weight="bold">Initial forward pass</tspan></tspan></text></g>
+<g id="b" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="510" y="24.91"><tspan font-family="Courier New" font-size="22.6" fill="#172734" font-weight="bold">b</tspan></tspan></text></g>
+<g id="b-title" data-shape="textbox"><text xml:space="preserve" text-anchor="start"><tspan data-line="0" x="531" y="23.79"><tspan font-family="Courier New" font-size="19.4" fill="#172734" font-weight="bold">Rank-one update</tspan></tspan></text></g>
+<g id="c" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="798" y="24.91"><tspan font-family="Courier New" font-size="22.6" fill="#172734" font-weight="bold">c</tspan></tspan></text></g>
+<g id="c-title" data-shape="textbox"><text xml:space="preserve" text-anchor="start"><tspan data-line="0" x="819" y="23.79"><tspan font-family="Courier New" font-size="19.4" fill="#172734" font-weight="bold">Output shift</tspan></tspan></text></g>
+<path id="adapter-1" d="M487 36L487 365" fill="none" stroke="#CCD6DC" stroke-width="1"/>
+<g id="input-cells">
+<g id="input" data-shape="rect"><rect x="10" y="127" width="32" height="100" fill="#FFFFFF" stroke="none" stroke-width="0"/></g>
+<g id="input-00" data-shape="rect"><rect x="10" y="127" width="32" height="25" fill="#FFFFFF" stroke="none" stroke-width="0"/></g>
+<g id="input-00-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="26" y="145.24"><tspan font-family="Courier New" font-size="16.4" fill="#172734" font-weight="bold">2</tspan></tspan></text></g>
+<g id="input-10" data-shape="rect"><rect x="10" y="152" width="32" height="25" fill="#FFFFFF" stroke="none" stroke-width="0"/></g>
+<g id="input-10-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="26" y="170.24"><tspan font-family="Courier New" font-size="16.4" fill="#172734" font-weight="bold">1</tspan></tspan></text></g>
+<g id="input-20" data-shape="rect"><rect x="10" y="177" width="32" height="25" fill="#FFFFFF" stroke="none" stroke-width="0"/></g>
+<g id="input-20-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="26" y="195.24"><tspan font-family="Courier New" font-size="16.4" fill="#172734" font-weight="bold">1</tspan></tspan></text></g>
+<g id="input-30" data-shape="rect"><rect x="10" y="202" width="32" height="25" fill="#FFFFFF" stroke="none" stroke-width="0"/></g>
+<g id="input-30-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="26" y="220.24"><tspan font-family="Courier New" font-size="16.4" fill="#455469">0</tspan></tspan></text></g>
+<path id="input-cells-2" d="M10 152L42 152" fill="none" stroke="#6F7981" stroke-width="0.92"/>
+<path id="input-cells-3" d="M10 177L42 177" fill="none" stroke="#6F7981" stroke-width="0.92"/>
+<path id="input-cells-4" d="M10 202L42 202" fill="none" stroke="#6F7981" stroke-width="0.92"/>
+<g id="input-cells-5" data-shape="rect"><rect x="10" y="127" width="32" height="100" fill="none" stroke="#172734" stroke-width="1.25"/></g>
+</g>
+<g id="output-cells">
+<g id="output" data-shape="rect"><rect x="436" y="127" width="32" height="100" fill="#FFFFFF" stroke="none" stroke-width="0"/></g>
+<g id="output-00" data-shape="rect"><rect x="436" y="127" width="32" height="25" fill="#FFFFFF" stroke="none" stroke-width="0"/></g>
+<g id="output-00-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="452" y="145.24"><tspan font-family="Courier New" font-size="16.4" fill="#172734" font-weight="bold">2</tspan></tspan></text></g>
+<g id="output-10" data-shape="rect"><rect x="436" y="152" width="32" height="25" fill="#FFFFFF" stroke="none" stroke-width="0"/></g>
+<g id="output-10-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="452" y="170.24"><tspan font-family="Courier New" font-size="16.4" fill="#172734" font-weight="bold">1</tspan></tspan></text></g>
+<g id="output-20" data-shape="rect"><rect x="436" y="177" width="32" height="25" fill="#FFFFFF" stroke="none" stroke-width="0"/></g>
+<g id="output-20-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="452" y="195.24"><tspan font-family="Courier New" font-size="16.4" fill="#172734" font-weight="bold">1</tspan></tspan></text></g>
+<g id="output-30" data-shape="rect"><rect x="436" y="202" width="32" height="25" fill="#FFFFFF" stroke="none" stroke-width="0"/></g>
+<g id="output-30-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="452" y="220.24"><tspan font-family="Courier New" font-size="16.4" fill="#455469">0</tspan></tspan></text></g>
+<path id="output-cells-6" d="M436 152L468 152" fill="none" stroke="#6F7981" stroke-width="0.92"/>
+<path id="output-cells-7" d="M436 177L468 177" fill="none" stroke="#6F7981" stroke-width="0.92"/>
+<path id="output-cells-8" d="M436 202L468 202" fill="none" stroke="#6F7981" stroke-width="0.92"/>
+<g id="output-cells-9" data-shape="rect"><rect x="436" y="127" width="32" height="100" fill="none" stroke="#172734" stroke-width="1.25"/></g>
+</g>
+<g id="input-label" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="26" y="117.28"><tspan font-family="Times New Roman" font-size="20.8" fill="#172734" font-style="italic">x</tspan></tspan></text></g>
+<g id="output-label" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="452" y="117.28"><tspan font-family="Times New Roman" font-size="20.8" fill="#172734" font-style="italic">y</tspan><tspan font-family="Times New Roman" font-size="14.56" fill="#172734" dy="4.576" data-script="true">0</tspan></tspan></text></g>
+<g id="fixed-cells">
+<g id="fixed" data-shape="rect"><rect x="186" y="60" width="92" height="92" fill="#FFFFFF" stroke="none" stroke-width="0"/></g>
+<g id="fixed-00" data-shape="rect"><rect x="186" y="60" width="23" height="23" fill="#6D9EEB" stroke="none" stroke-width="0"/></g>
+<g id="fixed-00-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="197.5" y="77.1"><tspan font-family="Courier New" font-size="16" fill="#172734" font-weight="bold">1</tspan></tspan></text></g>
+<g id="fixed-01" data-shape="rect"><rect x="209" y="60" width="23" height="23" fill="#E0F0FF" stroke="none" stroke-width="0"/></g>
+<g id="fixed-01-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="220.5" y="77.1"><tspan font-family="Courier New" font-size="16" fill="#455469">0</tspan></tspan></text></g>
+<g id="fixed-02" data-shape="rect"><rect x="232" y="60" width="23" height="23" fill="#E0F0FF" stroke="none" stroke-width="0"/></g>
+<g id="fixed-02-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="243.5" y="77.1"><tspan font-family="Courier New" font-size="16" fill="#455469">0</tspan></tspan></text></g>
+<g id="fixed-03" data-shape="rect"><rect x="255" y="60" width="23" height="23" fill="#E0F0FF" stroke="none" stroke-width="0"/></g>
+<g id="fixed-03-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="266.5" y="77.1"><tspan font-family="Courier New" font-size="16" fill="#455469">0</tspan></tspan></text></g>
+<g id="fixed-10" data-shape="rect"><rect x="186" y="83" width="23" height="23" fill="#E0F0FF" stroke="none" stroke-width="0"/></g>
+<g id="fixed-10-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="197.5" y="100.1"><tspan font-family="Courier New" font-size="16" fill="#455469">0</tspan></tspan></text></g>
+<g id="fixed-11" data-shape="rect"><rect x="209" y="83" width="23" height="23" fill="#6D9EEB" stroke="none" stroke-width="0"/></g>
+<g id="fixed-11-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="220.5" y="100.1"><tspan font-family="Courier New" font-size="16" fill="#172734" font-weight="bold">1</tspan></tspan></text></g>
+<g id="fixed-12" data-shape="rect"><rect x="232" y="83" width="23" height="23" fill="#E0F0FF" stroke="none" stroke-width="0"/></g>
+<g id="fixed-12-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="243.5" y="100.1"><tspan font-family="Courier New" font-size="16" fill="#455469">0</tspan></tspan></text></g>
+<g id="fixed-13" data-shape="rect"><rect x="255" y="83" width="23" height="23" fill="#E0F0FF" stroke="none" stroke-width="0"/></g>
+<g id="fixed-13-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="266.5" y="100.1"><tspan font-family="Courier New" font-size="16" fill="#455469">0</tspan></tspan></text></g>
+<g id="fixed-20" data-shape="rect"><rect x="186" y="106" width="23" height="23" fill="#E0F0FF" stroke="none" stroke-width="0"/></g>
+<g id="fixed-20-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="197.5" y="123.1"><tspan font-family="Courier New" font-size="16" fill="#455469">0</tspan></tspan></text></g>
+<g id="fixed-21" data-shape="rect"><rect x="209" y="106" width="23" height="23" fill="#E0F0FF" stroke="none" stroke-width="0"/></g>
+<g id="fixed-21-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="220.5" y="123.1"><tspan font-family="Courier New" font-size="16" fill="#455469">0</tspan></tspan></text></g>
+<g id="fixed-22" data-shape="rect"><rect x="232" y="106" width="23" height="23" fill="#6D9EEB" stroke="none" stroke-width="0"/></g>
+<g id="fixed-22-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="243.5" y="123.1"><tspan font-family="Courier New" font-size="16" fill="#172734" font-weight="bold">1</tspan></tspan></text></g>
+<g id="fixed-23" data-shape="rect"><rect x="255" y="106" width="23" height="23" fill="#E0F0FF" stroke="none" stroke-width="0"/></g>
+<g id="fixed-23-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="266.5" y="123.1"><tspan font-family="Courier New" font-size="16" fill="#455469">0</tspan></tspan></text></g>
+<g id="fixed-30" data-shape="rect"><rect x="186" y="129" width="23" height="23" fill="#E0F0FF" stroke="none" stroke-width="0"/></g>
+<g id="fixed-30-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="197.5" y="146.1"><tspan font-family="Courier New" font-size="16" fill="#455469">0</tspan></tspan></text></g>
+<g id="fixed-31" data-shape="rect"><rect x="209" y="129" width="23" height="23" fill="#E0F0FF" stroke="none" stroke-width="0"/></g>
+<g id="fixed-31-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="220.5" y="146.1"><tspan font-family="Courier New" font-size="16" fill="#455469">0</tspan></tspan></text></g>
+<g id="fixed-32" data-shape="rect"><rect x="232" y="129" width="23" height="23" fill="#E0F0FF" stroke="none" stroke-width="0"/></g>
+<g id="fixed-32-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="243.5" y="146.1"><tspan font-family="Courier New" font-size="16" fill="#455469">0</tspan></tspan></text></g>
+<g id="fixed-33" data-shape="rect"><rect x="255" y="129" width="23" height="23" fill="#6D9EEB" stroke="none" stroke-width="0"/></g>
+<g id="fixed-33-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="266.5" y="146.1"><tspan font-family="Courier New" font-size="16" fill="#172734" font-weight="bold">1</tspan></tspan></text></g>
+<path id="fixed-cells-10" d="M186 83L278 83" fill="none" stroke="#7991A9" stroke-width="0.92"/>
+<path id="fixed-cells-11" d="M186 106L278 106" fill="none" stroke="#7991A9" stroke-width="0.92"/>
+<path id="fixed-cells-12" d="M186 129L278 129" fill="none" stroke="#7991A9" stroke-width="0.92"/>
+<path id="fixed-cells-13" d="M209 60L209 152" fill="none" stroke="#7991A9" stroke-width="0.92"/>
+<path id="fixed-cells-14" d="M232 60L232 152" fill="none" stroke="#7991A9" stroke-width="0.92"/>
+<path id="fixed-cells-15" d="M255 60L255 152" fill="none" stroke="#7991A9" stroke-width="0.92"/>
+<g id="fixed-cells-16" data-shape="rect"><rect x="186" y="60" width="92" height="92" fill="none" stroke="#274D75" stroke-width="1.25"/></g>
+</g>
+<g id="backbone-title">
+<path id="backbone-title-17" d="M186 43L186 40C186 31 196 31 196 40L196 43" fill="none" stroke="#274D75" stroke-width="2.5"/>
+<g id="backbone-title-18" data-shape="rect"><rect x="183" y="41" width="16" height="12" fill="#274D75" stroke="none" stroke-width="0"/></g>
+<g id="backbone-title-19" data-shape="ellipse"><ellipse cx="191" cy="45" rx="1.74" ry="1.74" fill="#FFFFFF" stroke="none" stroke-width="0"/></g>
+<path id="backbone-title-20" d="M191 45L191 49" fill="none" stroke="#FFFFFF" stroke-width="1"/>
+<g id="frozen-label" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="250" y="48.88"><tspan font-family="Courier New" font-size="16.8" fill="#274D75" font-weight="bold">Frozen W</tspan></tspan></text></g>
+</g>
+<g id="split" data-shape="ellipse"><ellipse cx="78" cy="177" rx="3.8" ry="3.8" fill="#172734" stroke="none" stroke-width="0"/></g>
+<g id="sum" data-shape="ellipse"><ellipse cx="396" cy="177" rx="14" ry="14" fill="#FFFFFF" stroke="#172734" stroke-width="1.6"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="396" y="184.7"><tspan font-family="Arial" font-size="22" fill="#172734" font-weight="bold">+</tspan></tspan></text></g>
+<g id="factor-a-cells">
+<g id="factor-a" data-shape="rect"><rect x="105" y="243" width="116" height="28" fill="#FFFFFF" stroke="none" stroke-width="0"/></g>
+<g id="factor-a-00" data-shape="rect"><rect x="105" y="243" width="29" height="28" fill="#E6D6FF" stroke="none" stroke-width="0"/></g>
+<g id="factor-a-00-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="119.5" y="262.74"><tspan font-family="Courier New" font-size="16.4" fill="#172734" font-weight="bold">1</tspan></tspan></text></g>
+<g id="factor-a-01" data-shape="rect"><rect x="134" y="243" width="29" height="28" fill="#E6D6FF" stroke="none" stroke-width="0"/></g>
+<g id="factor-a-01-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="148.5" y="262.74"><tspan font-family="Courier New" font-size="16.4" fill="#172734" font-weight="bold">−1</tspan></tspan></text></g>
+<g id="factor-a-02" data-shape="rect"><rect x="163" y="243" width="29" height="28" fill="#E6D6FF" stroke="none" stroke-width="0"/></g>
+<g id="factor-a-02-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="177.5" y="262.74"><tspan font-family="Courier New" font-size="16.4" fill="#455469">0</tspan></tspan></text></g>
+<g id="factor-a-03" data-shape="rect"><rect x="192" y="243" width="29" height="28" fill="#E6D6FF" stroke="none" stroke-width="0"/></g>
+<g id="factor-a-03-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="206.5" y="262.74"><tspan font-family="Courier New" font-size="16.4" fill="#172734" font-weight="bold">1</tspan></tspan></text></g>
+<path id="factor-a-cells-21" d="M134 243L134 271" fill="none" stroke="#A68AC5" stroke-width="0.92"/>
+<path id="factor-a-cells-22" d="M163 243L163 271" fill="none" stroke="#A68AC5" stroke-width="0.92"/>
+<path id="factor-a-cells-23" d="M192 243L192 271" fill="none" stroke="#A68AC5" stroke-width="0.92"/>
+<g id="factor-a-cells-24" data-shape="rect"><rect x="105" y="243" width="116" height="28" fill="none" stroke="#7043A1" stroke-width="1.25"/></g>
+</g>
+<g id="factor-b-cells">
+<g id="factor-b" data-shape="rect"><rect x="308" y="213" width="32" height="88" fill="#FFFFFF" stroke="none" stroke-width="0"/></g>
+<g id="factor-b-00" data-shape="rect"><rect x="308" y="213" width="32" height="22" fill="#E6D6FF" stroke="none" stroke-width="0"/></g>
+<g id="factor-b-00-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="324" y="229.74"><tspan font-family="Courier New" font-size="16.4" fill="#455469">0</tspan></tspan></text></g>
+<g id="factor-b-10" data-shape="rect"><rect x="308" y="235" width="32" height="22" fill="#E6D6FF" stroke="none" stroke-width="0"/></g>
+<g id="factor-b-10-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="324" y="251.74"><tspan font-family="Courier New" font-size="16.4" fill="#455469">0</tspan></tspan></text></g>
+<g id="factor-b-20" data-shape="rect"><rect x="308" y="257" width="32" height="22" fill="#E6D6FF" stroke="none" stroke-width="0"/></g>
+<g id="factor-b-20-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="324" y="273.74"><tspan font-family="Courier New" font-size="16.4" fill="#455469">0</tspan></tspan></text></g>
+<g id="factor-b-30" data-shape="rect"><rect x="308" y="279" width="32" height="22" fill="#E6D6FF" stroke="none" stroke-width="0"/></g>
+<g id="factor-b-30-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="324" y="295.74"><tspan font-family="Courier New" font-size="16.4" fill="#455469">0</tspan></tspan></text></g>
+<path id="factor-b-cells-25" d="M308 235L340 235" fill="none" stroke="#A68AC5" stroke-width="0.92"/>
+<path id="factor-b-cells-26" d="M308 257L340 257" fill="none" stroke="#A68AC5" stroke-width="0.92"/>
+<path id="factor-b-cells-27" d="M308 279L340 279" fill="none" stroke="#A68AC5" stroke-width="0.92"/>
+<g id="factor-b-cells-28" data-shape="rect"><rect x="308" y="213" width="32" height="88" fill="none" stroke="#7043A1" stroke-width="1.25"/></g>
+</g>
+<g id="factor-a-label" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="163" y="230.28"><tspan font-family="Times New Roman" font-size="20.8" fill="#172734" font-style="italic">a</tspan><tspan font-family="Times New Roman" font-size="14.56" fill="#172734" dy="-7.904" data-script="true">T</tspan></tspan></text></g>
+<g id="factor-b-label" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="324" y="200.28"><tspan font-family="Times New Roman" font-size="20.8" fill="#172734" font-style="italic">b</tspan><tspan font-family="Times New Roman" font-size="14.56" fill="#172734" dy="4.576" data-script="true">0</tspan></tspan></text></g>
+<g id="activation" data-shape="ellipse"><ellipse cx="262" cy="257" rx="14" ry="14" fill="#FFFFFF" stroke="#7043A1" stroke-width="1.65"/><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="262" y="262.88"><tspan font-family="Courier New" font-size="16.8" fill="#7043A1" font-weight="bold">1</tspan></tspan></text></g>
+<g id="activation-label" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="262" y="230.28"><tspan font-family="Times New Roman" font-size="20.8" fill="#172734" font-style="italic">z</tspan></tspan></text></g>
+<path id="read" d="M42 177L74.2 177" fill="none" stroke="#172734" stroke-width="1.58" data-from="input" data-to="split" data-from-side="right" data-to-side="left"/>
+<path id="base-in" d="M78 173.2L78 106L186 106" fill="none" stroke="#172734" stroke-width="1.58" data-from="split" data-to="fixed" data-from-side="top" data-to-side="left" marker-end="url(#arrow-0)"/>
+<path id="base-out" d="M278 106L396 106L396 163" fill="none" stroke="#172734" stroke-width="1.58" data-from="fixed" data-to="sum" data-from-side="right" data-to-side="top" marker-end="url(#arrow-0)"/>
+<path id="down" d="M78 180.8L78 257L105 257" fill="none" stroke="#172734" stroke-width="1.58" data-from="split" data-to="factor-a" data-from-side="bottom" data-to-side="left" marker-end="url(#arrow-0)"/>
+<path id="squeeze" d="M221 257L248 257" fill="none" stroke="#172734" stroke-width="1.58" data-from="factor-a" data-to="activation" data-from-side="right" data-to-side="left" marker-end="url(#arrow-0)"/>
+<path id="expand" d="M276 257L308 257" fill="none" stroke="#172734" stroke-width="1.58" data-from="activation" data-to="factor-b" data-from-side="right" data-to-side="left" marker-end="url(#arrow-0)"/>
+<path id="residual" d="M340 257L396 257L396 191" fill="none" stroke="#172734" stroke-width="1.58" data-from="factor-b" data-to="sum" data-from-side="right" data-to-side="bottom" marker-end="url(#arrow-0)"/>
+<path id="write" d="M410 177L436 177" fill="none" stroke="#172734" stroke-width="1.58" data-from="sum" data-to="output" data-from-side="right" data-to-side="left" marker-end="url(#arrow-0)"/>
+<g id="base-signal" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="330" y="95.28"><tspan font-family="Times New Roman" font-size="20.8" fill="#172734" font-style="italic">Wx</tspan></tspan></text></g>
+<g id="adapter-signal" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="359" y="244.28"><tspan font-family="Times New Roman" font-size="20.8" fill="#172734" font-style="italic">b</tspan><tspan font-family="Times New Roman" font-size="14.56" fill="#172734" dy="4.576" data-script="true">0</tspan><tspan font-family="Times New Roman" font-size="20.8" fill="#172734" font-style="italic" dy="-4.576">z</tspan></tspan></text></g>
+<g id="trainable-label">
+<path id="trainable-label-29" d="M105 307L105 314L341 314L341 307" fill="none" stroke="#7043A1" stroke-width="1.2"/>
+<g id="trainable-label-30" data-shape="rect"><rect x="136" y="301" width="175" height="26" fill="#FFFFFF" stroke="none" stroke-width="0"/></g>
+<g id="tunable" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="223" y="318.6"><tspan font-family="Courier New" font-size="16" fill="#7043A1" font-weight="bold">Trainable factors</tspan></tspan></text></g>
+</g>
+<g id="expression" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="237" y="362.28"><tspan font-family="Times New Roman" font-size="20.8" fill="#172734" font-style="italic">y</tspan><tspan font-family="Times New Roman" font-size="20.8" fill="#172734"> = </tspan><tspan font-family="Times New Roman" font-size="20.8" fill="#172734" font-style="italic">Wx</tspan><tspan font-family="Times New Roman" font-size="20.8" fill="#172734"> + </tspan><tspan font-family="Times New Roman" font-size="20.8" fill="#172734" font-style="italic">b</tspan><tspan font-family="Times New Roman" font-size="20.8" fill="#172734"> (</tspan><tspan font-family="Times New Roman" font-size="20.8" fill="#172734" font-style="italic">a</tspan><tspan font-family="Times New Roman" font-size="14.56" fill="#172734" dy="-7.904" data-script="true">T</tspan><tspan font-family="Times New Roman" font-size="20.8" fill="#172734" font-style="italic" dy="7.904">x</tspan><tspan font-family="Times New Roman" font-size="20.8" fill="#172734">)</tspan></tspan></text></g>
+<g id="b-header" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="538" y="79.28"><tspan font-family="Times New Roman" font-size="20.8" fill="#172734" font-style="italic">b</tspan><tspan font-family="Times New Roman" font-size="14.56" fill="#172734" dy="4.576" data-script="true">1</tspan></tspan></text></g>
+<g id="a-header" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="666" y="50.28"><tspan font-family="Times New Roman" font-size="20.8" fill="#172734" font-style="italic">a</tspan><tspan font-family="Times New Roman" font-size="14.56" fill="#172734" dy="-7.904" data-script="true">T</tspan></tspan></text></g>
+<g id="learned-b-cells">
+<g id="learned-b" data-shape="rect"><rect x="514" y="104" width="48" height="192" fill="#FFFFFF" stroke="none" stroke-width="0"/></g>
+<g id="learned-b-00" data-shape="rect"><rect x="514" y="104" width="48" height="48" fill="#E6D6FF" stroke="none" stroke-width="0"/></g>
+<g id="learned-b-00-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="538" y="133.74"><tspan font-family="Courier New" font-size="16.4" fill="#172734" font-weight="bold">1</tspan></tspan></text></g>
+<g id="learned-b-10" data-shape="rect"><rect x="514" y="152" width="48" height="48" fill="#E6D6FF" stroke="none" stroke-width="0"/></g>
+<g id="learned-b-10-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="538" y="181.74"><tspan font-family="Courier New" font-size="16.4" fill="#172734" font-weight="bold">−1</tspan></tspan></text></g>
+<g id="learned-b-20" data-shape="rect"><rect x="514" y="200" width="48" height="48" fill="#E6D6FF" stroke="none" stroke-width="0"/></g>
+<g id="learned-b-20-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="538" y="229.74"><tspan font-family="Courier New" font-size="16.4" fill="#172734" font-weight="bold">0.5</tspan></tspan></text></g>
+<g id="learned-b-30" data-shape="rect"><rect x="514" y="248" width="48" height="48" fill="#E6D6FF" stroke="none" stroke-width="0"/></g>
+<g id="learned-b-30-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="538" y="277.74"><tspan font-family="Courier New" font-size="16.4" fill="#172734" font-weight="bold">−0.5</tspan></tspan></text></g>
+<path id="learned-b-cells-31" d="M514 152L562 152" fill="none" stroke="#A68AC5" stroke-width="0.92"/>
+<path id="learned-b-cells-32" d="M514 200L562 200" fill="none" stroke="#A68AC5" stroke-width="0.92"/>
+<path id="learned-b-cells-33" d="M514 248L562 248" fill="none" stroke="#A68AC5" stroke-width="0.92"/>
+<g id="learned-b-cells-34" data-shape="rect"><rect x="514" y="104" width="48" height="192" fill="none" stroke="#7043A1" stroke-width="1.25"/></g>
+</g>
+<g id="learned-a-cells">
+<g id="learned-a" data-shape="rect"><rect x="570" y="56" width="192" height="32" fill="#FFFFFF" stroke="none" stroke-width="0"/></g>
+<g id="learned-a-00" data-shape="rect"><rect x="570" y="56" width="48" height="32" fill="#E6D6FF" stroke="none" stroke-width="0"/></g>
+<g id="learned-a-00-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="594" y="77.74"><tspan font-family="Courier New" font-size="16.4" fill="#172734" font-weight="bold">1</tspan></tspan></text></g>
+<g id="learned-a-01" data-shape="rect"><rect x="618" y="56" width="48" height="32" fill="#E6D6FF" stroke="none" stroke-width="0"/></g>
+<g id="learned-a-01-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="642" y="77.74"><tspan font-family="Courier New" font-size="16.4" fill="#172734" font-weight="bold">−1</tspan></tspan></text></g>
+<g id="learned-a-02" data-shape="rect"><rect x="666" y="56" width="48" height="32" fill="#E6D6FF" stroke="none" stroke-width="0"/></g>
+<g id="learned-a-02-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="690" y="77.74"><tspan font-family="Courier New" font-size="16.4" fill="#455469">0</tspan></tspan></text></g>
+<g id="learned-a-03" data-shape="rect"><rect x="714" y="56" width="48" height="32" fill="#E6D6FF" stroke="none" stroke-width="0"/></g>
+<g id="learned-a-03-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="738" y="77.74"><tspan font-family="Courier New" font-size="16.4" fill="#172734" font-weight="bold">1</tspan></tspan></text></g>
+<path id="learned-a-cells-35" d="M618 56L618 88" fill="none" stroke="#A68AC5" stroke-width="0.92"/>
+<path id="learned-a-cells-36" d="M666 56L666 88" fill="none" stroke="#A68AC5" stroke-width="0.92"/>
+<path id="learned-a-cells-37" d="M714 56L714 88" fill="none" stroke="#A68AC5" stroke-width="0.92"/>
+<g id="learned-a-cells-38" data-shape="rect"><rect x="570" y="56" width="192" height="32" fill="none" stroke="#7043A1" stroke-width="1.25"/></g>
+</g>
+<g id="delta-cells">
+<g id="delta" data-shape="rect"><rect x="570" y="104" width="192" height="192" fill="#FFFFFF" stroke="none" stroke-width="0"/></g>
+<g id="delta-00" data-shape="rect"><rect x="570" y="104" width="48" height="48" fill="#56BCB5" stroke="none" stroke-width="0"/></g>
+<g id="delta-00-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="594" y="134.125"><tspan font-family="Courier New" font-size="17.5" fill="#172734" font-weight="bold">1</tspan></tspan></text></g>
+<g id="delta-01" data-shape="rect"><rect x="618" y="104" width="48" height="48" fill="#ED9475" stroke="none" stroke-width="0"/></g>
+<g id="delta-01-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="642" y="134.125"><tspan font-family="Courier New" font-size="17.5" fill="#172734" font-weight="bold">−1</tspan></tspan></text></g>
+<g id="delta-02" data-shape="rect"><rect x="666" y="104" width="48" height="48" fill="#F4F6F7" stroke="none" stroke-width="0"/></g>
+<g id="delta-02-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="690" y="134.125"><tspan font-family="Courier New" font-size="17.5" fill="#455469">0</tspan></tspan></text></g>
+<g id="delta-03" data-shape="rect"><rect x="714" y="104" width="48" height="48" fill="#56BCB5" stroke="none" stroke-width="0"/></g>
+<g id="delta-03-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="738" y="134.125"><tspan font-family="Courier New" font-size="17.5" fill="#172734" font-weight="bold">1</tspan></tspan></text></g>
+<g id="delta-10" data-shape="rect"><rect x="570" y="152" width="48" height="48" fill="#ED9475" stroke="none" stroke-width="0"/></g>
+<g id="delta-10-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="594" y="182.125"><tspan font-family="Courier New" font-size="17.5" fill="#172734" font-weight="bold">−1</tspan></tspan></text></g>
+<g id="delta-11" data-shape="rect"><rect x="618" y="152" width="48" height="48" fill="#56BCB5" stroke="none" stroke-width="0"/></g>
+<g id="delta-11-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="642" y="182.125"><tspan font-family="Courier New" font-size="17.5" fill="#172734" font-weight="bold">1</tspan></tspan></text></g>
+<g id="delta-12" data-shape="rect"><rect x="666" y="152" width="48" height="48" fill="#F4F6F7" stroke="none" stroke-width="0"/></g>
+<g id="delta-12-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="690" y="182.125"><tspan font-family="Courier New" font-size="17.5" fill="#455469">0</tspan></tspan></text></g>
+<g id="delta-13" data-shape="rect"><rect x="714" y="152" width="48" height="48" fill="#ED9475" stroke="none" stroke-width="0"/></g>
+<g id="delta-13-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="738" y="182.125"><tspan font-family="Courier New" font-size="17.5" fill="#172734" font-weight="bold">−1</tspan></tspan></text></g>
+<g id="delta-20" data-shape="rect"><rect x="570" y="200" width="48" height="48" fill="#AADEDA" stroke="none" stroke-width="0"/></g>
+<g id="delta-20-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="594" y="230.125"><tspan font-family="Courier New" font-size="17.5" fill="#172734" font-weight="bold">0.5</tspan></tspan></text></g>
+<g id="delta-21" data-shape="rect"><rect x="618" y="200" width="48" height="48" fill="#F6C9BA" stroke="none" stroke-width="0"/></g>
+<g id="delta-21-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="642" y="230.125"><tspan font-family="Courier New" font-size="17.5" fill="#172734" font-weight="bold">−0.5</tspan></tspan></text></g>
+<g id="delta-22" data-shape="rect"><rect x="666" y="200" width="48" height="48" fill="#F4F6F7" stroke="none" stroke-width="0"/></g>
+<g id="delta-22-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="690" y="230.125"><tspan font-family="Courier New" font-size="17.5" fill="#455469">0</tspan></tspan></text></g>
+<g id="delta-23" data-shape="rect"><rect x="714" y="200" width="48" height="48" fill="#AADEDA" stroke="none" stroke-width="0"/></g>
+<g id="delta-23-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="738" y="230.125"><tspan font-family="Courier New" font-size="17.5" fill="#172734" font-weight="bold">0.5</tspan></tspan></text></g>
+<g id="delta-30" data-shape="rect"><rect x="570" y="248" width="48" height="48" fill="#F6C9BA" stroke="none" stroke-width="0"/></g>
+<g id="delta-30-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="594" y="278.125"><tspan font-family="Courier New" font-size="17.5" fill="#172734" font-weight="bold">−0.5</tspan></tspan></text></g>
+<g id="delta-31" data-shape="rect"><rect x="618" y="248" width="48" height="48" fill="#AADEDA" stroke="none" stroke-width="0"/></g>
+<g id="delta-31-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="642" y="278.125"><tspan font-family="Courier New" font-size="17.5" fill="#172734" font-weight="bold">0.5</tspan></tspan></text></g>
+<g id="delta-32" data-shape="rect"><rect x="666" y="248" width="48" height="48" fill="#F4F6F7" stroke="none" stroke-width="0"/></g>
+<g id="delta-32-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="690" y="278.125"><tspan font-family="Courier New" font-size="17.5" fill="#455469">0</tspan></tspan></text></g>
+<g id="delta-33" data-shape="rect"><rect x="714" y="248" width="48" height="48" fill="#F6C9BA" stroke="none" stroke-width="0"/></g>
+<g id="delta-33-value" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="738" y="278.125"><tspan font-family="Courier New" font-size="17.5" fill="#172734" font-weight="bold">−0.5</tspan></tspan></text></g>
+<path id="delta-cells-39" d="M570 152L762 152" fill="none" stroke="#A0A9B2" stroke-width="0.92"/>
+<path id="delta-cells-40" d="M570 200L762 200" fill="none" stroke="#A0A9B2" stroke-width="0.92"/>
+<path id="delta-cells-41" d="M570 248L762 248" fill="none" stroke="#A0A9B2" stroke-width="0.92"/>
+<path id="delta-cells-42" d="M618 104L618 296" fill="none" stroke="#A0A9B2" stroke-width="0.92"/>
+<path id="delta-cells-43" d="M666 104L666 296" fill="none" stroke="#A0A9B2" stroke-width="0.92"/>
+<path id="delta-cells-44" d="M714 104L714 296" fill="none" stroke="#A0A9B2" stroke-width="0.92"/>
+<g id="delta-cells-45" data-shape="rect"><rect x="570" y="104" width="192" height="192" fill="none" stroke="#657583" stroke-width="1.25"/></g>
+</g>
+<g id="outer-product" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="645" y="333.28"><tspan font-family="Times New Roman" font-size="20.8" fill="#172734">Δ</tspan><tspan font-family="Times New Roman" font-size="20.8" fill="#172734" font-style="italic">W</tspan><tspan font-family="Times New Roman" font-size="20.8" fill="#172734"> = </tspan><tspan font-family="Times New Roman" font-size="20.8" fill="#172734" font-style="italic">b</tspan><tspan font-family="Times New Roman" font-size="14.56" fill="#172734" dy="4.576" data-script="true">1</tspan><tspan font-family="Times New Roman" font-size="20.8" fill="#172734" font-style="italic" dy="-4.576">a</tspan><tspan font-family="Times New Roman" font-size="14.56" fill="#172734" dy="-7.904" data-script="true">T</tspan></tspan></text></g>
+<g id="step-rule" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="645" y="362.28"><tspan font-family="Times New Roman" font-size="20.8" fill="#172734" font-style="italic">b</tspan><tspan font-family="Times New Roman" font-size="14.56" fill="#172734" dy="4.576" data-script="true">1</tspan><tspan font-family="Times New Roman" font-size="20.8" fill="#172734" dy="-4.576"> = 0.5 (</tspan><tspan font-family="Times New Roman" font-size="20.8" fill="#172734" font-style="italic">t</tspan><tspan font-family="Times New Roman" font-size="20.8" fill="#172734"> − </tspan><tspan font-family="Times New Roman" font-size="20.8" fill="#172734" font-style="italic">y</tspan><tspan font-family="Times New Roman" font-size="14.56" fill="#172734" dy="4.576" data-script="true">0</tspan><tspan font-family="Times New Roman" font-size="20.8" fill="#172734" dy="-4.576">)</tspan></tspan></text></g>
+<g id="point-key">
+<g id="keypoint-0" data-shape="ellipse"><ellipse cx="800" cy="58" rx="5.5" ry="5.5" fill="#FFFFFF" stroke="#172734" stroke-width="1.8"/></g>
+<g id="keyname-0" data-shape="textbox"><text xml:space="preserve" text-anchor="start"><tspan data-line="0" x="813" y="63.67"><tspan font-family="Arial" font-size="16.2" fill="#172734">Before</tspan></tspan></text></g>
+<g id="keypoint-1" data-shape="ellipse"><ellipse cx="900" cy="58" rx="6.55" ry="6.55" fill="#7043A1" stroke="#FFFFFF" stroke-width="1"/></g>
+<g id="keyname-1" data-shape="textbox"><text xml:space="preserve" text-anchor="start"><tspan data-line="0" x="913" y="63.67"><tspan font-family="Arial" font-size="16.2" fill="#172734">After</tspan></tspan></text></g>
+<path id="keypoint-2" d="M800 77.3L807.7 85L800 92.7L792.3 85Z" fill="#C35630" stroke="#FFFFFF" stroke-width="1.15"/>
+<g id="keyname-2" data-shape="textbox"><text xml:space="preserve" text-anchor="start"><tspan data-line="0" x="813" y="90.67"><tspan font-family="Arial" font-size="16.2" fill="#172734">Target t</tspan></tspan></text></g>
+</g>
+<path id="adapter-46" d="M817 104L817 296" fill="none" stroke="#E0E6E8" stroke-width="0.85"/>
+<g id="tick-0" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="817" y="317.6"><tspan font-family="Courier New" font-size="16" fill="#172734">−1</tspan></tspan></text></g>
+<path id="adapter-47" d="M850.5 104L850.5 296" fill="none" stroke="#94A3AE" stroke-width="1.25"/>
+<g id="tick-1" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="850.5" y="317.6"><tspan font-family="Courier New" font-size="16" fill="#172734">0</tspan></tspan></text></g>
+<path id="adapter-48" d="M884 104L884 296" fill="none" stroke="#E0E6E8" stroke-width="0.85"/>
+<g id="tick-2" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="884" y="317.6"><tspan font-family="Courier New" font-size="16" fill="#172734">1</tspan></tspan></text></g>
+<path id="adapter-49" d="M917.5 104L917.5 296" fill="none" stroke="#E0E6E8" stroke-width="0.85"/>
+<g id="tick-3" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="917.5" y="317.6"><tspan font-family="Courier New" font-size="16" fill="#172734">2</tspan></tspan></text></g>
+<path id="adapter-50" d="M951 104L951 296" fill="none" stroke="#E0E6E8" stroke-width="0.85"/>
+<g id="tick-4" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="951" y="317.6"><tspan font-family="Courier New" font-size="16" fill="#172734">3</tspan></tspan></text></g>
+<path id="adapter-51" d="M984.5 104L984.5 296" fill="none" stroke="#E0E6E8" stroke-width="0.85"/>
+<g id="tick-5" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="984.5" y="317.6"><tspan font-family="Courier New" font-size="16" fill="#172734">4</tspan></tspan></text></g>
+<g id="coordinate-0">
+<g id="coordinate-label-0" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="787" y="133.6"><tspan font-family="Arial" font-size="16" fill="#54616E">1</tspan></tspan></text></g>
+<path id="coordinate-0-52" d="M917.5 128L984.5 128" fill="none" stroke="#96A5B0" stroke-width="2"/>
+<g id="point-0-0" data-shape="ellipse"><ellipse cx="917.5" cy="128" rx="5.5" ry="5.5" fill="#FFFFFF" stroke="#172734" stroke-width="1.8"/></g>
+<g id="point-0-1" data-shape="ellipse"><ellipse cx="951" cy="128" rx="6.55" ry="6.55" fill="#7043A1" stroke="#FFFFFF" stroke-width="1"/></g>
+<path id="point-0-2" d="M984.5 120.3L992.2 128L984.5 135.7L976.8 128Z" fill="#C35630" stroke="#FFFFFF" stroke-width="1.15"/>
+</g>
+<g id="coordinate-1">
+<g id="coordinate-label-1" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="787" y="181.6"><tspan font-family="Arial" font-size="16" fill="#54616E">2</tspan></tspan></text></g>
+<path id="coordinate-1-53" d="M884 176L817 176" fill="none" stroke="#96A5B0" stroke-width="2"/>
+<g id="point-1-0" data-shape="ellipse"><ellipse cx="884" cy="176" rx="5.5" ry="5.5" fill="#FFFFFF" stroke="#172734" stroke-width="1.8"/></g>
+<g id="point-1-1" data-shape="ellipse"><ellipse cx="850.5" cy="176" rx="6.55" ry="6.55" fill="#7043A1" stroke="#FFFFFF" stroke-width="1"/></g>
+<path id="point-1-2" d="M817 168.3L824.7 176L817 183.7L809.3 176Z" fill="#C35630" stroke="#FFFFFF" stroke-width="1.15"/>
+</g>
+<g id="coordinate-2">
+<g id="coordinate-label-2" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="787" y="229.6"><tspan font-family="Arial" font-size="16" fill="#54616E">3</tspan></tspan></text></g>
+<path id="coordinate-2-54" d="M884 224L917.5 224" fill="none" stroke="#96A5B0" stroke-width="2"/>
+<g id="point-2-0" data-shape="ellipse"><ellipse cx="884" cy="224" rx="5.5" ry="5.5" fill="#FFFFFF" stroke="#172734" stroke-width="1.8"/></g>
+<g id="point-2-1" data-shape="ellipse"><ellipse cx="900.75" cy="224" rx="6.55" ry="6.55" fill="#7043A1" stroke="#FFFFFF" stroke-width="1"/></g>
+<path id="point-2-2" d="M917.5 216.3L925.2 224L917.5 231.7L909.8 224Z" fill="#C35630" stroke="#FFFFFF" stroke-width="1.15"/>
+</g>
+<g id="coordinate-3">
+<g id="coordinate-label-3" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="787" y="277.6"><tspan font-family="Arial" font-size="16" fill="#54616E">4</tspan></tspan></text></g>
+<path id="coordinate-3-55" d="M850.5 272L817 272" fill="none" stroke="#96A5B0" stroke-width="2"/>
+<g id="point-3-0" data-shape="ellipse"><ellipse cx="850.5" cy="272" rx="5.5" ry="5.5" fill="#FFFFFF" stroke="#172734" stroke-width="1.8"/></g>
+<g id="point-3-1" data-shape="ellipse"><ellipse cx="833.75" cy="272" rx="6.55" ry="6.55" fill="#7043A1" stroke="#FFFFFF" stroke-width="1"/></g>
+<path id="point-3-2" d="M817 264.3L824.7 272L817 279.7L809.3 272Z" fill="#C35630" stroke="#FFFFFF" stroke-width="1.15"/>
+</g>
+<path id="adapter-56" d="M806 296L996 296" fill="none" stroke="#172734" stroke-width="1.35"/>
+<g id="loss" data-shape="textbox"><text xml:space="preserve" text-anchor="middle"><tspan data-line="0" x="892" y="361.3"><tspan font-family="Courier New" font-size="18" fill="#172734" font-weight="bold">Loss  5 → 1.25</tspan></tspan></text></g>
+</svg>

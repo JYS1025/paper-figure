@@ -6,7 +6,7 @@ Read this when formulas, subscripts or superscripts occur. Native text is editab
 
 Separate ordinary labels from mathematical roles. Under conventional scientific typesetting, variables and running indices are italic, while descriptive indices (such as `now`), numbers and named operators (such as `area`) are upright. Preserve an established manuscript convention when it differs. Apply vector/matrix weight only when the notation calls for it; bolding only the final occurrence of a variable for emphasis can suggest a different mathematical object. Prefer emphasis on its containing region instead.
 
-Use a compatible, available math/text font combination with the necessary glyph coverage. A serif math font can pair with sans-serif labels, as in the DiT example; sans-serif mathematics can also be appropriate. Arial is not inherently wrong, and serif type is not a universal quality rule. The governing requirements are consistent roles, spacing, glyph shapes and readable scripts. [NIST typeface guidance](https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-10-more-printing-and-using-symbols-and-numbers) and [DiT Figure 3](https://arxiv.org/html/2212.09748v2#S1.F3) provide useful reference points.
+Choose available fonts with the required glyphs within the host's font policy. A single-family design can use upright and italic variants. A serif math font can pair with sans-serif labels, as in the DiT example; sans-serif mathematics can also be appropriate. Arial is not inherently wrong, and serif type is not a universal quality rule. The governing requirements are consistent roles, spacing, glyph shapes and readable scripts. [NIST typeface guidance](https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-10-more-printing-and-using-symbols-and-numbers) and [DiT Figure 3](https://arxiv.org/html/2212.09748v2#S1.F3) provide useful reference points.
 
 ## Author scripts without accidental double shrinking
 
@@ -19,9 +19,16 @@ Two editable approaches are viable:
 
 Treat script size and baseline as coupled renderer behavior. In the reviewed LibreOffice export, a 6.98pt run with a lowered baseline beside a 9.30pt base rendered at 4.09pt, roughly 44% of the base. Pre-reducing the font and applying script formatting had compounded the reduction. This is an observed failure in that path, not a universal Office scaling constant. Do not copy its baseline value or compensate with a global inverse multiplier. For automatic script formatting, begin without a second manual size reduction, render, and tune to the actual result. For independently positioned text, set the intended script size explicitly without also applying automatic script reduction.
 
-The current `Figure.label()` helper styles a whole textbox and is not a math parser or an equation API. Do not pass LaTeX strings or unimplemented rich-text options and assume they were typeset. Use a verified native text/equation path for mixed styles. Stacked fractions, nested scripts, matrices and aligned derivations need a suitable equation path; rasterizing the formula or outlining it as an SVG does not preserve text editability. Report the capability limitation if no compliant route is available.
+## Inline native runs
 
-Inline solidus fractions and right-positioned sum indices can be valid. Choose layout according to space and mathematical scope rather than forcing display-style fractions or limits into every label. Check minus signs, operator spacing, parentheses, accents and multi-character indices as part of the same notation system.
+For a simple variable and script, start with one editable text object. Both outputs retain the characters and their run structure. The helper is not a LaTeX parser. The script size follows the base and the renderer applies the baseline treatment.
+
+```js
+f.label('state', [{text:'X', italic:true}, {text:'t', italic:true, subscript:true}],
+        20, 20, 80, 36, {size:f.pt(10),wrap:'none'});
+```
+
+Check alignment and the printed size of the script. Use separate, grouped objects for exact positioning when necessary. For a stacked fraction, nested limits, matrix equation or alignment, use an editor with the required native math support. Verify the saved object's editing mode. Outlined glyphs lose textual editing. A text approximation should be described as such.
 
 ## Small native subscript recipe
 
@@ -42,15 +49,13 @@ f.group('state-label', ['state-base', 'state-index']);
 
 Keep these offsets consistent for repeated occurrences of this notation, then check the saved PDF's actual font sizes and the reduced preview. Wider indices, accents, nested scripts and operators require fresh spacing decisions; this recipe is not an equation parser. Include both text objects and their group in the content contract. Connect semantic arrows to the represented module or data, not this label group.
 
-The runnable [engine capability example](../examples/engine-smoke.mjs) includes this construction, a content contract and other native objects. It is a technical test, not an image-model production run.
-
 ## Review the saved output
 
-Render the latest saved PPTX using the intended output path. Compare representative expressions with a relevant original figure at comparable publication width and base-text size. Inspect a single index, multi-character index and any superscript or operator used by the method. Check baseline alignment, spacing, repeated-symbol consistency and legibility, including the smallest essential index.
+Render the saved master at final width. For SVG check tspan offsets, script visibility, the return to the base line and the editor’s font substitutions. For slides inspect the exported PDF. Inspect a single index, multi-character index and any superscript or operator used by the method. Check baseline alignment, spacing, repeated-symbol consistency and legibility, including the smallest essential index.
 
 Check both the PPTX's encoded runs and the exported PDF's actual fonts and sizes. A declared Arial run can still render a missing Unicode subscript with a fallback font. Likewise, an encoded 6.98pt run need not render at 6.98pt. A font allow-list check on PPTX XML cannot prove absence of fallback.
 
-Use the read-only `scripts/typography_audit.py` on selected mathematical regions when a PDF with text is available. It requires an available Python `pdfplumber` installation. Supply tight, nonoverlapping regions in PDF points (top-left origin), expected characters from the native expression, the intended publication width, approved **rendered PostScript font names** and review thresholds chosen for this figure. Inspect the preview to select regions; do not guess from stale coordinates. An example plan for one region is:
+Use the read-only `scripts/typography_audit.py` on selected mathematical regions when a PDF with text is available. It requires `pdfplumber` from the workspace runtime. Supply tight, nonoverlapping regions in PDF points (top-left origin), expected characters from the native expression, the intended publication width, approved **rendered PostScript font names** and review thresholds chosen for this figure. Inspect the preview to select regions; do not guess from stale coordinates. An example plan for one region is:
 
 ```json
 {

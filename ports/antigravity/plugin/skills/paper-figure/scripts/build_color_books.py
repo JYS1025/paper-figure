@@ -193,7 +193,7 @@ def build(source, output):
         cards.append(f'<g transform="translate({x},{y})">{inner}</g>')
         links = ', '.join(f'<a href="{html.escape(s["url"], quote=True)}">{html.escape(s["name"])}</a>' for s in book['inspiration'])
         observations = ''.join(f'<p>{html.escape(s["observation"])}</p>' for s in book['inspiration'] if s.get('observation'))
-        sections.append(f'<article id="{book["id"]}">{image}<div class="notes"><h2>{html.escape(book["name_ko"])}</h2><p><b>적용:</b> {html.escape(book["allocation"])}</p><p><b>검토:</b> {html.escape(book["caution"])}</p><details><summary>참고 figure와 관찰 근거</summary><p>{links}</p>{observations}</details></div></article>')
+        sections.append(f'<article id="{book["id"]}">{image}<div class="notes"><h2>{html.escape(book["name_ko"])}</h2><p><a href="style-books.html#palette={book["id"]}">이 배색에 서체와 선을 조합해 저장하기 ↗</a></p><p><b>적용:</b> {html.escape(book["allocation"])}</p><p><b>검토:</b> {html.escape(book["caution"])}</p><details><summary>참고 figure와 관찰 근거</summary><p>{links}</p>{observations}</details></div></article>')
     height = 172 + ((len(catalog['books']) + 1) // 2) * 400
     header = rect(0, 0, 1240, height, '#FFFFFF') + text(28, 48, 'Research figure color books', 32, weight='bold') + text(28, 78, f'{len(catalog["books"])} curated combinations · pale fills, visible boundaries, concentrated accents', 16, '#52575F') + text(28, 104, 'Palette adaptations, not official paper colors. The examples isolate color; they are not layout templates.', 12, '#52575F')
     footer = text(28, height - 22, 'Start with semantic roles. Use only the needed hues. Keep labels dark and check the final publication size.', 14, '#52575F')

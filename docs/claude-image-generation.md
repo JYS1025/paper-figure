@@ -1,21 +1,11 @@
-# Image workflows by host
+# Images in paper figures
 
-Start with the host’s default workflow; no external-service selection or registration question is part of ordinary figure creation.
+Codex, Claude and Antigravity all support direct authoring. Generate the editable diagram in code. An image-model draft is optional. Ordinary work requires no provider registration, API key or image-service fallback.
 
-| Host | Default behavior |
-|---|---|
-| Codex | Generate and inspect a full composition with the available host image tool, then rebuild editable PowerPoint objects. |
-| Antigravity (CLI / App / IDE) | Use the current session’s built-in image capability (`generate_image` in CLI, or the built-in `image-generator` subagent in App/IDE), inspect its draft, and reconstruct native objects. |
-| Claude | Review references, palette and relationships, then author native editable objects directly. |
-
-Retain a route the user already explicitly selected for the current task. A generic image request or failure of the current tool does not select a different provider. Explain missing capabilities accurately; use a supplied image or discuss an appropriate direct-native route when needed. Do not silently skip a required draft or claim that native drawings came from an image model.
-
-Every route preserves editable explanatory text, formulas, shapes and connectors. Images remain independent, replaceable objects. Review the actual saved PPTX at the intended publication width; native object counts do not establish visual quality.
-
-[Installation](installation.md) · [Claude environment](../ports/claude/paper-figure/references/claude-environment.md) · [Antigravity environment](../ports/antigravity/plugin/skills/paper-figure/references/antigravity-environment.md)
+- Use the latest supplied source for [scientific assets](../skills/paper-figure/references/visual-assets.md). Preserve image data, proportions, provenance, scale and crop. Keep lettering, marks and arrows editable.
+- For a [requested composition draft](../skills/paper-figure/references/image-first.md), inspect the actual result, retain useful visual decisions and correct any departure from the source science. Rebuild editable content. Use available tools in the current host.
+- [Claude](../ports/claude/paper-figure/references/image-options.md) and [Antigravity](../ports/antigravity/plugin/skills/paper-figure/references/image-options.md) have their own capability notes. Only an explicit request activates [Gemini image API setup or use](../skills/paper-figure/references/gemini-image-api.md).
 
 ## 한국어 안내
 
-Codex·Antigravity (CLI·App·IDE)는 사용 가능한 내장 이미지 기능(Antigravity CLI의 `generate_image` 또는 App/IDE의 `image-generator` 서브에이전트)을 우선 사용합니다. Claude는 기본적으로 레퍼런스·배색 검토 후 편집 가능한 도형·텍스트로 직접 제작합니다. 일반 작업을 별도 서비스 선택이나 등록 질문으로 시작하지 않습니다.
-
-사용자가 이미 명시한 방식은 같은 작업에서 유지합니다. 도구 실패나 단순한 이미지 제작 요청만으로 다른 제공자를 선택한 것으로 간주하지 않습니다. 실제 생성한 초안과 직접 제작한 도형을 구분하여 기록합니다.
+세 배포판 모두 코드로 그림을 직접 만들 수 있습니다. 전체 이미지 초안은 요청했을 때 사용할 수 있는 선택 사항입니다. 관측 데이터는 원본을 보존하고, 사진이나 일러스트는 개별적으로 교체할 수 있도록 둡니다. 레이블, 주석, 주요 도형과 화살표는 직접 편집할 수 있게 만듭니다. 사용자가 특정 이미지 서비스를 지정하면 해당 요청 범위 안에서만 접근합니다.

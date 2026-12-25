@@ -1,0 +1,67 @@
+{
+  "publicationWidthMm": 177.8,
+  "minBodyPt": 7.5,
+  "minScriptPt": 5.5,
+  "slides": [
+    {
+      "nodes": {
+        "frozen-label": "Frozen W",
+        "tunable": "Trainable factors",
+        "activation": "1",
+        "sum": "+",
+        "loss": "Loss  5 → 1.25",
+        "delta-00-value": "1",
+        "delta-03-value": "1",
+        "delta-21-value": "−0.5",
+        "delta-32-value": "0"
+      },
+      "edges": [
+        {
+          "from": "input",
+          "to": "split",
+          "directed": false
+        },
+        [
+          "split",
+          "fixed"
+        ],
+        [
+          "fixed",
+          "sum"
+        ],
+        [
+          "split",
+          "factor-a"
+        ],
+        [
+          "factor-a",
+          "activation"
+        ],
+        [
+          "activation",
+          "factor-b"
+        ],
+        [
+          "factor-b",
+          "sum"
+        ],
+        [
+          "sum",
+          "output"
+        ]
+      ],
+      "groups": [
+        "fixed-cells",
+        "factor-a-cells",
+        "factor-b-cells",
+        "delta-cells",
+        "point-key"
+      ],
+      "fills": {
+        "fixed-00": "#6D9EEB",
+        "factor-a-00": "#E6D6FF",
+        "factor-b-00": "#E6D6FF"
+      }
+    }
+  ]
+}

@@ -1,30 +1,22 @@
-# Evaluation protocol
+# Does the skill improve the result?
 
-The eight tasks in `../examples/tasks.json` cover process, branching/merging, repetition, symmetry/skips, panels, tokens/matrix, long labels, and training/inference. They are synthetic scientific diagrams, not copies of reference figures. `engine-smoke.mjs` is a separate engine capability probe, not a production workflow or independent model run.
+Use this guide when evaluating the skill or comparing models. Routine authoring needs only the [saved-file review](review-and-editing.md).
 
-## Four conditions for a future controlled model comparison
+## Separate tool reliability from model behavior
 
-| Condition | Allowed additions to common brief |
+- Rebuild the included [graph](../examples/coarsening.mjs), [token](../examples/token-encoding.mjs), [signal](../examples/chirp.mjs), [neighborhood](../examples/neighborhoods.mjs) and [tracking](../examples/tracking/draw_tracking.py) examples to test the runtime. Check saved-file structure, expected relationships, publication previews and preservation. The [original briefs](../examples/tasks.json) also exercise common layouts. Familiar examples are regression checks. A successful replay has no independent model-quality score.
+- For a model comparison, prepare held-out briefs with independent facts before reviewing outputs. Use the same source, required editor, target width, tool access and resource budget in each condition. Vary domains and complexity. Include a clear SVG-only job, an Office-only figure, a dual export, a small change to a manually edited master and a review-only request.
+- Compare **the model with normal tools**, **the previous skill** and **the current skill**. Test optional helpers separately if that distinction matters. Keep unrelated instructions constant and permit direct implementation where the condition allows it. Record when a workflow cannot complete because a tool is unavailable. Include failure rates instead of conditioning only on successful output.
+- Use clean contexts for independent attempts. Record model, release, reasoning setting if known, runtime, time and cost. Repeat enough times to distinguish consistent differences from individual successes. Do not call additional providers or use private source material without authorization. Report an untested condition as such.
+
+## Scoring that survives a change of model
+
+| Question | Evidence |
 |---|---|
-| A | Generic PPT tooling only |
-| B | A + the reference cards |
-| C | B + small paper-figure helpers |
-| D | C + render, critique and revise |
+| Is the science correct? | Trace input identity, operator scope, units, normalization, edge direction, treatment, uncertainty and omissions against a separately prepared answer key. Critical errors fail the scientific gate |
+| Is it readable? | Inspect anonymous saved renders at equal physical width, in color and grayscale. Record misunderstood regions and actual sizes alongside preferences |
+| Is it editable? | Change a label, move a node, edit one matrix cell or replace an individual asset. Reopen in the named editor. Record rerouting, substitutions and collateral changes |
+| Does a revision preserve work? | Make a deliberate manual change before requesting another edit. Compare both the saved objects and the unaffected rendered regions |
+| How much work remained? | Track retries, elapsed time and real manual fixes separately. A script's length cannot measure user effort |
 
-Use fresh independent contexts, identical specified model/version/reasoning settings, common content and publication size, same total time/token/tool-call budget, same fonts and rendering environment. Record all prompts and outputs, including failures. Count rendering/critique against D's total budget. Do not allow previous conditions' solutions to leak into later contexts. Randomize order and blind visual reviewers to condition labels. Keep raw scores per task and condition. With eight tasks, avoid population-level or statistical-generalization claims.
-
-Check the current session's authorized evaluator capability before running an experiment. Availability and authorization are runtime facts, not permanent properties of the skill. If a callable evaluator is unavailable, keep the corresponding cells unmeasured and provide the reproducible protocol. Examples produced by one evolving conversation are demonstrations, not independent A/B/C/D observations; do not assign invented scores.
-
-## Measures
-
-- Semantic gate: required nodes, labels, direction and edges; training/inference distinction. Critical missing/reversed connections fail regardless of aesthetics.
-- Visual: readability at target size, hierarchy, clear flow, meaningful emphasis, crossings, clipping and the applicable [relationship checks](relationship-review.md). Keep written observations beside ratings; allow similar quality and no major defect as legitimate outcomes.
-- Native editing: select text and modify it; move module; move/edit grouped cells; verify connectors; save and reopen in named application/version.
-- Preservation: start from a human-edited latest file, make one requested local edit, compare untouched parts and native app rendering.
-- Effort: capture generation duration, review rounds and actual manual editing time. Do not infer human effort from code length or from automation action count.
-
-Keep XML evidence, rendering evidence, native-app evidence and blind model evaluation in separate columns. Run failed/missing/reversed-edge and stale-patch negative controls so a broken checker cannot appear to pass everything.
-
-## Published reference vs generated figure
-
-This is a separate qualitative diagnostic, not a substitute for the four-condition experiment. Follow [blind review](blind-review.md) for input separation, masking, randomization, recognition bias and the reusable evaluator prompt. Report source choices, subjective confidence, remembered compositions, quality preferences and concrete feedback separately. Neither source accuracy nor a clean native-object audit is a publication-quality score.
+Include controls that remove a label, reverse an arrow, change one state, detach a link and reuse an obsolete patch plan. A verifier that accepts a corrupted result needs investigation before relying on its pass rate. Keep reviewer disagreements and ties. For anonymization and recognition bias see [blind review](blind-review.md).

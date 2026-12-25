@@ -1,0 +1,129 @@
+{
+  "schema": "paper-figure.style.v1",
+  "id": "aurora-f4",
+  "name": "nature-aurora",
+  "note": "일반 요소는 중립색, 비교 기준은 파랑과 원, 비교 대상은 주황과 마름모로 표시한다. 지도와 측정값의 색 척도는 별도로 둔다.",
+  "options": {
+    "palette": "ink-cobalt",
+    "font": "neue",
+    "lines": "tone",
+    "scale": "compact"
+  },
+  "evidence": {
+    "venue": "Nature",
+    "paperCount": 10,
+    "figureCount": 24,
+    "paper": {
+      "name": "Aurora",
+      "year": 2025,
+      "edition": "NLM · PMC12119322.1",
+      "publication": "https://doi.org/10.1038/s41586-025-09005-y"
+    },
+    "figure": 4,
+    "fonts": [
+      "Helvetica Neue"
+    ],
+    "observation": "검은 8 pt 패널 문자와 6 pt 가로 눈금이 두 표현을 이어 준다. 위의 파랑은 연속값, 아래의 파랑은 예보 계열이므로 아래에는 원·마름모와 함께 이름을 다시 붙인다.",
+    "rule": "facets",
+    "apply": "같은 열 안에서 Aurora를 비교 대상으로 삼는다. 열별 평가 표본이 달라지므로 열과 열 사이의 성능 순위를 추론하지 않는다.",
+    "title": "비교 가능한 축만 공유한다",
+    "draw": "공유 축은 한 함수로 만들고, 다른 축은 가까운 곳에 단위와 눈금을 다시 쓴다. 평균은 개별 계열과 구별하되 맥락을 지우지 않는다.",
+    "check": "두 패널에서 같은 픽셀을 값으로 되돌린다. 축이 같아도 표본과 분모가 달라 두 수치를 직접 비교할 수 없는 경우를 밝혔는가?",
+    "switch": "조건 한 개와 측정 결과를 결합해야 하면 축 공유보다 조건 ID 정합이 먼저다."
+  },
+  "palette": {
+    "name": "잉크 · 코발트",
+    "kind": "authored",
+    "colors": {
+      "cobalt": {
+        "fill": "#E1EDF6",
+        "stroke": "#437EA5",
+        "accent": "#0072B2",
+        "text": "#242424"
+      },
+      "orange": {
+        "fill": "#FAE6D8",
+        "stroke": "#A56A40",
+        "accent": "#B45F06",
+        "text": "#242424"
+      }
+    },
+    "neutral": {
+      "canvas": "#FFFFFF",
+      "ink": "#242424",
+      "secondary_text": "#55585C",
+      "surface": "#EEF0F2",
+      "stroke": "#747A82",
+      "connector": "#333940"
+    },
+    "allocation": "Use neutral fills for most objects, cobalt for the principal path or contribution, and orange only for a necessary contrast. Do not alternate blue/orange across every module.",
+    "caution": "Strong accents can dominate large blocks. Use their light fills for large areas and keep labels dark. This adapted book is not a certified color-vision-safe palette.",
+    "book": "ink-cobalt"
+  },
+  "type": {
+    "families": [
+      "Helvetica Neue",
+      "Arial",
+      "Helvetica",
+      "Liberation Sans",
+      "sans-serif"
+    ],
+    "roles": {
+      "panel": [
+        8,
+        700
+      ],
+      "heading": [
+        7,
+        700
+      ],
+      "row": [
+        7,
+        400
+      ],
+      "cell": [
+        7,
+        400
+      ],
+      "key": [
+        7,
+        700
+      ],
+      "result": [
+        7,
+        700
+      ]
+    },
+    "units": "pt at final print size"
+  },
+  "lines": {
+    "source": "clip-f1",
+    "roles": {
+      "grid": {
+        "pt": 0.449,
+        "rgb": "#999999"
+      },
+      "module": {
+        "pt": 0.449,
+        "rgb": "#82B366"
+      },
+      "frame": {
+        "pt": 0.449,
+        "rgb": "#82B366"
+      },
+      "flow": {
+        "pt": 0.449,
+        "rgb": "#4D4D4D"
+      }
+    },
+    "reference": {
+      "id": "clip-f1",
+      "figure": 1,
+      "venue": "ICML",
+      "name": "CLIP",
+      "year": 2021,
+      "edition": "학회 공개본",
+      "publication": "https://proceedings.mlr.press/v139/radford21a.html"
+    }
+  }
+}

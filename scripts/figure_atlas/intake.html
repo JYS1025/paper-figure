@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>논문별 후보 검토 · Figure Atlas</title>
+<style>
+*{box-sizing:border-box}body{max-width:960px;margin:45px auto;padding:0 20px;font:15px/1.55 -apple-system,"Apple SD Gothic Neo",sans-serif;color:#20312b;background:#f6f7f4;word-break:keep-all;overflow-wrap:anywhere}
+small,#status{font-size:13px;color:#586760}b{font-size:12px;letter-spacing:.1em;color:#11664f}h1{letter-spacing:-.04em;line-height:1.2;margin:8px 0}p{max-width:750px}
+input{display:block;border:1px solid #cfd8d1;border-radius:9px;font-size:16px;width:100%;padding:12px 16px;margin:25px 0 8px}a{color:inherit;text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 18px;background:white;border:1px solid #dde2dc;border-radius:10px;margin-top:9px}a:hover{border-color:#11664f}strong{display:block}
+em{font-style:normal;font-size:13px;font-weight:600;color:#11664f;white-space:nowrap}a:focus-visible{outline:3px solid #11664f}
+</style>
+<header><b>FIGURE ATLAS　/　INTAKE</b><h1>논문별 후보 검토</h1><p>캡션 검출 결과에 본문 인용과 중복이 섞일 수 있습니다. 원문과 그림 번호를 확인하고, 잘린 부분을 직접 조정한 뒤 채택할 도판을 내보내세요. 후보가 없어도 페이지에서 직접 지정할 수 있습니다.</p></header>
+<main><input type="search" id="query" aria-label="논문 이름과 게재처 검색" placeholder="논문 이름, 게재처, 저자 검색"><div id="status" role="status"></div><div id="papers"></div></main>
+<script type="application/json" id="catalog"><!--CATALOG--></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {papers}=JSON.parse($("catalog").textContent);
+function row(p){
+ const a=document.createElement("a");a.href="./review-"+p.id+".html";
+ const left=document.createElement("div"),title=document.createElement("strong"),note=document.createElement("small");
+ title.textContent=p.title||p.name||p.id;
+ note.textContent=[p.venue,p.year,p.authors,`${p.pages_scanned} / ${p.pages}쪽 확인`].filter(Boolean).join(" · ");
+ const num=document.createElement("em");num.textContent=(p.candidates.length?"후보 "+p.candidates.length+"개":"직접 지정")+"　→";
+ left.append(title,note);a.append(left,num);return a;
+}
+function render(){
+ const q=$("query").value.trim().toLowerCase();
+ const a=papers.filter(p=>[p.id,p.name,p.authors,p.title,p.year,p.venue].join(" ").toLowerCase().includes(q));
+ $("status").textContent=`논문 ${a.length}편 · 캡션 후보 ${a.reduce((n,p)=>n+p.candidates.length,0)}건`;
+ $("papers").replaceChildren(...a.map(row))
+}
+$("query").oninput=render;render();
+</script>
+</html>
