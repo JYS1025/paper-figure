@@ -2,7 +2,7 @@
 
 Read this reference only after the user explicitly asks to use or configure the external Gemini image API for this task. An ordinary figure/image request, mentioning Gemini as the host, a saved key, a missing native tool or exhausted native quota is not that request. Do not surface this integration as a default choice, suggest it as an unsolicited fallback, inspect its credentials, or start setup before that request. Reuse the explicit choice within the current task; do not ask for approval again merely because another draft or asset is needed.
 
-This client is bundled in the Codex, Claude and Antigravity editions. Use the chosen host's Python runtime with Pillow available; it needs Python 3.10+ and no provider SDK. Codex keeps its existing PPTX authoring runtime. Selecting this image provider changes only the image-generation step, not the editable figure engine. The image-model draft, semantic transfer and saved-file checks still apply.
+This client is bundled in the Codex, Claude and Antigravity editions. Use the chosen host's Python runtime with Pillow available; it needs Python 3.10+ and no provider SDK. Codex keeps its existing PPTX authoring runtime. Selecting this image provider changes only the image-generation step, not the editable figure engine. Inspect the requested asset or draft, then verify the saved master independently.
 
 A request for setup information authorizes explanation/setup guidance, not an unrelated generation call. Never request a secret in chat or read the host's own credential stores. Use the following steps only for the requested integration.
 

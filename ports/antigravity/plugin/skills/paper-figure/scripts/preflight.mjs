@@ -1,9 +1,13 @@
+import {createRequire} from 'node:module';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {pptxgen,python} from './runtime.mjs';
+const svgOnly=process.argv.slice(2).includes('--svg');
 const checkImageApi=process.argv.slice(2).includes('--check-gemini-api');
 const result={node:process.version,engine:null,python:null,scope:'Read-only authoring-dependency check; does not install packages or call image providers.'};
-try{const P=pptxgen();result.engine={available:true,version:new P().version};}catch(e){result.engine={available:false,error:e.message};}
+try{result.svgRenderer={available:true,version:createRequire(import.meta.url)('sharp').versions.sharp};}
+catch{result.svgRenderer={available:false};}
+if(!svgOnly)try{const P=pptxgen();result.engine={available:true,version:new P().version};}catch(e){result.engine={available:false,error:e.message};}
 const check=spawnSync(python,['-c',`import importlib.metadata as m, importlib.util, json, os, shutil, sys
 modules={'lxml':'lxml','PIL':'Pillow','pdfplumber':'pdfplumber'}
 deps={name: {'available':importlib.util.find_spec(name) is not None} for name in modules}
@@ -20,4 +24,4 @@ if(checkImageApi){
   result.imageGeneration={route:'gemini-api',credentialStatus,providerVerified:false};
 }
 console.log(JSON.stringify(result,null,2));
-if(!result.engine.available||!result.python.dependencies?.lxml.available||!result.python.dependencies?.PIL.available)process.exitCode=1;
+if(!(svgOnly?result.svgRenderer.available:result.engine.available)||!result.python.dependencies?.lxml.available||!result.python.dependencies?.PIL.available)process.exitCode=1;

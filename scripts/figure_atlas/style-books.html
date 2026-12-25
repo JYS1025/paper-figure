@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>학회·저널별 스타일 팔레트 · Paper Figure</title>
+<style>
+:root{--ink:#1a322d;--fade:#556d65;--brand:#09634f;--border:#d9e2dc;--bg:#f4f6f2;--pale:#e5f1ea;--mono:ui-monospace,Menlo,Consolas,monospace;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink)}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}body{word-break:keep-all;overflow-wrap:anywhere} [hidden]{display:none!important}
+button,a,select{cursor:pointer}a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+button,input,select,.button,textarea{font:inherit;font-size:13px;color:inherit;border:1px solid var(--border);border-radius:7px;padding:7px 11px;background:white;min-height:35px;max-width:100%;min-width:0}
+input,select,textarea{width:100%}button,.button{font-weight:580}button:hover,.button:hover,select:hover{background:#f4f9f6;border-color:#7b9b8a;text-decoration:none}
+button[aria-pressed=true]{border-color:var(--brand);background:var(--pale);color:var(--brand)}
+button.primary{background:var(--brand);border-color:var(--brand);color:white}button.primary:hover{background:#144e41}
+:focus-visible{outline:3px solid #b35831;outline-offset:2px}
+header{background:#fff;border-bottom:1px solid var(--border)}header>div,main{max-width:1490px;margin:auto;padding-inline:clamp(16px,3vw,48px)}
+.bar,.row,.spread,nav,.brand{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread,.bar{justify-content:space-between}
+.bar{min-height:62px;padding-block:10px}.brand b{font:600 23px Georgia,serif;letter-spacing:-.7px}.brand span{font-size:14px;font-weight:560;padding-left:14px;margin-left:6px;border-left:1px solid var(--border)}.brand svg{width:27px;height:27px}
+.bar button{color:var(--brand)}
+main{display:grid;grid-template-columns:minmax(245px,295px) minmax(0,1fr);gap:clamp(16px,2.1vw,34px);margin:22px auto 42px}
+aside{position:sticky;top:14px;align-self:start;min-height:0;display:flex;flex-direction:column;max-height:calc(100dvh - 102px)}
+aside .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}#venue,#find{grid-column:1/-1}#venue{font-size:15px;font-weight:630}
+aside .spread{padding:13px 2px 9px;font-size:13px}small,.dim,label,#count,summary{font-size:12.5px;color:var(--fade)}
+#cases{overflow-y:auto;overscroll-behavior:contain;padding:3px 6px 5px 2px;scrollbar-width:thin}
+.item{display:block;width:100%;padding:12px 13px;margin-bottom:6px;text-align:left;border:1px solid var(--border);border-radius:9px}
+.item[aria-current=true]{background:#e2f0e8;border-color:var(--brand);box-shadow:inset 3px 0 var(--brand)}
+.item b{display:block;font-size:14px;letter-spacing:-.02em;line-height:1.4;margin:3px 0 6px}.item small{font-size:12px;font-weight:450}.item .v{font-weight:700;color:var(--brand)}
+.mini{display:flex;overflow:hidden;border-radius:3px;gap:1px;outline:1px solid #0001}.mini i{height:13px;width:18px}
+#detail{min-width:0}h1{font-size:clamp(22px,2.05vw,31px);letter-spacing:-.05em;line-height:1.35;margin:4px 0 5px}
+h2{font-size:16px;letter-spacing:-.025em}h3{font-size:13px;color:var(--brand)}p{font-size:14px;line-height:1.6}
+#kicker{font-weight:650;font-size:13px;color:var(--brand)}#lead{color:var(--fade);max-width:84ch}
+#identity{font:12px var(--mono);color:var(--brand);background:#e1ece6;border-radius:5px;padding:5px 8px}
+.panel{background:white;border-radius:12px;border:1px solid var(--border);margin-top:16px;overflow:hidden}
+.work{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(275px,1fr)}
+figure{padding:16px 20px;min-width:0}.controls{border-left:1px solid var(--border);padding:16px 19px;background:#fcfdfb}
+.controls label,dialog label{display:block;font-weight:560;margin-top:11px}.controls select{margin-top:4px;font-size:14px}
+.sm{padding:4px 9px;min-height:29px;font-size:12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#sample{display:grid;place-items:center;padding:12px 0;min-height:160px}#sample svg{display:block;width:min(100%,490px);height:auto}#sample.print svg{width:88.9mm;max-width:100%}
+#sample.gray svg{filter:grayscale(1)}.swatches{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:7px}
+.swatches b{display:block;height:22px;box-shadow:0 0 0 1px #0001 inset;border-radius:4px}.swatches small{display:block;font:12px/1.7 var(--mono)}.swatches span{font-size:12px;color:var(--fade)}
+#typeHint,#penHint{display:block;font-size:12px;margin-top:5px;line-height:1.45}
+.actions{padding:13px 18px;border-top:1px solid var(--border);background:#fafbf9}.actions span{font-size:13px}.actions b{color:var(--brand)}
+#guides{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:17px 20px}#guides p{margin-top:6px}
+details{padding:13px 19px;border-top:1px solid var(--border)}summary{font-weight:640;cursor:pointer;color:var(--brand)}details p{margin-top:8px;font-size:13px}
+#sources{margin:12px 2px 0;color:var(--fade);font-size:12.5px;line-height:1.7}#note{color:var(--brand);margin-top:8px}
+dialog{width:min(470px,94vw);color:var(--ink);border-radius:13px;border:1px solid var(--border);padding:21px 22px}dialog::backdrop{background:#0c292667}
+dialog h2{font-size:20px}dialog p{font-size:13px;color:var(--fade);margin:8px 0}dialog .row{justify-content:flex-end;margin-top:14px}dialog input,dialog textarea{margin-top:5px}
+#msg{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#143e34;color:white;border-radius:8px;padding:11px 18px;z-index:4;max-width:94vw;box-shadow:0 4px 18px #0002;font-size:14px}
+#msg:empty{display:none}#error{color:#932e19}#empty{padding:40px 24px;text-align:center}#empty p{margin-bottom:12px}
+@media(max-width:1100px){main{grid-template-columns:238px minmax(0,1fr);padding-inline:18px}.work{grid-template-columns:minmax(0,1fr) minmax(235px,.85fr)}figure,.controls{padding:13px}.pair{gap:6px}.actions{padding:12px}.actions button,.actions a{font-size:12px;padding-inline:8px}.brand span{font-size:13px}}
+@media(max-width:960px){.work{grid-template-columns:1fr}.controls{border:0;border-top:1px solid var(--border)}#sample svg{width:min(100%,410px)}#guides{grid-template-columns:1fr;gap:14px}.controls>label{margin-top:8px}.bar{padding-inline:18px}}
+@media(max-width:730px){main{display:block;margin:14px auto;padding-inline:13px}aside{position:static;max-height:none;margin-bottom:14px}aside .filters{grid-template-columns:minmax(0,1fr) 118px}#venue,#find{grid-column:auto}.filters input,.filters button,.filters select{font-size:12px!important}#find{grid-row:2;grid-column:1}#cases{display:flex;gap:7px;max-height:128px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity}.item{min-width:218px;max-width:218px;padding:10px;scroll-snap-align:start;margin:0}.item b{font-size:13px}.item small{font-size:11px}.brand b{font-size:20px}.brand span{font-size:12px}.bar{padding:10px 14px}.bar button{font-size:12px;padding:4px 10px;min-height:30px}#guides{padding:14px}.actions .row{gap:5px}#lead{font-size:13px}#identity{font-size:11px}.swatches small{font-size:10px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#0c6551" d="M2 2h12v28H2zm15 0h13v12H17z"/><circle fill="#be693b" cx="23.5" cy="23.5" r="6.5"/></svg><b>Paper Figure</b><span>학회·저널별 스타일 팔레트</span></div>
+<nav><button id="all" aria-pressed="true">전체 사례</button><button id="mine" aria-pressed="false">내 팔레트</button><button id="open">JSON 불러오기</button><input id="input" type="file" accept=".json,application/json" hidden></nav>
+</div></header>
+<main>
+<aside>
+<div class="filters">
+<select id="venue" aria-label="학회·저널"></select>
+<input type="search" id="find" placeholder="논문명, 스타일 ID, 서체 검색" aria-label="검색">
+<select id="category" aria-label="그림 유형"></select>
+<button id="featured" aria-pressed="false">정밀 검토만</button>
+</div>
+<div class="spread"><b id="listTitle">사례</b><span id="count"></span></div>
+<div id="cases" aria-label="스타일 선택"></div>
+</aside>
+<section id="empty" class="panel" hidden><h2>선택할 팔레트가 없습니다</h2><p id="reason"></p><button id="clear">전체 사례 보기</button></section>
+<section id="detail">
+<div class="spread"><span id="kicker"></span><code id="identity"></code></div>
+<h1 id="title"></h1>
+<p id="lead"></p>
+<div class="panel">
+<div class="work">
+<figure>
+<div class="spread"><h2>조합 미리보기</h2><div class="row"><button id="gray" class="sm" aria-pressed="false">흑백</button><button id="print" class="sm" aria-pressed="false">한 단 폭</button></div></div>
+<div id="sample"></div>
+<div id="chips" class="swatches"></div>
+<small id="colorHint"></small>
+</figure>
+<div class="controls">
+<div class="spread"><h2>스타일 조정</h2><button id="reset" class="sm">기본 조합</button></div>
+<label>팔레트<select id="palette"></select></label>
+<label>우선 서체<select id="font"></select></label>
+<small id="typeHint"></small>
+<div class="pair"><label>크기<select id="scale"></select></label><label>선 구분<select id="lines"></select></label></div>
+<small id="penHint"></small>
+<small id="sizeCheck" role="status" style="display:block;color:#884219;margin-top:6px" hidden>7 pt는 기본 점검 기준인 7.5 pt보다 작습니다. 인쇄 폭에서 확인하고 필요하면 일반 8.5 pt를 선택하세요.</small>
+</div>
+</div>
+<div class="spread actions">
+<span id="status"></span>
+<div class="row">
+<button id="remove" hidden>삭제</button>
+<button id="prompt">호출문 복사</button>
+<a id="svg" class="button">SVG ↓</a>
+<a id="json" class="button">JSON ↓</a>
+<button id="save" class="primary">이름 붙여 저장</button>
+</div></div>
+</div>
+<p id="note" hidden></p>
+<div class="panel">
+<div id="guides"><div><h3 id="task"></h3><p id="apply"></p></div><div><h3>이 그림에서 점검할 것</h3><p id="check"></p></div></div>
+<details id="origin"><summary>원문 관찰과 선택한 조합의 출처</summary><div id="why"></div></details>
+<details id="context"><summary id="summary"></summary><div id="focus"></div></details>
+</div>
+<p id="sources">미리보기는 네 항목을 값에 따라 재정렬한 합성 예제입니다. 한 단 폭은 88.9 mm 기준이며 흑백은 화면에만 적용됩니다. 원문 사례에서 응용한 설정입니다. 투고 규정과 원고의 지정 서체를 우선하세요. 다른 기기나 프로젝트에서도 쓰려면 JSON을 보관하세요.</p>
+</section>
+</main>
+<div id="msg" role="status"></div>
+<dialog id="editor">
+<h2>내 팔레트에 저장</h2><p>이 브라우저에 조합과 메모를 남깁니다. JSON으로 내보내면 다른 기기에서 다시 열 수 있습니다.</p>
+<label>팔레트 이름<input id="name" maxlength="64" placeholder="예) 우리 논문 · 모델 구조"></label>
+<label>역할 메모 <small>선택</small><input id="memo" maxlength="240" placeholder="예) 살구는 입력, 파랑은 출력, 회색은 공통 연산"></label>
+<p id="error" role="alert"></p>
+<div class="row"><button id="cancel">취소</button><button id="confirm" class="primary">저장</button></div>
+</dialog>
+<dialog id="copyBox"><h2>스킬 호출문</h2><p>아래 문장을 복사해 원하는 그림 설명과 함께 사용하세요.</p><textarea id="copyText" rows="5" readonly></textarea><div class="row"><button id="closeCopy">닫기</button></div></dialog>
+<script id="data" type="application/json"><!--CATALOG--></script>
+<script type="module">
+/*ENGINE*/
+const $=id=>document.getElementById(id), book=JSON.parse($('data').textContent);
+const escape=s=>String(s).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
+const lineNames={frame:'외곽 강조',weight:'흐름 강조',tone:'명암 차이'},scaleNames={standard:'일반',compact:'작은 패널',large:'큰 글자'};
+const title=(id)=>book.papers[book.presets[id].paper].name+' · Fig. '+book.presets[id].figure;
+const option=(k,v)=>new Option(v,k);
+const unique=(rows,key)=>new Set(rows.map(r=>book.presets[r.id][key])).size;
+const common=Object.entries(book.presets).map(([id,item])=>({id,options:item.options,name:id,note:''})).sort((a,b)=>Number(book.presets[b.id].featured)-Number(book.presets[a.id].featured));
+const STORE='paper-figure.styles.v1';
+let library=[],mine=false,active,current,visible=[],timer;
+function message(s){
+  $('msg').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',4600);
+}
+function readLibrary(){
+  const a=JSON.parse(localStorage.getItem(STORE)||'[]');
+  if(!Array.isArray(a))throw Error('저장 형식을 확인하세요.');
+  return a.map(x=>restore(book,x));
+}
+try{library=readLibrary()}catch{message('브라우저 저장소를 열 수 없습니다. JSON으로 보관하세요.')}
+function writeLibrary(data){
+  if(!sameData(readLibrary(),library))throw Error('다른 창에서 변경되었습니다. JSON을 보관하고 새로고침하세요.');
+  localStorage.setItem(STORE,JSON.stringify(data));library=data;
+}
+$('venue').add(option('','학회·저널 전체　'+Object.keys(book.venues).length+'곳'));
+for(const [k,v] of Object.entries(book.venues))$('venue').add(option(k,v.name+'　'+v.papers+'편 · '+v.figures+'개'));
+$('category').add(option('','모든 그림 유형'));
+for(const v of new Set(Object.values(book.presets).map(p=>p.category)))$('category').add(option(v,v));
+for(const [kind,label] of [['sampled','논문 도형에서 읽은 채움색'],['authored','기존 Color Books']]){
+  const g=document.createElement('optgroup');g.label=label;
+  for(const [k,p] of Object.entries(book.palettes))if(p.kind===kind)g.append(option(k,kind==='sampled'?title(p.source)+'　'+p.name:p.name+'　'+k));
+  $('palette').append(g);
+}
+for(const [k,v] of Object.entries(book.fonts))$('font').add(option(k,v[0]));
+for(const [k,v] of Object.entries(book.scales))$('scale').add(option(k,scaleNames[k]+' '+v.row[0]+' pt'));
+for(const [k,v] of Object.entries(lineNames))$('lines').add(option(k,v));
+const fields=['palette','font','scale','lines'];
+const options=()=>Object.fromEntries(fields.map(k=>[k,$(k).value]));
+function paint(opts){
+  for(const k of fields)$(k).value=opts[k];
+  const {id,name,note}=active,p=book.presets[id],v=book.venues[p.venue];
+  current=choose(book,id,opts,name,note);
+  const {evidence:e,palette:b,type:t,lines:l}=current,swatches=Object.entries(b.colors);
+  $('identity').textContent=id;
+  $('kicker').textContent=v.name+'　/　'+e.paper.year+'　/　'+title(id)+(p.featured?'　·　정밀 검토':'');
+  $('title').textContent=p.title;
+  $('lead').textContent=v.papers+'편 · 그림 '+v.figures+'개　'+(v.papers===1?'한 논문에서 본 사례입니다. ':'')+v.focus;
+  $('sample').innerHTML=previewSVG(current);
+  $('chips').style.setProperty('--n',swatches.length);
+  $('chips').innerHTML=swatches.map(([key,c])=>`<div><b style="background:${c.fill}"></b><small>${c.fill}</small><span>${escape(b.samples?.[key].role||key)}</span></div>`).join('');
+  $('colorHint').textContent=b.source?'원문 채움색　'+title(b.source)+'　·　선과 글자색은 조정했습니다.':'기존 팔레트　'+opts.palette+'　·　도식을 위해 설계한 색입니다.';
+  const role=t.roles,pen=l.roles;
+  $('typeHint').textContent='패널 '+role.panel[0]+' pt · 제목 '+role.heading[0]+' pt · 숫자 '+role.cell[0]+' pt';
+  $('sizeCheck').hidden=role.row[0]>=7.5;
+  $('penHint').textContent='외곽 '+pen.frame.pt+' · 내부 '+pen.module.pt+' · 연결 '+pen.flow.pt+' pt';
+  const changed=!sameData(opts,active.options);
+  $('status').innerHTML='<b>'+escape(name)+'</b>'+(changed?'　·　조합 변경됨':'');
+  $('remove').hidden=!mine||!library.includes(active);
+  $('note').hidden=!note;$('note').textContent=note;
+  $('task').textContent=e.title+'　·　'+e.rule;
+  $('apply').textContent=e.apply;$('check').textContent=e.check;
+  const src=(ref,txt)=>`<a href="${escape(ref.publication)}" target="_blank" rel="noopener noreferrer">${escape(txt)} ↗</a>`;
+  const observed=e.fonts.length?e.fonts.join(', '):'식별 가능한 서체 없음';
+  $('why').innerHTML=`<p><b>구성</b>　${src(e.paper,title(id))} · ${escape(e.paper.edition)}　${escape(e.draw)}</p>
+  <p><b>측정 서체</b>　${escape(observed)}　${escape(e.observation)}</p>
+  <p><b>선택한 배색</b>　${b.source?src(b.reference,title(b.source))+' · 원문에서 측정한 도형의 색입니다. 위 예제는 같은 순서로 A부터 적용하며 남는 칸은 중립색으로 둡니다.':escape(b.allocation)+' '+escape(b.caution)}</p>
+  <p><b>서체 후보</b>　${escape(t.families.join(' → '))}　기기에 설치된 글꼴에 따라 표시가 달라집니다.</p>
+  <p><b>선의 기준</b>　${src(l.reference,title(l.source))} · 도형마다 측정한 선을 새 용도에 배정했습니다. 테두리는 각 바탕에 어울리는 색을 씁니다.</p>
+  <p><b>적용 범위</b>　${escape(e.switch)}　사진이나 정량 척도의 색은 보존하세요.</p>`;
+  $('summary').textContent=v.name+' 표본과 서체 분포　·　'+v.papers+'편, 그림 '+v.figures+'개, 정밀 검토 '+v.featured+'개';
+  const families=Object.entries(v.fontPapers).map(([key,n])=>key+' '+n+'편');
+  $('focus').innerHTML='<p>'+escape(families.join(' · ')||'확인 가능한 영문 서체 표본이 없습니다.')+'</p><p>같은 서체는 한 논문에서 여러 번 나와도 한 번만 셌습니다. 한 편에 여러 서체가 쓰일 수 있습니다. 이 수치는 선별본의 관찰이며 학회나 저널의 권장 서체를 뜻하지 않습니다.</p>';
+  const basename=name.replace(/[/\\:*?"<>|]/g,'-');
+  for(const [key,mime,content] of [['svg','image/svg+xml',previewSVG(current)],['json','application/json',JSON.stringify(current,null,2)+'\n']]){
+    $(key).href='data:'+mime+';charset=utf-8,'+encodeURIComponent(content);$(key).download=basename+'.'+key;
+  }
+}
+function select(x){
+  active=x;
+  for(const b of $('cases').children)b.setAttribute('aria-current',String(visible[b.dataset.idx]===x));
+  $('detail').hidden=false;$('empty').hidden=true;paint(x.options);
+}
+function filter(wanted,custom){
+  const query=normalize($('find').value),venue=$('venue').value,category=$('category').value,only=$('featured').getAttribute('aria-pressed')==='true';
+  $('mine').textContent='내 팔레트 '+library.length;$('mine').setAttribute('aria-pressed',mine);$('all').setAttribute('aria-pressed',!mine);
+  visible=(mine?library:common).filter(x=>{
+    const {id,options:o}=x,p=book.presets[id],v=book.venues[p.venue];
+    return (!venue||venue===p.venue)&&(!category||category===p.category)&&(!only||p.featured)&&
+      normalize([id,title(id),v.name,...v.aliases,p.rule,p.title,p.category,...p.observedFonts,book.fonts[o.font][0],book.palettes[o.palette].name,...Object.values(o),x.name,x.note].join(' ')).includes(query);
+  });
+  $('listTitle').textContent=mine?'저장한 조합':(book.venues[venue]?.name||'전체 사례');
+  $('count').textContent=unique(visible,'paper')+'편 · '+visible.length+'개';
+  $('cases').innerHTML=visible.map((x,i)=>{
+    const p=book.presets[x.id],v=book.venues[p.venue],colors=Object.values(book.palettes[x.options.palette].colors);
+    return `<button class="item" data-idx="${i}"><small class="v">${escape(v.name)}${p.featured?'　· 정밀':''}</small>
+    <b>${escape(mine?x.name:p.title)}</b><span class="spread"><small>${escape(title(x.id))}</small>
+    <span class="mini" aria-hidden="true">${colors.map(c=>'<i style="background:'+c.fill+'"></i>').join('')}</span></span></button>`;
+  }).join('');
+  if(!visible.length){
+    $('detail').hidden=true;$('empty').hidden=false;
+    $('reason').textContent=mine&&!library.length?'전체 사례에서 조합을 골라 이름을 붙여 보세요.':'검색어나 필터를 바꿔 보세요.';
+    return;
+  }
+  const item=visible.includes(wanted)?wanted:visible[0];select(item);
+  const button=$('cases').children[visible.indexOf(item)];
+  $('cases').scrollTop=button.offsetTop-$('cases').firstElementChild.offsetTop;
+  $('cases').scrollLeft=button.offsetLeft-$('cases').firstElementChild.offsetLeft;
+  if(custom){active=custom;paint(custom.options)}
+}
+function start(personal=false,wanted=null,custom=null){
+  mine=personal;
+  $('find').value=$('category').value=$('venue').value='';
+  $('featured').setAttribute('aria-pressed','false');
+  filter(wanted,custom);
+}
+function openHash(){
+  try{
+    const [fragment,search]=location.hash.slice(1).split('?'),args=Object.fromEntries(new URLSearchParams(search));
+    if(!fragment){start();return}
+    if(fragment.startsWith('venue=')){
+      start();$('venue').value=venueId(book,decodeURIComponent(fragment.slice(6)));filter();return;
+    }
+    if(fragment.startsWith('palette=')){
+      const palette=fragment.slice(8),item=common.find(x=>x.options.palette===palette)||common[0];
+      const recipe=choose(book,item.id,{palette});
+      start(false,item);paint(recipe.options);return;
+    }
+    const id=presetId(book,fragment);
+    const recipe=choose(book,id,args);
+    start(false,common.find(x=>x.id===id));paint(recipe.options);
+  }catch{start();message('요청한 조합을 찾을 수 없어 전체 사례를 표시합니다.')}
+}
+$('cases').onclick=e=>{const b=e.target.closest('.item');if(b)select(visible[b.dataset.idx])};
+for(const k of fields)$(k).onchange=()=>paint(options());
+for(const k of ['venue','category','find'])$(k).oninput=()=>filter();
+$('featured').onclick=()=>{
+  const b=$('featured');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='false');filter();
+};
+$('mine').onclick=()=>start(true);$('all').onclick=$('clear').onclick=()=>start();
+$('reset').onclick=()=>paint(book.presets[active.id].options);
+for(const k of ['gray','print'])$(k).onclick=()=>$(k).setAttribute('aria-pressed',String($('sample').classList.toggle(k)));
+$('save').onclick=()=>{
+  $('name').value=current.name;$('memo').value=current.note;$('error').textContent='';$('editor').showModal();$('name').select();
+};
+$('cancel').onclick=()=>$('editor').close();
+$('confirm').onclick=()=>{
+  const name=$('name').value.trim();
+  if(!name){$('error').textContent='이름을 입력하세요.';return}
+  const match=library.find(x=>x.name===name);
+  if(match&&!confirm('같은 이름으로 저장된 조합을 바꿀까요?'))return;
+  try{
+    const next=choose(book,current.id,current.options,name,$('memo').value);
+    writeLibrary([next,...library.filter(x=>x!==match)]);
+    $('editor').close();start(true,next);message('내 팔레트에 저장했습니다. 프로젝트에 보관하려면 JSON을 내려받으세요.');
+  }catch(e){$('error').textContent='저장할 수 없습니다. '+e.message+' JSON도 사용할 수 있습니다.'}
+};
+$('remove').onclick=()=>{
+  if(!library.includes(active)||!confirm('내 팔레트에서 ‘'+active.name+'’ 조합을 삭제할까요?'))return;
+  try{writeLibrary(library.filter(x=>x!==active));start(true)}catch(e){message(e.message)}
+};
+$('open').onclick=()=>$('input').click();
+$('input').onchange=async()=>{
+  const file=$('input').files[0];if(!file)return;
+  try{
+    if(file.size>131072)throw Error('file size');
+    const x=restore(book,JSON.parse(await file.text()));
+    start(false,common.find(item=>item.id===x.id),x);message('불러왔습니다. 이 브라우저에 남기려면 이름을 붙여 저장하세요.');
+  }catch{message('스타일 JSON의 버전과 값을 확인하세요. 원래 조합을 유지합니다.')}
+  finally{$('input').value=''}
+};
+$('prompt').onclick=async()=>{
+  const {id,name,note,options:o,evidence:e}=current;
+  const text=['$paper-figure　'+e.venue+' / '+id+' 조합을 적용해 줘.', '팔레트 '+o.palette+' · 서체 '+o.font+' · 크기 '+o.scale+' · 선 '+o.lines,
+    e.apply,note?'색의 역할　'+note:'', '원고의 크기와 서체 지침을 우선하고, 사진과 정량 척도는 유지해 줘.'].filter(Boolean).join('\n');
+  try{await navigator.clipboard.writeText(text);message('스킬 호출문을 복사했습니다.')}
+  catch{$('copyText').value=text;$('copyBox').showModal();$('copyText').select()}
+};
+$('closeCopy').onclick=()=>$('copyBox').close();
+addEventListener('hashchange',openHash);openHash();
+</script>
+</body>
+</html>

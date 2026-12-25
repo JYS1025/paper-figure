@@ -1,5 +1,7 @@
 # Local build work and dependency environments
 /.build/
+# Local research sources and rendered previews carry per-paper rights.
+/output/figure-atlas/
 node_modules/
 .venv/
 venv/

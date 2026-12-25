@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {Figure} from '../skills/paper-figure/scripts/figure.mjs';
-const root=process.cwd(), build=path.join(root,'.build/gallery-14-15');
+const root=process.cwd(), build=path.resolve(process.env.GALLERY_BUILD_DIR||path.join(root,'.build/gallery-14-15'));
 await fs.mkdir(build,{recursive:true});
 const books=JSON.parse(await fs.readFile('skills/paper-figure/assets/color-books.json','utf8')).books;
 const version=process.argv[2]||'v1';
@@ -97,9 +97,14 @@ async function save(f,b,nodes,edges,extra={}){
  f.path('hull-B',[[134,110],[173,90],[218,107],[237,139],[234,178],[208,195],[173,184],[143,168]],{fill:c.apricot.fill,color:'none',closed:true});
  f.path('hull-C',[[54,198],[99,185],[147,186],[173,211],[163,239],[101,246],[59,231]],{fill:c.teal.fill,color:'none',closed:true});
  const pos={1:[38,88],2:[91,88],3:[65,128],4:[169,125],5:[148,164],6:[211,166],7:[144,218],8:[79,218]};
- for(const [a,d] of task.undirectedEdges)f.path(`graph-edge-${a}-${d}`,[pos[a],pos[d]],{color:n.connector,width:1.5});
  for(const [j,letter] of letters.entries())for(const id of task.clusters[letter]){
   const [x,y]=pos[id];B(`node-${id}`,String(id),x-11,y-11,22,22,{geometry:'ellipse',fill:'#FFFFFF',stroke:hues[j].accent,strokeWidth:1.7,size:12.5});
+ }
+ const graphEdges=[];
+ for(const [a,d] of task.undirectedEdges){
+  const from=`node-${a}`,to=`node-${d}`;
+  f.connect(`graph-edge-${a}-${d}`,from,to,{directed:false,behind:true,color:n.connector,width:1.5});
+  graphEdges.push({from,to,directed:false});
  }
  L('cluster-A','A',58,58,25,21,{size:15,bold:true,color:c.blue.accent});
  L('cluster-B','B',195,100,25,21,{size:15,bold:true,color:c.apricot.accent});
@@ -111,20 +116,22 @@ async function save(f,b,nodes,edges,extra={}){
   L(`assignment-row-${row}`,String(row+1),278,sy+row*rh,20,rh,{size:12});
   for(let col=0;col<3;col++)B(`assignment-${row}-${col}`,String(task.assignmentMatrix[row][col]),sx+col*cw,sy+row*rh,cw,rh,{fill:task.assignmentMatrix[row][col]?hues[col].fill:'#FFFFFF',stroke:'#ADB3B9',strokeWidth:.6,bold:!!task.assignmentMatrix[row][col],size:12.5});
  }
- // Visible frame-free caption boxes act as process-edge anchors; all graph edges are undirected paths.
+ // The two process arrows have transparent ports. Graph edges attach directly to the circles.
  B('input-anchor',null,12,58,227,190,{fill:'none',stroke:'none'});
  B('pool-anchor',null,464,65.5,180,175,{fill:'none',stroke:'none'});
  f.connect('explain-assignments','input-anchor','assignment-field',{width:2.5,color:n.connector});
  f.connect('explain-pooling','assignment-field','pool-anchor',{width:2.5,color:n.connector});
  const pp={A:[496,101],B:[616,101],C:[556,211]};
- for(const [edge,count] of Object.entries(task.pooledEdgeLabels)){
-  const [a,d]=edge.split('-');f.path(`pooled-edge-${a}-${d}`,[pp[a],pp[d]],{color:n.connector,width:count===2?2.6:1.8});
- }
  L('pooled-count-AB','2',541,72,30,22,{size:15});
  L('pooled-count-AC','1',507,148,27,22,{size:15});
  L('pooled-count-BC','1',577,148,27,22,{size:15});
  for(const [j,letter] of letters.entries()){
   const [x,y]=pp[letter];B(`pooled-node-${letter}`,letter,x-22,y-22,44,44,{geometry:'ellipse',fill:hues[j].fill,stroke:hues[j].accent,strokeWidth:1.8,size:19,color:hues[j].accent});
+ }
+ for(const [edge,count] of Object.entries(task.pooledEdgeLabels)){
+  const [a,d]=edge.split('-'),from=`pooled-node-${a}`,to=`pooled-node-${d}`;
+  f.connect(`pooled-edge-${a}-${d}`,from,to,{directed:false,behind:true,color:n.connector,width:count===2?2.6:1.8});
+  graphEdges.push({from,to,directed:false});
  }
  f.path('lower-rule',[[16,282],[656,282]],{color:'#C5C9CE',width:.7});
  L('pooling-heading','Pool features and edges',16,297,220,20,{bold:true,align:'left'});
@@ -151,5 +158,5 @@ async function save(f,b,nodes,edges,extra={}){
   for(let col=0;col<3;col++)B(`pooled-adj-${row}-${col}`,String(task.pooledAdjacency[row][col]),ax+col*acw,ay+row*arh,acw,arh,{fill:row===col?hues[row].fill:'#FFFFFF',stroke:'#ADB3B9',strokeWidth:.7,size:12.5});
  }
  L('footer',task.requiredDisclosure,16,376,640,14,{size:10.7,color:n.secondary_text,align:'left'});
- await save(f,b,nodes,[['input-anchor','assignment-field'],['assignment-field','pool-anchor']],{math,graphPositions:pos,pooledPositions:pp});
+ await save(f,b,nodes,[['input-anchor','assignment-field'],['assignment-field','pool-anchor'],...graphEdges],{math,graphPositions:pos,pooledPositions:pp});
 }

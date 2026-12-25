@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="88.9mm" height="29.2806mm" viewBox="0 0 252 83" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+  <title id="title">Project three samples and average their embeddings</title>
+  <desc id="desc">Synthetic example. Project every row of a three by four input to two features, then average over the three rows.</desc>
+  <rect x="0" y="0" width="252" height="83" fill="#FFFFFF" stroke="none" stroke-width="0.65" id="paper" />
+  <defs>
+    <marker markerWidth="5" markerHeight="5" markerUnits="userSpaceOnUse" refX="5" refY="2.5" orient="auto" id="head">
+      <path d="M0 0L5 2.5L0 5Z" fill="#808285" data-paint="flow" />
+    </marker>
+  </defs>
+  <g id="encoder">
+    <rect x="52" y="4" width="154" height="75" fill="#F9FAFB" stroke="#808285" stroke-width="0.396" id="enclosure" data-pen="frame" />
+    <text x="129" y="17" fill="#142F40" font-size="9.5" text-anchor="middle" font-weight="bold">Set encoder</text>
+    <g id="projection">
+      <rect x="64" y="29.5" width="46" height="27" fill="#FFFFFF" stroke="#808285" stroke-width="0.396" data-pen="module" />
+      <text x="87" y="41" fill="#142F40" font-size="9" text-anchor="middle" font-weight="bold">Project</text>
+      <text x="87" y="51" fill="#455E6D" font-size="8" text-anchor="middle">each row</text>
+    </g>
+    <g id="embeddings">
+      <rect x="125" y="29.5" width="18" height="27" fill="#FFFFFF" stroke="none" stroke-width="0.65" />
+      <rect x="125" y="29.5" width="18" height="9" fill="#D9EFEB" stroke="none" stroke-width="0.65" id="embeddings-row-0" />
+      <rect x="125" y="38.5" width="18" height="9" fill="#DFECF9" stroke="none" stroke-width="0.65" id="embeddings-row-1" />
+      <rect x="125" y="47.5" width="18" height="9" fill="#FBE8D6" stroke="none" stroke-width="0.65" id="embeddings-row-2" />
+      <rect x="125" y="29.5" width="18" height="27" fill="none" stroke="#808285" stroke-width="0.396" data-pen="grid" />
+      <path d="M134 29.5L134 56.5" fill="none" stroke="#808285" stroke-width="0.396" stroke-linejoin="round" data-pen="grid" />
+      <path d="M125 38.5L143 38.5" fill="none" stroke="#808285" stroke-width="0.396" stroke-linejoin="round" data-pen="grid" />
+      <path d="M125 47.5L143 47.5" fill="none" stroke="#808285" stroke-width="0.396" stroke-linejoin="round" data-pen="grid" />
+      <text x="134" y="71" fill="#455E6D" font-size="8.5" text-anchor="middle">3 × 2</text>
+    </g>
+    <g id="pooling">
+      <rect x="158" y="29.5" width="37" height="27" fill="#FFFFFF" stroke="#808285" stroke-width="0.396" data-pen="module" />
+      <text x="176.5" y="41" fill="#142F40" font-size="9" text-anchor="middle" font-weight="bold">Mean</text>
+      <text x="176.5" y="51" fill="#455E6D" font-size="8" text-anchor="middle">of rows</text>
+    </g>
+  </g>
+  <g id="samples">
+    <rect x="5" y="29.5" width="36" height="27" fill="#FFFFFF" stroke="none" stroke-width="0.65" />
+    <rect x="5" y="29.5" width="36" height="9" fill="#D9EFEB" stroke="none" stroke-width="0.65" id="samples-row-0" />
+    <rect x="5" y="38.5" width="36" height="9" fill="#DFECF9" stroke="none" stroke-width="0.65" id="samples-row-1" />
+    <rect x="5" y="47.5" width="36" height="9" fill="#FBE8D6" stroke="none" stroke-width="0.65" id="samples-row-2" />
+    <rect x="5" y="29.5" width="36" height="27" fill="none" stroke="#808285" stroke-width="0.396" data-pen="grid" />
+    <path d="M14 29.5L14 56.5" fill="none" stroke="#808285" stroke-width="0.396" stroke-linejoin="round" data-pen="grid" />
+    <path d="M23 29.5L23 56.5" fill="none" stroke="#808285" stroke-width="0.396" stroke-linejoin="round" data-pen="grid" />
+    <path d="M32 29.5L32 56.5" fill="none" stroke="#808285" stroke-width="0.396" stroke-linejoin="round" data-pen="grid" />
+    <path d="M5 38.5L41 38.5" fill="none" stroke="#808285" stroke-width="0.396" stroke-linejoin="round" data-pen="grid" />
+    <path d="M5 47.5L41 47.5" fill="none" stroke="#808285" stroke-width="0.396" stroke-linejoin="round" data-pen="grid" />
+    <text x="23" y="17" fill="#142F40" font-size="9" text-anchor="middle" font-weight="bold">Input</text>
+    <text x="23" y="71" fill="#455E6D" font-size="8.5" text-anchor="middle">3 × 4</text>
+  </g>
+  <g id="result">
+    <rect x="221" y="38.5" width="18" height="9" fill="#FFFFFF" stroke="none" stroke-width="0.65" />
+    <rect x="221" y="38.5" width="18" height="9" fill="#EEE7F4" stroke="none" stroke-width="0.65" id="result-row-0" />
+    <rect x="221" y="38.5" width="18" height="9" fill="none" stroke="#808285" stroke-width="0.396" data-pen="grid" />
+    <path d="M230 38.5L230 47.5" fill="none" stroke="#808285" stroke-width="0.396" stroke-linejoin="round" data-pen="grid" />
+    <text x="230" y="17" fill="#142F40" font-size="9" text-anchor="middle" font-weight="bold">Output</text>
+    <text x="230" y="71" fill="#455E6D" font-size="8.5" text-anchor="middle">1 × 2</text>
+  </g>
+  <g id="signals">
+    <path d="M41 43L64 43" fill="none" stroke="#808285" stroke-width="0.792" stroke-linejoin="round" marker-end="url(#head)" data-from="samples" data-to="projection" data-from-side="right" data-to-side="left" id="samples-to-projection" data-pen="flow" />
+    <path d="M110 43L125 43" fill="none" stroke="#808285" stroke-width="0.792" stroke-linejoin="round" marker-end="url(#head)" data-from="projection" data-to="embeddings" data-from-side="right" data-to-side="left" id="projection-to-embeddings" data-pen="flow" />
+    <path d="M143 43L158 43" fill="none" stroke="#808285" stroke-width="0.792" stroke-linejoin="round" marker-end="url(#head)" data-from="embeddings" data-to="pooling" data-from-side="right" data-to-side="left" id="embeddings-to-pooling" data-pen="flow" />
+    <path d="M195 43L221 43" fill="none" stroke="#808285" stroke-width="0.792" stroke-linejoin="round" marker-end="url(#head)" data-from="pooling" data-to="result" data-from-side="right" data-to-side="left" id="pooling-to-result" data-pen="flow" />
+  </g>
+</svg>

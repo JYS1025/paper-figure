@@ -1,67 +1,72 @@
-# Review and preservation
+# Check and revise a saved figure
 
-## Confirm the required creation route
+## Inspect the file that the author will receive
 
-For a new figure or substantial composition redesign, inspect the [draft-stage evidence](image-first.md#completion-evidence): actual full-figure image-model draft and prompt, its review and transfer plan before PPTX authoring, and the draft-to-saved-render comparison. An asset-only image call, an old unrelated draft or a post-hoc image does not meet this requirement. Keep the full draft out of the delivered PPTX and verify final explanatory objects are native. Record an explicit user-selected exception accurately; do not silently mark a missing stage complete. Local edits to a saved PPTX follow the preservation path below.
+Run from the installed skill directory. Use a new output directory for each file and pass the actual manuscript width. Omit `--contract` if the job has no independent assertions.
 
-## Two independent review passes
-
-Content: compare required labels, nodes and directed relationships against the exported objects. Preserve training/inference scope, repeated-block meaning and parameter-sharing distinctions. Explicitly check what is absent as well as present. The contract is written from the brief, not inferred from the finished picture.
-
-Appearance: render the saved PPTX, inspect each figure enlarged, then at its declared publication width. Check text clipping, manual breaks, padding, hierarchy, association of labels, intersections, arrow direction, contrast and available fonts. Inspect the whole figure after local changes. Structural checks cannot settle these questions. Stop after a small bounded number of rounds (usually three), preserving a record of remaining issues rather than claiming success by exhaustion.
-
-For the draft-based creation route, compare that saved-file render with the selected full draft at equal width. Verify the useful composition, visual hierarchy and spacing survived native reconstruction; distinguish justified semantic corrections from accidental loss of visual quality. This comparison is required even when all structure checks pass.
-
-For icons, review their [abstraction level and role](visual-assets.md#choose-abstraction-by-role), not merely whether a picture was inserted. For formulas and indices, use [mathematical typography review](math-typography.md#review-the-saved-output), including the rendered PDF's actual font names and script sizes. A PPTX font declaration and a legible enlarged preview can both miss fallback glyphs or scripts that are too small at publication width.
-
-For labeled review, check whether decision symbols and state encodings can be interpreted from the figure plus its intended adjacent caption. Standalone figures need their own essential definitions; do not duplicate a complete caption as a glossary. If a fill changes after an observation, verify that it denotes the stated classification/status rather than an unintended physical transformation. Review all essential statuses at the actual intended width and in grayscale, especially pale unmeasured/pending marks beside empty or negative marks. Record a failed contrast check as a local finishing issue when the underlying flow remains clear.
-
-Use [relationship planning and review](relationship-review.md) for endpoint, set-scope, identity, expansion and matrix-axis checks. Run `scripts/flow_audit.py` on the saved file to locate suspicious anchors or unsupported geometry, then resolve its flags in the render. Valid object IDs can still connect to a transparent caption box far from the depicted data. The audit is read-only and its warnings are not automatic aesthetic failures.
-
-Artifact Tool reimport, LibreOffice and PowerPoint are different renderers. If their output disagrees, inspect PowerPoint when available and record which renderer produced the preview. Do not call an Artifact Tool PNG a PowerPoint screenshot. Use only the bundled LibreOffice supplied by this environment. Pixel dimensions and physical preview dimensions must both be clear; browser print at 100% is more reliable for physical sizing than screen pixels alone.
-
-## Inspect
-
-```
-python scripts/pptx.py inspect latest.pptx --contract contract.json --output inspect.json
-python scripts/pptx.py validate latest.pptx --output xsd.json
+```sh
+python3 scripts/render.py paper.svg qa/svg --pub-width-mm 89 --contract paper.contract.json
+python3 scripts/render.py paper.pptx qa/pptx --pub-width-mm 89 --contract paper.contract.json
 ```
 
-For XML coverage, renderer limits and recovery of previously generated files, read [PPTX compatibility](pptx-compatibility.md). The validator reports unsupported XML explicitly; do not remove human-authored extensions to make it pass.
+The renderer checks the saved artifact and records its hash. `slide-1.png` is a detail proof. `publication-1.png` and `grayscale-1.png` use 96 pixels per inch at the requested width. A screen at unknown zoom does not establish physical size. Print or check a calibrated PDF if size is critical. `render.json` summarizes findings and `inspect.json` has the object inventory. Scale is chosen from the CLI, then the contract, then the physical document width. `--dpi` changes the detail proof.
 
-Slide numbers are one-based **presentation order**, as displayed in PowerPoint, not the numbers in ZIP part filenames. Inspection and connector audits report both `slide` and the resolved `part`; contracts and generation manifests use that same displayed order. Reinspect after reordering or replacing slides.
+- **SVG.** Check IDs, local references, actual text, groups, images, explicit edge metadata and simple font-size attributes. The inspector supports static, self-contained drawings and rejects active content, remote links, document types and unsupported CSS references before rendering. When helper links have side metadata, the inspector compares saved polyline ends with rectangular and elliptical ports under simple transforms. Inspect other custom routes, transforms, style rules, marker shapes, occlusions and clipped glyphs directly. If a trusted editor uses additional features, keep the master intact and verify it through that editor.
+- **PPTX.** Check the inventory, [offline OOXML validation](pptx-compatibility.md), native connector geometry and a saved-file PDF render. Read `flow.json` for endpoint offsets and unresolved or transparent endpoints. Inspect `printed-text.json` for PDF fonts, measured point sizes, unusual glyph overlap and missing characters. Extraction can misread ligatures or equation order. `printedPtRange` in the XML report estimates script sizes. Actual PDF sizes can differ. The PDF check flags a glyph below the smallest allowed size on a page, allowing 0.05 pt rounding. On mixed pages, use the [math region audit](math-typography.md) for separate script and body thresholds. The PDF is a QA derivative in slide dimensions. Set placement width in the paper.
+- **Limited host.** Run `python3 scripts/svg.py paper.svg` or `python3 scripts/pptx.py inspect paper.pptx` plus `python3 scripts/pptx.py validate paper.pptx` and `python3 scripts/flow_audit.py paper.pptx`. Inspect with another available renderer that reads the saved file. Report missing checks. A source preview alone does not certify export fidelity.
 
-Reports must use a new path. `inspect/validate --output` and `patch/normalize --receipt` refuse existing files, links and collisions with inputs or the revised PPTX. Receipt availability is checked before patching; a failed patch removes its newly reserved receipt. Omit the report option to print JSON to standard output.
+Look first at the print-width render without consulting the source. Describe the process and compare against the caption. Verify arrow direction, branch scope, item identity, spatial scale, units, numbers, exceptions, legends, cropped images and the smallest script. Zoom in on dense junctions, aligned labels, baselines and clipped tips. Check grayscale. For dual exports compare the same landmarks and labels side by side at equal width. Fix important errors and inspect the new file. Only claim desktop editability was tested when the file was actually opened and edited there.
 
-Contracts have `slides:[{nodes:{name:exactText},edges:[[from,to]],groups:[name],images:[name]}]`. Newlines in labels (including `<a:br/>` soft breaks) are significant. `exactEdges` and `nativeOnly` default to true; `exactImages` defaults to false when `images` is supplied. A contract checks only what it specifies; the author must add all scientifically essential content. Counts of native shapes alone do not prove their correctness.
+## Optional assertions
 
-For mixed image/native figures, follow the explicit asset inventory in [visual assets](visual-assets.md). `nativeOnly:false` permits necessary picture objects; it does not establish that the rest of the diagram is editable. Verify that the named inserted assets are present, match their saved media and are individually replaceable, while required labels, semantic marks and connections remain native. Generated icons and illustrations are valid assets, not limited to photographs.
-
-## Local patch of the latest file
-
-Save and close the user's current file or confirm it is not changing during the operation. Inspect **that file**, not an old manifest. A plan contains:
+Derive expected facts independently from the brief, input file or equations. Copying the generator's final object list into the assertions cannot detect omissions. A small example follows.
 
 ```json
 {
-  "sourceSha256":"<from latest inspection>",
+  "publicationWidthMm": 89,
+  "minBodyPt": 7.5,
+  "minScriptPt": 5.5,
+  "slides": [{
+    "nodes": {"a":"Input", "b":"Output"},
+    "edges": [["a","b"], {"from":"p","to":"q","directed":false,"dashed":true}],
+    "groups": ["values"],
+    "members": {"values":["p","q"]},
+    "fills": {"selected":"#006F68"},
+    "nativeOnly": false,
+    "images": ["specimen"],
+    "exactImages": true
+  }]
+}
+```
+
+Use one `slides` entry for an SVG or one per displayed slide in PowerPoint. `nodes` checks exact text by name including newlines. `groups` checks existence. `members` checks exact immediate membership, irrespective of order. `fills` checks explicit paint, not rendered appearance. Edge pairs are directed. Objects can specify `name`, `directed` and `dashed`. Multiple links between the same endpoints are counted separately. `exactEdges` and `nativeOnly` default to true. Set `exactEdges:false` for a subset. `exactImages` defaults to false. Use [the asset inventory](visual-assets.md) for mixed media. An unannotated SVG path is not an asserted edge. Native flags cannot identify every drawing flattened into outlines. Thresholds are review cues chosen for the destination.
+
+## Preserve manual work
+
+Read the latest saved master and change only the requested objects. Preserve unrelated content, filenames, crop choices and object naming. Write a new file. Reinspect and compare the changed and unchanged regions. Revise expected values only for intended content changes. For SVG, edit the actual named text or geometry, update related paths and check references. Keep existing IDs, viewBox, transforms, fonts and style inheritance unless they need to change.
+
+### Local PowerPoint patch
+
+```sh
+python3 scripts/pptx.py inspect latest.pptx --output latest.json
+python3 scripts/pptx.py patch latest.pptx revised.pptx --plan edit.json --receipt receipt.json
+```
+
+A plan targets current, one-based display order, resolved ZIP part, object ID, name, fingerprint and file hash. Use new paths for reports, plans and receipts. Reinspect after saving or reordering slides.
+
+```json
+{
+  "sourceSha256":"<sha256 from latest.json>",
   "operations":[{
-    "slide":1,"part":"<part from latest inspection>","id":"<current ID>","name":"encoder",
+    "slide":1,"part":"ppt/slides/slide1.xml","id":"<current ID>","name":"encoder",
     "fingerprint":"<current object fingerprint>",
     "action":"replace_text","old":"Encoder","new":"Temporal encoder"
   }]
 }
 ```
 
-```
-python scripts/pptx.py patch latest.pptx revised.pptx --plan edit.json --receipt receipt.json
-```
+- `replace_text` changes one unambiguous substring within one run. It preserves that run's formatting. Splitting a word across styles can require the native editor.
+- `move` takes `dx` and `dy` in CSS px. It supports unrotated top-level shapes and unconnected groups. Supported straight native links to rectangles, round rectangles and ellipses follow their attachment sites. Check for unrelated freeforms that visually touch the object. A legacy center-to-center graph line is not a connector. Routed, transformed or grouped connected endpoints require native rerouting.
+- `style_connector` takes `widthPx` in (0, 12], `arrowWidth` and `arrowLength` in `sm`, `med` or `lg` for a directional connector.
 
-The optional `part` field verifies that the numbered slide still maps to the inspected ZIP part. The receipt records both. The source hash prevents a stale edit; the current ID/name/fingerprint prevents an ambiguous target. Numeric IDs and names are not identities across arbitrary edits. If two objects have the same name after duplication, use the latest ID and visual context; never choose the first match. A failed precondition requires a fresh inspection, not disabling the check.
-
-Supported text edits replace a unique substring in one text run, retaining that run's formatting. Cross-run replacement is rejected rather than flattening rich text. `move` uses CSS-pixel `dx`/`dy` for a top-level unrotated, unflipped shape or unconnected group. Attached straight connectors are recomputed only when both endpoints are top-level, unrotated, unflipped rectangles/rounded rectangles with supported connection sites. A rotated or flipped peer, grouped endpoint, transformed connector, custom route or connected-group move is rejected before saving; use native PowerPoint for those edits. The patcher refuses to overwrite its source or an existing output.
-
-`style_connector` changes only a native connector's stroke width, existing destination arrow size, cap and join. Supply `widthPx` (positive and at most 12), `arrowWidth` and `arrowLength` (`sm`, `med`, `lg`) in addition to the usual source/target preconditions. It retains direction, endpoints, geometry, color and dash. It refuses non-connectors and absent/non-directional destination arrows. Inspect and render the saved result; it does not repair routing or overlapping content.
-
-All untouched ZIP-entry payloads remain byte-identical. Within an edited slide, review the changed XML objects and compare the preview; XML serialization may change prefixes, but unrelated subtree content must stay equivalent. Media, unknown package parts, comments and styles are preserved when they were not targeted. No import/export model round trip is used for these edits. Do not run the original generator after a person has changed the file.
-
-Reinspect the patched file, render it, compare changed and unchanged regions, and open it in PowerPoint where possible. For an intentional content change update the relevant contract with the user's new requirement. A patch receipt is evidence of change scope, not a proof of visual quality.
+The patch preserves untouched ZIP-entry payloads. Do not regenerate an existing user deck from stale code or round-trip it through a lossy importer. If a change exceeds the patcher's scope, use a capable native editor or describe the exact remaining manual step.

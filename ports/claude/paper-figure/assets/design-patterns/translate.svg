@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="88.9mm" height="46.9194mm" viewBox="0 0 252 133" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+  <title id="title">From event times to counts</title>
+  <desc id="desc">Synthetic example. Half-open two millisecond bins contain 1, 1, 3 and 1 events. C is one of three in the third bin.</desc>
+  <rect x="0" y="0" width="252" height="133" fill="#FFFFFF" stroke="none" stroke-width="0.65" id="paper" />
+  <rect x="148" y="4" width="48" height="104" fill="#FDF4EB" stroke="none" stroke-width="0.65" id="selected-interval" />
+  <path d="M52 4L52 111" fill="none" stroke="#CCD8DD" stroke-width="0.7" stroke-linejoin="round" />
+  <text x="52" y="122" fill="#142F40" font-size="8.5" text-anchor="middle">0</text>
+  <path d="M100 4L100 111" fill="none" stroke="#CCD8DD" stroke-width="0.7" stroke-linejoin="round" />
+  <text x="100" y="122" fill="#142F40" font-size="8.5" text-anchor="middle">2</text>
+  <path d="M148 4L148 111" fill="none" stroke="#CCD8DD" stroke-width="0.7" stroke-linejoin="round" />
+  <text x="148" y="122" fill="#142F40" font-size="8.5" text-anchor="middle">4</text>
+  <path d="M196 4L196 111" fill="none" stroke="#CCD8DD" stroke-width="0.7" stroke-linejoin="round" />
+  <text x="196" y="122" fill="#142F40" font-size="8.5" text-anchor="middle">6</text>
+  <path d="M244 4L244 111" fill="none" stroke="#CCD8DD" stroke-width="0.7" stroke-linejoin="round" />
+  <text x="244" y="122" fill="#142F40" font-size="8.5" text-anchor="middle">8</text>
+  <g id="spikes">
+    <text x="4" y="29" fill="#142F40" font-size="9" text-anchor="start" font-weight="bold">Events</text>
+    <path d="M52 37L244 37" fill="none" stroke="#8097A4" stroke-width="0.7" stroke-linejoin="round" />
+    <path d="M66.4 20L66.4 37" fill="none" stroke="#255F97" stroke-width="1.7" stroke-linejoin="round" id="A-spike" />
+    <text x="66.4" y="15" fill="#255F97" font-size="8.5" text-anchor="middle" font-weight="bold">A</text>
+    <path d="M112 20L112 37" fill="none" stroke="#255F97" stroke-width="1.7" stroke-linejoin="round" id="B-spike" />
+    <text x="112" y="15" fill="#255F97" font-size="8.5" text-anchor="middle" font-weight="bold">B</text>
+    <path d="M152.8 20L152.8 37" fill="none" stroke="#AB4916" stroke-width="3.2" stroke-linejoin="round" id="C-spike" />
+    <text x="152.8" y="15" fill="#AB4916" font-size="8.5" text-anchor="middle" font-weight="bold">C</text>
+    <path d="M169.6 20L169.6 37" fill="none" stroke="#255F97" stroke-width="1.7" stroke-linejoin="round" id="D-spike" />
+    <text x="169.6" y="15" fill="#255F97" font-size="8.5" text-anchor="middle" font-weight="bold">D</text>
+    <path d="M187.6 20L187.6 37" fill="none" stroke="#255F97" stroke-width="1.7" stroke-linejoin="round" id="E-spike" />
+    <text x="187.6" y="15" fill="#255F97" font-size="8.5" text-anchor="middle" font-weight="bold">E</text>
+    <path d="M224.8 20L224.8 37" fill="none" stroke="#255F97" stroke-width="1.7" stroke-linejoin="round" id="F-spike" />
+    <text x="224.8" y="15" fill="#255F97" font-size="8.5" text-anchor="middle" font-weight="bold">F</text>
+  </g>
+  <g id="binned">
+    <text x="4" y="83" fill="#142F40" font-size="9" text-anchor="start" font-weight="bold">Count</text>
+    <g id="bin-0-2">
+      <rect x="55" y="91" width="42" height="17" fill="#255F97" stroke="#FFFFFF" stroke-width="0.8" id="A-unit" />
+      <text x="76" y="102.5" fill="#FFFFFF" font-size="8.5" text-anchor="middle" font-weight="bold">A</text>
+      <text x="76" y="87" fill="#142F40" font-size="9" text-anchor="middle" font-weight="bold">1</text>
+    </g>
+    <g id="bin-2-4">
+      <rect x="103" y="91" width="42" height="17" fill="#255F97" stroke="#FFFFFF" stroke-width="0.8" id="B-unit" />
+      <text x="124" y="102.5" fill="#FFFFFF" font-size="8.5" text-anchor="middle" font-weight="bold">B</text>
+      <text x="124" y="87" fill="#142F40" font-size="9" text-anchor="middle" font-weight="bold">1</text>
+    </g>
+    <g id="bin-4-6">
+      <rect x="151" y="91" width="42" height="17" fill="#AB4916" stroke="#FFFFFF" stroke-width="0.8" id="C-unit" />
+      <text x="172" y="102.5" fill="#FFFFFF" font-size="8.5" text-anchor="middle" font-weight="bold">C</text>
+      <rect x="151" y="74" width="42" height="17" fill="#255F97" stroke="#FFFFFF" stroke-width="0.8" id="D-unit" />
+      <text x="172" y="85.5" fill="#FFFFFF" font-size="8.5" text-anchor="middle" font-weight="bold">D</text>
+      <rect x="151" y="57" width="42" height="17" fill="#255F97" stroke="#FFFFFF" stroke-width="0.8" id="E-unit" />
+      <text x="172" y="68.5" fill="#FFFFFF" font-size="8.5" text-anchor="middle" font-weight="bold">E</text>
+      <text x="172" y="53" fill="#142F40" font-size="9" text-anchor="middle" font-weight="bold">3</text>
+    </g>
+    <g id="bin-6-8">
+      <rect x="199" y="91" width="42" height="17" fill="#255F97" stroke="#FFFFFF" stroke-width="0.8" id="F-unit" />
+      <text x="220" y="102.5" fill="#FFFFFF" font-size="8.5" text-anchor="middle" font-weight="bold">F</text>
+      <text x="220" y="87" fill="#142F40" font-size="9" text-anchor="middle" font-weight="bold">1</text>
+    </g>
+    <path d="M52 108L244 108" fill="none" stroke="#142F40" stroke-width="0.7" stroke-linejoin="round" />
+  </g>
+  <text x="4" y="122" fill="#142F40" font-size="8.5" text-anchor="start">t (ms)</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88.9mm" height="38.1mm" viewBox="0 0 252 108" font-family="Helvetica Neue, Arial, Helvetica, Liberation Sans, sans-serif" role="img" aria-label="Records ordered by decreasing score">
+<title>Ranking four synthetic scores, preserving IDs</title>
+<rect width="252" height="108" fill="#FFFFFF"/>
+<text id="a" x="7" y="12.72" text-anchor="middle" fill="#242424" font-size="8" font-weight="700">a</text>
+<text id="b" x="175" y="12.72" text-anchor="middle" fill="#242424" font-size="8" font-weight="700">b</text>
+<text id="set" x="49" y="12.38" text-anchor="middle" fill="#242424" font-size="7" font-weight="700">Input</text>
+<text id="rank" x="218" y="12.38" text-anchor="middle" fill="#242424" font-size="7" font-weight="700">Ranked</text>
+<path id="left" d="M2 20L82 20" stroke="#82B366" stroke-width="0.449" fill="none"/>
+<path id="right" d="M170 20L250 20" stroke="#82B366" stroke-width="0.449" fill="none"/>
+<path id="link-A" d="M80 34L172 76" stroke="#4D4D4D" stroke-width="0.449" fill="none"/>
+<rect id="before-A" x="4" y="26" width="76" height="16" fill="#E1EDF6" stroke="#437EA5" stroke-width="0.449"/>
+<text id="before-A-id" x="19" y="36.38" text-anchor="middle" fill="#242424" font-size="7" font-weight="700">A</text>
+<text id="before-A-value" x="57" y="36.38" text-anchor="middle" fill="#242424" font-size="7" font-weight="400">2</text>
+<rect id="after-A" x="172" y="68" width="76" height="16" fill="#E1EDF6" stroke="#437EA5" stroke-width="0.449"/>
+<text id="after-A-id" x="187" y="78.38" text-anchor="middle" fill="#242424" font-size="7" font-weight="700">A</text>
+<text id="after-A-value" x="225" y="78.38" text-anchor="middle" fill="#242424" font-size="7" font-weight="400">2</text>
+<path id="link-B" d="M80 55L172 34" stroke="#4D4D4D" stroke-width="0.449" fill="none"/>
+<rect id="before-B" x="4" y="47" width="76" height="16" fill="#FAE6D8" stroke="#A56A40" stroke-width="0.449"/>
+<text id="before-B-id" x="19" y="57.38" text-anchor="middle" fill="#242424" font-size="7" font-weight="700">B</text>
+<text id="before-B-value" x="57" y="57.38" text-anchor="middle" fill="#242424" font-size="7" font-weight="400">5</text>
+<rect id="after-B" x="172" y="26" width="76" height="16" fill="#FAE6D8" stroke="#A56A40" stroke-width="0.449"/>
+<text id="after-B-id" x="187" y="36.38" text-anchor="middle" fill="#242424" font-size="7" font-weight="700">B</text>
+<text id="after-B-value" x="225" y="36.38" text-anchor="middle" fill="#242424" font-size="7" font-weight="400">5</text>
+<path id="link-C" d="M80 76L172 97" stroke="#4D4D4D" stroke-width="0.449" fill="none"/>
+<rect id="before-C" x="4" y="68" width="76" height="16" fill="#EEF0F2" stroke="#747A82" stroke-width="0.449"/>
+<text id="before-C-id" x="19" y="78.38" text-anchor="middle" fill="#242424" font-size="7" font-weight="700">C</text>
+<text id="before-C-value" x="57" y="78.38" text-anchor="middle" fill="#242424" font-size="7" font-weight="400">1</text>
+<rect id="after-C" x="172" y="89" width="76" height="16" fill="#EEF0F2" stroke="#747A82" stroke-width="0.449"/>
+<text id="after-C-id" x="187" y="99.38" text-anchor="middle" fill="#242424" font-size="7" font-weight="700">C</text>
+<text id="after-C-value" x="225" y="99.38" text-anchor="middle" fill="#242424" font-size="7" font-weight="400">1</text>
+<path id="link-D" d="M80 97L172 55" stroke="#4D4D4D" stroke-width="0.449" fill="none"/>
+<rect id="before-D" x="4" y="89" width="76" height="16" fill="#EEF0F2" stroke="#747A82" stroke-width="0.449"/>
+<text id="before-D-id" x="19" y="99.38" text-anchor="middle" fill="#242424" font-size="7" font-weight="700">D</text>
+<text id="before-D-value" x="57" y="99.38" text-anchor="middle" fill="#242424" font-size="7" font-weight="400">4</text>
+<rect id="after-D" x="172" y="47" width="76" height="16" fill="#EEF0F2" stroke="#747A82" stroke-width="0.449"/>
+<text id="after-D-id" x="187" y="57.38" text-anchor="middle" fill="#242424" font-size="7" font-weight="700">D</text>
+<text id="after-D-value" x="225" y="57.38" text-anchor="middle" fill="#242424" font-size="7" font-weight="400">4</text>
+</svg>

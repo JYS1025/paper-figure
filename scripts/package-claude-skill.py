@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Package Codex/Claude skills and Antigravity plugins without caches/deps."""
-import hashlib,json,shutil,zipfile,argparse
+import hashlib,json,shutil,zipfile,argparse,tempfile
 from datetime import date
 from pathlib import Path
 from skill_package import skill_files,validate_references
@@ -31,13 +31,25 @@ if is_plugin:
         extra_candidates.append(logo_path)
     plugin_extras=[p for p in extra_candidates if p.is_file()]
 package_files=plugin_extras+files
-with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED) as archive:
-    for p in package_files:archive.write(p,Path('paper-figure')/p.relative_to(package_root))
-with zipfile.ZipFile(output) as archive:
-    assert archive.testzip() is None
-    assert len(archive.namelist())==len(package_files)==len(set(archive.namelist()))
-    assert str(Path('paper-figure')/SKILL.relative_to(package_root)/'SKILL.md') in archive.namelist()
-    for p in package_files:assert archive.read(str(Path('paper-figure')/p.relative_to(package_root)))==p.read_bytes()
+# Produce the same archive bytes from identical content, independent of checkout timestamps.
+with tempfile.TemporaryDirectory(dir=output.parent,prefix='.pack-') as td:
+    staged=Path(td)/output.name
+    with zipfile.ZipFile(staged,'w',compression=zipfile.ZIP_DEFLATED) as archive:
+        for p in package_files:
+            member=(Path('paper-figure')/p.relative_to(package_root)).as_posix()
+            info=zipfile.ZipInfo(member)
+            info.create_system=3
+            info.external_attr=0o100644 << 16
+            archive.writestr(info,p.read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
+    with zipfile.ZipFile(staged) as archive:
+        if archive.testzip() is not None or len(set(archive.namelist()))!=len(package_files):
+            raise ValueError('Damaged archive or duplicate entries')
+        if (Path('paper-figure')/SKILL.relative_to(package_root)/'SKILL.md').as_posix() not in archive.namelist():
+            raise ValueError('Missing skill entry point')
+        for p in package_files:
+            if archive.read((Path('paper-figure')/p.relative_to(package_root)).as_posix())!=p.read_bytes():
+                raise ValueError(f'Package content differs from {p}')
+    staged.replace(output)
 if edition!='codex':shutil.copy2(ROOT/f'ports/{edition}/INSTALL.txt',ROOT/f'output/paper-figure-{edition}-install.txt')
 manifest={'source':'skills/paper-figure','port':str(SKILL.relative_to(ROOT)),'date':date.today().isoformat(),'canonicalFileHashes':{str(p.relative_to(ROOT/'skills/paper-figure')):digest(p) for p in skill_files(ROOT/'skills/paper-figure')},'portFileHashes':{str(p.relative_to(SKILL)):digest(p) for p in files},'packageFileHashes':{str(p.relative_to(package_root)):digest(p) for p in package_files},'zip':str(output.relative_to(ROOT)),'zipSha256':digest(output),'zipBytes':output.stat().st_size,'zipFiles':len(package_files),'validatedLocalLinks':references['markdownLinks'],'validatedScriptGuideReferences':references['scriptGuideReferences']}
 manifest_path=ROOT/('docs/validation/codex-package.json' if edition=='codex' else f'ports/{edition}/port-manifest.json')

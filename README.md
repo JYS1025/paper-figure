@@ -1,10 +1,165 @@
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/paper-figure-dark.svg">
+    <img src="docs/images/readme/paper-figure.svg" width="100%" alt="Paper Figure">
+  </picture>
+</h1>
+
 <p align="center">
-  <img src="docs/images/readme/hero.png" alt="Paper Figure — Draft visually. Keep it editable. A terminal-inspired brand illustration for the research-figure skills." width="100%"/>
+  <strong>English</strong> · <a href="README.ko.md">한국어</a> &nbsp; | &nbsp;
+  <a href="#quick-start">Quick start</a> · <a href="#examples">Examples</a> · <a href="#venue-and-project-styles">Styles</a> · <a href="output/style-showcase/samples.pdf">Print PDF</a>
 </p>
 
-<h1 align="center">Research figures, built for the next revision.</h1>
+**Paper Figure** helps Codex, Claude Code and Antigravity turn manuscripts, equations and data into **editable SVG and PowerPoint figures**. Specify the print width and the agent draws the figure in code, then checks the saved file at that size.
 
-<p align="center">From an image-model draft to editable PowerPoint.<br/>Compose, reconstruct and review research figures with Codex, Claude and Antigravity (CLI, App &amp; IDE).</p>
+Version 2 includes [16 design patterns](skills/paper-figure/references/design-patterns.md) drawn from **138 figures across 18 conferences and journals**. Save the colors, type and line weights once and reuse them across the paper.
+
+## Quick start
+
+The ZIPs below match this revision. The remote install commands in the guide follow `main`. Back up local edits before extracting `paper-figure/` to your project.
+
+| Agent | Package | Location in your manuscript project |
+|---|---|---|
+| Codex (GPT) | [Skill ZIP](output/paper-figure-skill.zip) | `.agents/skills/paper-figure/` |
+| Claude Code | [Skill ZIP](output/paper-figure-claude-skill.zip) | `.claude/skills/paper-figure/` |
+| Antigravity (Gemini) | [Plugin ZIP](output/paper-figure-antigravity-plugin.zip) | App or IDE · `.agents/plugins/paper-figure/` |
+
+For Antigravity CLI, run `agy plugin install /path/to/paper-figure` on the extracted folder containing `plugin.json`. This repository already links the Codex and Claude Code skills for local development. In Antigravity, check that the loaded skill comes from the plugin, since `.agents/skills/paper-figure` here points to Codex.
+
+[Installation, runtime and updates](docs/installation.md) · [Try an SVG from this checkout](#reproduce-a-figure) · [Package checks](#validation-and-current-scope)
+
+### Ask for a figure
+
+> Use paper-figure to draw the camera model in my manuscript at 177.8 mm. Start with CVPR preset `vggt-f2`. Keep each camera's number and color consistent from input to projection. Save the style as `@cameras`. Give me editable SVG and PowerPoint files and check both in grayscale.
+
+For a revision, attach your latest edited master and specify what may change. Ask for a review to get findings without modifying the file.
+
+## Examples
+
+These three synthetic examples use published figures as design references. The diagrams, calculations and simulated data were created for this project. Each SVG and PPTX contains editable vector objects and text throughout.
+
+**[Three-page PDF](output/style-showcase/samples.pdf)** · [Gallery ZIP with source and data](output/style-showcase.zip) · [Saved-file checks](output/style-showcase/checks.json)
+
+Unzip the gallery and open [`index.html`](output/style-showcase/index.html) to switch between color and grayscale or preview the figures at publication width. Print the PDF at 100% for a physical size check.
+
+### CVPR · Locating a beacon from three views
+
+![Three orthographic views of a lighthouse, corresponding feature and score maps, and projection rays meeting at the beacon.](output/style-showcase/triangulation.png)
+
+Follow the green camera from the second row to the lower projection plane. Two views determine the beacon's coordinates. The third checks the result. The feature and score maps are schematic.
+
+[SVG](output/style-showcase/triangulation.svg) · [PPTX](output/style-showcase/triangulation.pptx) · [VGGT Fig. 2 style](output/style-showcase/triangulation.style.json) · [Camera coordinates](output/style-showcase/triangulation.data.json) · [Code](output/style-showcase/source/triangulation.mjs)
+
+### NeurIPS · One gradient step in a rank-one adapter
+
+![Frozen blue identity matrix and two trainable lilac factors, their rank-one update and four outputs before and after the step.](output/style-showcase/adapter.png)
+
+Blue marks the frozen matrix and lilac marks the trainable factors. With a learning rate of 0.5, every output moves halfway to its target. The loss falls from 5 to 1.25.
+
+[SVG](output/style-showcase/adapter.svg) · [PPTX](output/style-showcase/adapter.pptx) · [Flamingo Fig. 3 style](output/style-showcase/adapter.style.json) · [Matrices and gradients](output/style-showcase/adapter.data.json) · [Code](output/style-showcase/source/adapter.mjs)
+
+### Nature · Forecast errors on curved tracks
+
+![One simulated track, the median and interquartile range over time and paired 24-hour errors for 16 tracks.](output/style-showcase/tracks.png)
+
+The highlighted pair in **c** identifies the track in **a**. The turn model has a smaller 24-hour error on 14 of 16 tracks. The two exceptions remain visible beside the aggregate trend.
+
+[SVG](output/style-showcase/tracks.svg) · [PPTX](output/style-showcase/tracks.pptx) · [Aurora Fig. 4 style](output/style-showcase/tracks.style.json) · [Trajectories and errors](output/style-showcase/tracks.data.json) · [Code](output/style-showcase/source/tracks.mjs)
+
+<details>
+<summary>More examples · graphs, token selection, signals and missing data</summary>
+
+| Example | What to follow | Editable files and source |
+|---|---|---|
+| Graph pooling | 11 undirected edges contribute 22 adjacency entries. Links attach to nodes in PowerPoint. | [SVG](output/paper-examples/coarsening.svg) · [PPTX](output/paper-examples/coarsening.pptx) · [Input](skills/paper-figure/examples/coarsening.json) · [Code](skills/paper-figure/examples/coarsening.mjs) |
+| Token selection | Tokens 2, 4 and 5 reach the encoder. The auxiliary path runs only during training. | [SVG](output/paper-examples/token-encoding.svg) · [PPTX](output/paper-examples/token-encoding.pptx) · [Checks](skills/paper-figure/examples/token-encoding.json) · [Code](skills/paper-figure/examples/token-encoding.mjs) |
+| Frequency sweep | The spectrum peaks at 18 Hz at 0.50 s in an 89 mm figure. | [SVG](output/paper-examples/chirp.svg) · [Code](skills/paper-figure/examples/chirp.mjs) |
+| Spatial neighborhoods | Compare fixed radius with fixed count on the same 26 points. | [SVG](output/design-examples/neighborhoods.svg) · [PPTX](output/design-examples/neighborhoods.pptx) · [Code](skills/paper-figure/examples/neighborhoods.mjs) |
+| Tracking ablation | A missing error measurement leaves the latency visible. | [SVG](output/design-examples/tracking-ablation.svg) · [Code and data](skills/paper-figure/examples/tracking) |
+
+[Original checks](output/paper-examples/checks.json) · [Design example checks](output/design-examples/checks.json) · Earlier image-draft workflows for [masked reconstruction](output/gallery-masked-reconstruction-14) and [graph pooling](output/gallery-graph-pooling-15)
+
+</details>
+
+## Venue and project styles
+
+Download the [offline style catalog](skills/paper-figure/assets/style-books.html) and open it in your browser. The catalog has a Korean interface. You can also [look up a venue and preset by ID](skills/paper-figure/references/style-books.md#venue-lookup) in English.
+
+![Two presets rank the same four records. B moves from the second row to first place and keeps its score of five.](docs/images/readme/style-comparison.svg)
+
+The two previews use identical records. `vggt-f2` pairs serif type with links twice as thick as the frame. `flamingo-f3` pairs monospaced type with a heavier frame. In both, you can follow **B** from the second row to first place.
+
+1. **Choose the comparison.** Search by venue, paper or the relationship to show. The [study](docs/atlas-design-study.md) covers 75 papers, with close readings of 35 figures. Eight venues have a single paper each. Follow the current submission instructions for required dimensions and fonts.
+2. **Set the visual roles.** Combine **28 palettes** (16 authored and 12 based on sampled vector fills), **11 font stacks**, three type scales and three line treatments. Keep the data colors and units intact. Font files are separate.
+3. **Reuse the result.** Browser favorites stay in that browser. Export JSON or copy the prompt to your agent. A project style such as `@cameras` lives in `figure-styles/cameras.json` relative to your working directory.
+
+To create the left preview, run these commands from the repository root with Node.js. Choose a fresh name if `@cameras` already exists.
+
+```sh
+node skills/paper-figure/scripts/styles.mjs list CVPR --rule identity
+node skills/paper-figure/scripts/styles.mjs save vggt-f2 @cameras \
+  --note "Camera 1 = apricot, 2 = leaf, 3 = sky"
+node skills/paper-figure/scripts/styles.mjs preview @cameras cameras.svg
+```
+
+> Use `@cameras` for the appendix. Keep the existing camera IDs, photographs and axis limits.
+
+[Style data](skills/paper-figure/assets/style-books.json) · [Save and apply](skills/paper-figure/references/style-books.md#save-and-apply) · [Compare type and color offline](skills/paper-figure/assets/type-color/index.html) · [Study a new reference](skills/paper-figure/references/learn-from-figures.md)
+
+<details>
+<summary>Preview the 16 authored palettes</summary>
+
+![Sixteen palettes with fill, stroke and accent levels.](skills/paper-figure/assets/color-books-index.svg)
+
+[Selection guide](skills/paper-figure/references/color-books.md) · [Palette data](skills/paper-figure/assets/color-books.json) · [Individual cards](skills/paper-figure/assets/color-books) · [Typography guide](skills/paper-figure/references/type-and-color.md)
+
+</details>
+
+## Reproduce a figure
+
+Run this command from the root of the full repository with a fresh output directory. The lighthouse example uses only Node.js to generate SVG.
+
+```sh
+node output/style-showcase/source/triangulation.mjs figure-demo svg
+```
+
+The directory contains the SVG, camera data, style JSON and checks for the expected labels, groups and fills. To generate both formats, change `svg` to `both` and use another output directory. Codex uses its host's Artifact Tool and Presentations runtime. Claude Code and Antigravity use PptxGenJS and Python.
+
+To render the saved SVG at the specified width and check its contents, install the [review dependencies](docs/installation.md#runtime-and-image-setup), then run the following from the repository root.
+
+```sh
+python3 skills/paper-figure/scripts/render.py \
+  figure-demo/triangulation.svg figure-demo/proof \
+  --contract figure-demo/triangulation.contract.json
+```
+
+In Codex, see the [runtime setup](skills/paper-figure/references/codex-environment.md) if the tools are outside your shell's search path. The [example runner](run-paper-examples.sh) builds the earlier set of eight files.
+
+## Validation and current scope
+
+- **Editing.** SVG is the default for a new vector figure. SVG paths need repositioning when you move a node. The PowerPoint helper supports attached connectors. Changes made in one exported file do not propagate to the other.
+- **Rendering.** All 169 text labels match between the SVG and PPTX files in the [three examples](output/style-showcase/checks.json). Neither format embeds bitmaps in these examples. LibreOffice rendered the PPTX files with Liberation substitute fonts for the PDF. Check the final type in your editor.
+- **Coverage.** The [package checks](docs/validation/atlas-packages.json) exercise all three editions locally. Desktop PowerPoint editing and independent runs by hosted models require separate evaluation. See the [validation record](docs/v2-validation.md).
+
+## Documentation
+
+| Topic | Resources |
+|---|---|
+| Skill entry points | [Codex](skills/paper-figure/SKILL.md) · [Claude Code](ports/claude/paper-figure/SKILL.md) · [Antigravity](ports/antigravity/plugin/skills/paper-figure/SKILL.md) |
+| Runtime | [Codex](skills/paper-figure/references/authoring.md) · [Claude Code](ports/claude/paper-figure/references/claude-environment.md) · [Antigravity](ports/antigravity/plugin/skills/paper-figure/references/antigravity-environment.md) |
+| Reference analysis | [Figure Atlas](scripts/figure_atlas/README.md) · [Design study](docs/atlas-design-study.md) (Korean) · [Source for 16 examples](skills/paper-figure/examples/patterns.py) |
+| Drawing | [Notation](skills/paper-figure/references/math-typography.md) · [Scientific relationships](skills/paper-figure/references/relationship-review.md) · [Visual assets](skills/paper-figure/references/visual-assets.md) · [Optional image drafts](skills/paper-figure/references/image-first.md) |
+| Revision and testing | [Preserve existing edits](skills/paper-figure/references/review-and-editing.md) · [Evaluation protocol](skills/paper-figure/references/evaluation.md) · [Blind review](skills/paper-figure/references/blind-review.md) |
+
+## Contributing
+
+Report the agent, edition, expected result and a minimal reproducible example with a saved-file preview. Edit shared logic in `skills/paper-figure/` and the portable PowerPoint adapter in `ports/claude/paper-figure/`. Run `python3 scripts/sync-antigravity-port.py` to update both ports, then repeat with `--check`. To rebuild the banner and style comparison, run `python3 scripts/build-readme-assets.py` with Node.js on your path.
+
+## License and attribution
+
+[MIT](LICENSE) with [third-party schema notices](skills/paper-figure/assets/ooxml-xsd/NOTICE.txt). See [asset credits](skills/paper-figure/assets/SOURCES.md) and [paper references](skills/paper-figure/references/reference-cards.md). Original paper PDFs and crops stay outside the distributed catalog.
+
+---
 
 <p align="center">
   <a href="https://github.com/JYS1025/paper-figure/stargazers"><img src="docs/images/readme/badge-stars.svg" alt="GitHub stars" height="20"/></a>
@@ -13,318 +168,4 @@
   <a href="docs/repository-badges.md"><img src="docs/images/readme/badge-views.svg" alt="GitHub page views in the 14 days preceding the date shown" height="20"/></a>
 </p>
 
-<p align="center"><a href="#quick-start"><img src="docs/images/readme/install-cli.svg" alt="Install via CLI" width="204" height="44"/></a></p>
-
-<p align="center"><a href="#quick-start">Quick start</a> · <a href="#from-draft-to-editable-figure">See the output</a> · <a href="#how-it-works">Workflow</a> · <a href="#color-books">Color books</a> · <a href="#documentation">Docs</a></p>
-<p align="center"><a href="README.md">English</a> · <a href="README.ko.md">한국어</a></p>
-
-Stars, forks and watchers refresh daily; views show a dated GitHub 14-day snapshot. [Badge details](docs/repository-badges.md).
-
-> **Codex & Antigravity (CLI / App / IDE):** draft with the available host image capability (`generate_image` or Antigravity's `image-generator` subagent), then reconstruct editable PowerPoint. **Claude:** start directly with native authoring. No provider-selection or registration step interrupts the default workflow. [Host workflows](docs/claude-image-generation.md).
-
----
-
-## From draft to editable figure
-
-Start with a visual direction. Finish with text, shapes, indices and connectors you can revise in PowerPoint.
-
-<table>
-<tr>
-<th width="50%">01 &nbsp; Image-model draft</th>
-<th width="50%">02 &nbsp; Native PowerPoint reconstruction</th>
-</tr>
-<tr>
-<td valign="top"><a href="docs/images/document-evidence-draft.png"><img src="docs/images/document-evidence-draft.png" alt="Full composition draft generated by the image model for the document-evidence example." width="100%"/></a></td>
-<td valign="top"><a href="docs/images/document-evidence.png"><img src="docs/images/document-evidence.png" alt="The saved PPTX render of the document-evidence example, rebuilt as editable objects." width="100%"/></a></td>
-</tr>
-<tr>
-<td>Composition, visual hierarchy and color roles.</td>
-<td>Native labels, math, matrix cells and arrows; one replaceable pictogram.</td>
-</tr>
-</table>
-
-**Try the actual file:** [Editable PPTX](output/image-draft-sample-12/figure-v2.pptx) · [PDF](output/image-draft-sample-12/figure.pdf) · [Full-size comparison](output/image-draft-sample-12/draft-vs-pptx.png) · [Generation record](output/image-draft-sample-12/report.txt)
-
-This is an illustrative document-evidence example. The final preview was rendered from the saved PPTX; the full draft is not embedded in that file.
-
-### Masked image modeling
-
-![Masked image modeling with photographic patches, a visible-token encoder, restored mask tokens, a decoder and masked-patch loss.](docs/images/masked-reconstruction.png)
-
-One independently generated source photograph, nine replaceable picture objects, and native patch IDs, masks, modules and arrows. The same four patch identities survive every stage. Predictions are symbolic; this is an illustrative training schematic, not a model result. Visual principles studied from [MAE](https://arxiv.org/abs/2111.06377).
-
-[Editable PPTX](output/gallery-masked-reconstruction-14/figure-v2.pptx) · [PDF](output/gallery-masked-reconstruction-14/figure.pdf) · [Image-model draft](output/gallery-masked-reconstruction-14/image-draft.png) · [Draft → PPTX comparison](output/gallery-masked-reconstruction-14/draft-vs-pptx.png) · [Generation record](output/gallery-masked-reconstruction-14/report.md)
-
-### Graph pooling
-
-![An eight-node graph, its explicit cluster-assignment matrix and a three-node coarsened graph with native mathematical equations.](docs/images/graph-pooling.png)
-
-Every hull, node, edge, matrix cell and mathematical label is a native PowerPoint object. Cluster identity is encoded by both color and IDs, and the pooled adjacency is checked against the original graph. This hard-assignment toy example is inspired by [DiffPool](https://arxiv.org/abs/1806.08804), which learns soft assignments.
-
-[Editable PPTX](output/gallery-graph-pooling-15/figure-v2.pptx) · [PDF](output/gallery-graph-pooling-15/figure.pdf) · [Image-model draft](output/gallery-graph-pooling-15/image-draft.png) · [Draft → PPTX comparison](output/gallery-graph-pooling-15/draft-vs-pptx.png) · [Generation record](output/gallery-graph-pooling-15/report.md)
-
-These two examples were generated in Codex and previewed from the saved PPTX files. They demonstrate the workflow and output format; they are not end-to-end Claude execution tests.
-
-<details>
-<summary><strong>Explore another example: microfluidic sorting</strong></summary>
-
-![Editable microfluidic sorting schematic with an incubation channel, fluorescence detector, controller and two collection paths.](docs/images/microfluidic-sorting.png)
-
-A hypothetical process figure with native channel paths, droplets, labels and control connections. Geometry and droplets are illustrative.
-
-[Editable PPTX](output/image-first-test-03/figure.pptx) · [PDF](output/image-first-test-03/figure.pdf) · [Image-model draft](output/image-first-test-03/image-draft.png) · [Generation record](output/image-first-test-03/report.md)
-
-</details>
-
-## Why Paper Figure
-
-![A visual draft becomes editable text, math, connections and shapes, then a saved PowerPoint file is rendered and reviewed.](docs/images/readme/why-paper-figure.svg)
-
-<table>
-<tr>
-<td width="50%" valign="top">
-<h3>01 · Visual direction first</h3>
-<p>Explore a complete composition with an image model. Review the draft and carry its strongest layout decisions into the final figure.</p>
-</td>
-<td width="50%" valign="top">
-<h3>02 · Objects you can edit</h3>
-<p>Revise native PowerPoint labels, modules, matrix cells and arrows. Keep illustrations separate and replaceable.</p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<h3>03 · Detail at paper scale</h3>
-<p>Choose from 16 color books. Check visible relationships, grayscale readability, rendered fonts and mathematical scripts at the intended width.</p>
-</td>
-<td width="50%" valign="top">
-<h3>04 · Preserve the next revision</h3>
-<p>Make targeted changes to the latest saved PPTX. Preserve manual adjustments and inspect the result before delivery.</p>
-</td>
-</tr>
-</table>
-
-Built for model architectures, methodology figures, process diagrams and conceptual explanations. Statistical plotting and general presentation decks are outside the skill's scope.
-
-## Quick start
-
-### 1. Install from your terminal
-
-Codex and Claude use [skills CLI](https://github.com/vercel-labs/skills), requiring **Node.js 22.20+** and Git. Antigravity uses its plugin bundle (`agy plugin install` for CLI, or copying to the plugins directory for Antigravity App 2.0 / IDE). No ZIP download is needed. Run the command for your agent below.
-
-Paper Figure is publicly available on GitHub. Install directly with the commands below; no GitHub sign-in or repository access request is required.
-
-**Codex**
-
-```sh
-npx --yes skills@1.7.0 add https://github.com/JYS1025/paper-figure/tree/main/skills/paper-figure --agent codex --copy
-```
-
-**Claude Code**
-
-```sh
-npx --yes skills@1.7.0 add https://github.com/JYS1025/paper-figure/tree/main/ports/claude/paper-figure --agent claude-code --copy
-```
-
-**Antigravity (CLI, App & IDE)**
-
-```sh
-git clone https://github.com/JYS1025/paper-figure.git paper-figure
-
-# Antigravity CLI (agy)
-agy plugin install ./paper-figure/ports/antigravity/plugin
-
-# Antigravity App 2.0 / IDE — user-wide (all workspaces)
-mkdir -p ~/.gemini/config/plugins
-cp -R ./paper-figure/ports/antigravity/plugin ~/.gemini/config/plugins/paper-figure
-
-# Antigravity App 2.0 / IDE — project-scoped (current workspace only)
-mkdir -p .agents/plugins
-cp -R ./paper-figure/ports/antigravity/plugin .agents/plugins/paper-figure
-```
-
-For **Antigravity CLI**, install [`agy`](https://antigravity.google/docs/cli/install) first, check `agy plugin list`, then invoke `/paper-figure` in a new session. For **Antigravity App 2.0 / IDE**, copy the `plugin` directory to either `~/.gemini/config/plugins/paper-figure` (user-wide) or `.agents/plugins/paper-figure` (project-scoped); it activates automatically on the next turn and can be managed on the Customizations page. If you already cloned this repository, skip `git clone` and pass your checkout's `ports/antigravity/plugin` path. [Google transitioned individual users from Gemini CLI to Antigravity CLI](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/); legacy/enterprise Gemini CLI users who do not use `plugin.json` can copy `ports/antigravity/plugin/skills/paper-figure/` directly into their Gemini CLI skills folder.
-
-The edition-specific commands keep independent copies. Keep `--copy` on the Codex and Claude commands: the editions share the name `paper-figure` but use different authoring engines. For the Codex/Claude `skills` CLI commands, append `--global` to install for all projects, or `--yes` to skip the install confirmation. For updates, back up local edits and follow the [edition-specific update steps](docs/installation.md#verify-and-update).
-
-| Scope | Codex | Claude Code | Antigravity (CLI / App & IDE) |
-|---|---|---|---|
-| Project | `.agents/skills/paper-figure/` | `.claude/skills/paper-figure/` | `.agents/plugins/paper-figure/` (App / IDE) |
-| User | `~/.agents/skills/paper-figure/` | `~/.claude/skills/paper-figure/` | `~/.gemini/antigravity-cli/plugins/paper-figure/` (CLI)<br/>`~/.gemini/config/plugins/paper-figure/` (App / IDE) |
-
-All three editions have `SKILL.md` entry points. The repository includes local Codex and Claude links; install the Antigravity plugin explicitly. Antigravity discovers workspace `.agents/skills/` ahead of user-level plugins, so check for an existing Codex edition of `paper-figure` in your target project. Start a new session (or next turn in App/IDE) if the skill is not yet visible. [Installation details and troubleshooting](docs/installation.md).
-
-<details>
-<summary>ZIP installation and claude.ai</summary>
-
-[Codex ZIP](output/paper-figure-skill.zip) · [Claude ZIP](output/paper-figure-claude-skill.zip) · [Antigravity plugin ZIP](output/paper-figure-antigravity-plugin.zip)
-
-For Codex/Claude, extract the `paper-figure` folder into the appropriate skills directory above. For Antigravity, extract the plugin ZIP and either run `agy plugin install /path/to/extracted/paper-figure` (CLI) or copy the extracted `paper-figure` folder into `~/.gemini/config/plugins/paper-figure` or `.agents/plugins/paper-figure` (App / IDE). For claude.ai, upload the Claude ZIP as a custom skill in an environment with code execution and file creation enabled; the CLI installs local agent skills, not cloud account skills.
-
-</details>
-
-### 2. Check the required tools
-
-The skill uses each host’s default workflow and retains choices you already made for the current task. It does not start with a service-selection menu or credential check.
-
-| Capability | Codex | Claude | Antigravity |
-|---|---|---|---|
-| Default image workflow | Available host image tool → editable reconstruction | Direct native authoring | Built-in image capability (`generate_image` in CLI / `image-generator` subagent in App & IDE) → editable reconstruction |
-| PPTX authoring | Bundled Artifact Tool and Presentations tooling | Public PptxGenJS and Python | Public PptxGenJS and Python |
-| Structural checks | Python with `lxml` | Python with `lxml` and `Pillow` | Python with `lxml` and `Pillow` |
-| Rendering | Bundled renderer or PowerPoint | Available saved-PPTX renderer | Available saved-PPTX renderer |
-| Math review | Python with `pdfplumber` | Python with `pdfplumber` | Python with `pdfplumber` |
-
-All routes retain reference, relationship, typography and saved-file review. Direct native authoring can use supplied images and pictograms; it does not claim an image-model draft. When a host tool is unavailable, the skill explains the limitation without silently switching services.
-
-<details>
-<summary>Local setup for the Claude / Antigravity authoring engine</summary>
-
-Use Node.js 20+ and Python 3.10+. From a writable copy of either portable skill folder, check the existing environment first:
-
-```sh
-node scripts/preflight.mjs
-```
-
-If packages are missing and installation is allowed, these macOS/Linux commands install them locally:
-
-```sh
-npm install --omit=dev
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-export FIGURE_PYTHON="$PWD/.venv/bin/python"
-node scripts/preflight.mjs
-```
-
-LibreOffice, Poppler and fonts are separate system dependencies. A skill-local `.venv` is auto-detected when `FIGURE_PYTHON` is unset. The default preflight checks authoring dependencies only; it does not inspect image credentials or contact a provider. See the [Claude environment guide](ports/claude/paper-figure/references/claude-environment.md) or [Antigravity environment guide](ports/antigravity/plugin/skills/paper-figure/references/antigravity-environment.md) for shared package paths and rendering wrappers.
-
-</details>
-
-### 3. Describe your figure
-
-Invoke `paper-figure` in Codex, `/paper-figure` in Claude Code or Antigravity CLI, or ask Antigravity App / IDE directly (the plugin also exposes 3 starter prompts on its Customizations card), then provide the method, required relationships, notation and intended paper width. In claude.ai, ask the enabled Paper Figure skill to handle the request.
-
-```text
-Create an editable methodology figure for a research paper, 178 mm wide.
-
-Show input → encoder → latent representation → decoder, with a skip
-connection from input to decoder. Preserve the notation in my description.
-
-Follow this host’s default figure workflow. Keep text, shapes and connectors
-editable in PowerPoint, with any illustrations as separate assets. Return
-the PPTX, a preview rendered from the saved file, a concise validation note
-and the selected visual draft when the workflow uses one.
-```
-
-For revisions, provide the latest PPTX:
-
-```text
-In this saved PPTX, change “Decoder” to “Reconstruction head”.
-Preserve my module positions, colors and all other edits. Save a new file.
-```
-
-## How it works
-
-Codex and Antigravity use the image-drafting workflow below when their host tool is available. Claude defaults to direct native authoring after reference and palette review. A user-selected direct authoring route follows the same saved-file checks.
-
-| Stage | What happens |
-|---|---|
-| **1. Define the content** | Record required labels, entities, directed relationships, notation and training/inference distinctions before drawing. |
-| **2. Study the visual language** | Inspect relevant reference figures, select the paper width and assign colors to meaningful roles. |
-| **3. Draft the full composition** | Generate a complete visual draft with an image model, inspect it and record what to preserve or correct. |
-| **4. Rebuild for editing** | Construct explanatory elements as native PowerPoint objects. Generate final pictorial assets separately when needed. |
-| **5. Validate the saved result** | Check content and connectors, render the PPTX, inspect typography and grayscale readability, and compare the reconstruction with the draft. |
-
-The selected draft, actual prompt and transfer decisions remain part of the work record. The full raster draft is kept outside the final PPTX. Local edits preserve the latest file and do not restart composition drafting. An explicit request to skip drafting, or to reproduce a supplied image exactly, is recorded as a separate route.
-
-See the [complete drafting workflow](skills/paper-figure/references/image-first.md).
-
-## What you receive
-
-| Output | Purpose |
-|---|---|
-| **Editable `.pptx`** | Continue editing text, shapes, groups and connectors in PowerPoint. |
-| **Saved-file preview** | Review a PNG and, when supported by the renderer, a PDF of the actual PPTX output. |
-| **Selected visual draft** | Included when image drafting was used. |
-| **Validation note** | Understand which content, rendering and typography checks ran, with any unresolved limitations. |
-| **Supporting files** | Retain prompts, transfer decisions, generated assets and inspection reports for later revisions. |
-
-Simple formulas use editable text with deliberate script placement or formatting. Pictures can be moved, resized, cropped and replaced; their internal pixels remain raster content.
-
-## Color books
-
-The collection includes **16 palettes** with separate fill, stroke and accent levels, neutral colors and reference observations. Colors are assigned to scientific roles—such as shared modules, conditioning, selected evidence or pending states—and reviewed in the context of the figure.
-
-<details>
-<summary>Preview the 16 color books</summary>
-
-![Sixteen curated color books, each showing coordinated fill, stroke and accent colors.](skills/paper-figure/assets/color-books-index.svg)
-
-</details>
-
-The HEX values are authored adaptations informed by reference figures. They are not claimed to be the original papers' palettes.
-
-[Selection guide](skills/paper-figure/references/color-books.md) · [Palette data](skills/paper-figure/assets/color-books.json) · [Individual cards](skills/paper-figure/assets/color-books) · [Reference studies](skills/paper-figure/references/reference-cards.md)
-
-## Validation and current scope
-
-The project records structural checks, rendered review, native-application editing and independent model evaluation separately.
-
-| Evidence | Recorded result |
-|---|---|
-| Automated regression tests | **239 cases** across all three editions (including 32 new v1.3.0 cases, 39 package/XSD cases and 54 preservation cases). Locally re-verified: **235 passed**; the 4 `pdfplumber` PDF-extraction cases retain their prior v1.2.1 pass record where `pdfplumber` was installed. |
-| Engine & skill refinements (v1.3.0) | Fixed PptxGenJS text inset order (`[left, right, bottom, top]`), genuine `<a:noFill/>` shapes and fill-free `<p:cxnSp>` connectors, U-shaped same-side elbow routes, WebP-to-PNG asset conversion, automatic media deduplication, paper-scale typography (`publicationWidthMm`/`f.pt()`, bolder panel/module hierarchy, rich-text runs/`subtitle` on portable engine, `pptx.py inspect --pub-width-mm` small-text and flat-hierarchy checks), `pptx.py` `<a:ln>`/`<a:br/>`/boolean/zero-group guards, optional `images` contract checks, `.venv` auto-detection, UTF-8 I/O, MIT `LICENSE` packaging, progressive reference routing in `SKILL.md`, and full Antigravity (CLI, App 2.0 & IDE) plugin metadata (`assets/logo.svg`, plugin `README.md`, `image-generator` subagent support). |
-| PPTX package validation (v1.2.1+) | New exports normalize presentation child order and ZIP layout, then run bundled offline Transitional/OPC XSD checks before saving. Existing files have an explicit, lossless-part normalization command. |
-| Portable engine fixture checks | **33 passed** on fresh fixtures, including missing/reversed edges, stale edits, picture crops and untouched-package preservation. |
-| Complex figure replay through the Claude engine | **196 native shapes, 10 connectors, 16 groups and one independent picture** preserved in the saved PPTX. |
-| Rendered math checks on that replay | **14 regions checked** with Liberation Serif explicitly selected; no flagged omissions, unexpected fonts or undersized scripts under the selected thresholds. The initial font-substitution diagnostic is retained. |
-| All three packages | Extracted ZIPs generated fixtures and passed content, connector, reordered-slide and report-collision checks. |
-
-**A successful LibreOffice render does not prove that desktop PowerPoint can open a file.** A reported open failure led to a reproducible presentation XML order defect and the v1.2.1 fix. The reporter's original file and PowerPoint environment have not yet been retested; that failure's root cause remains unconfirmed. See the [compatibility fix and validation record](docs/pptx-compatibility-fix.md) and [existing-file recovery commands](skills/paper-figure/references/pptx-compatibility.md).
-
-These results establish local engine behavior. End-to-end figure creation by Claude Code, claude.ai or Antigravity agents and manual PowerPoint editing of the latest ports have not yet been verified. The recorded render path used LibreOffice → PDF → Poppler. The earlier fixture/replay results above are retained from the [Claude port record](docs/claude-port-validation.json). Prior [integration checks](docs/request-only-integration-validation.json), [independent-review corrections](docs/independent-review-fixes.md), [preservation validation](docs/preservation-fixes-validation.json) and [host-route validation](docs/antigravity-native-image-validation.json) retain their original scope and dates.
-
-Advanced equation layout, complex connector rerouting and connected-group moves require an appropriate native editing path. Font availability and renderer differences can affect appearance. Review at the intended paper width; reducing the figure also reduces every label and subscript.
-
-When requested, the skill provides a [blind-review protocol](skills/paper-figure/references/blind-review.md) that separates source recognition from visual quality. Existing qualitative comparisons are documented as diagnostics, with their limitations; they do not establish a general quality advantage over published figures.
-
-## Documentation
-
-| Topic | Guide |
-|---|---|
-| CLI installation | [Commands, updates and troubleshooting](docs/installation.md) |
-| Repository badges | [Counter sources and refresh](docs/repository-badges.md) |
-| Skill entry points | [Codex](skills/paper-figure/SKILL.md) · [Claude](ports/claude/paper-figure/SKILL.md) · [Antigravity](ports/antigravity/plugin/skills/paper-figure/SKILL.md) |
-| Authoring and runtime | [Codex](skills/paper-figure/references/authoring.md) · [Claude](ports/claude/paper-figure/references/authoring.md) |
-| Claude installation | [Setup guide](ports/claude/paper-figure/references/claude-environment.md) · [한국어 설치 안내](ports/claude/INSTALL.txt) |
-| Antigravity installation | [Plugin overview](ports/antigravity/plugin/README.md) · [Setup guide](ports/antigravity/plugin/skills/paper-figure/references/antigravity-environment.md) · [한국어 설치 안내](ports/antigravity/INSTALL.txt) |
-| Images and pictograms | [Asset roles and generation](skills/paper-figure/references/visual-assets.md) |
-| Mathematical notation | [Editable typography and rendered checks](skills/paper-figure/references/math-typography.md) |
-| Scientific relationships | [Endpoints, sets and identity across views](skills/paper-figure/references/relationship-review.md) |
-| Existing PPTX files | [Review and preservation](skills/paper-figure/references/review-and-editing.md) |
-| Evaluation | [Controlled comparison protocol](skills/paper-figure/references/evaluation.md) · [Blind review](skills/paper-figure/references/blind-review.md) |
-
-## Repository layout
-
-```text
-skills/paper-figure/        Codex skill, reference studies and color books
-ports/claude/paper-figure/  Claude skill and public authoring engine
-ports/antigravity/plugin/  Antigravity plugin (CLI, App & IDE) with logo, README and synced portable skill
-scripts/                   Packaging and repository badge utilities
-tests/                    Engine and preservation checks
-docs/                     Design notes and validation records
-output/                   Skill ZIPs and generated examples
-```
-
-## Contributing
-
-Useful contributions include reproducible rendering defects, scientific-relationship errors, font issues, reference studies and evidence-backed improvements to the skill. For a bug report, include the host environment, skill edition, a minimal brief or shareable PPTX, the expected behavior and the actual saved-file preview.
-
-Changes to shared design guidance should be reflected in all editions. Run `python3 scripts/sync-antigravity-port.py` after changing the shared portable engine or guidance in the Claude port. Include the relevant content and rendering checks when changing the authoring engine, and preserve human edits when testing revision workflows.
-
-## License and attribution
-
-Paper Figure is released under the [MIT License](LICENSE), except where third-party notices apply (such as the bundled OOXML schemas in [ooxml-xsd NOTICE](skills/paper-figure/assets/ooxml-xsd/NOTICE.txt)). Attribution for bundled sample media and the color-book resources is recorded in [asset sources](skills/paper-figure/assets/SOURCES.md). Reference papers are credited in the [reference studies](skills/paper-figure/references/reference-cards.md) and palette data.
-
----
-
-<p align="center"><strong>For the next revision of your research.</strong><br/>If Paper Figure helps your work, a star helps other researchers find it.<br/><a href="#contributing">Contribute</a> · <a href="#quick-start">Get started</a></p>
+<p align="center"><a href="docs/repository-badges.md">About these counters</a> · <a href="#quick-start">Quick start</a></p>

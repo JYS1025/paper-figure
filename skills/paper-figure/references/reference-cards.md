@@ -2,11 +2,13 @@
 
 These are our interpretations of published figures. They are not rules endorsed by the paper authors. Use the original for visual study; generate original native elements for the user's content. No source images are redistributed with this skill.
 
+Use the [design patterns](design-patterns.md) to decide which relationships to carry over. See [learning from references](learn-from-figures.md) to study additional examples.
+
 ## State changes: MAE
 
 - Original: [MAE architecture](https://arxiv.org/html/2111.06377v3/arch.png).
 - Meaning: visible/masked patch states and the transformations from input through representation to reconstruction.
-- Layout principle: align consecutive states and make the encoder/decoder asymmetry visible. Preserve the identity of recurring tokens.
+- Layout principle: show where missing positions are suppressed and where they return. Preserve source identity through packing and restoration. The example need not imply a specific mask ratio.
 - Color/shape: colors distinguish token state; varying module scale can distinguish their roles. Decorative color cycling would destroy that meaning.
 - Suitable: masking, selection, compression, reconstruction, staged transformations.
 - Misuse: coloring unrelated modules like patch states, implying a state change that the method does not have, or copying original module proportions when they are irrelevant.
@@ -71,4 +73,27 @@ Start from the content contract. Choose a reading path and one primary emphasis.
 
 The original images were opened and inspected on 2026-09-29. MAE shows photographic patches as well as abstract tokens; CLIP combines example media, text, embeddings and a fully indexed matrix. U-Net encodes spatial scale in feature-map geometry, while the Transformer gets detail from internal operations and exact joins. These differences were missing from the first all-box examples.
 
-Use `examples/build-rich-examples.mjs` for revised demonstrations: 02 photograph/crop with native region marks, 04 scaled feature planes, 05 concrete paired patterns and a correspondence matrix, 06 stable token identities and weighted vectors, 07 irregular samples and aligned support. The original builder is a structural baseline, not a target for publication quality. See [visual design](visual-design.md) for representation choices and honest illustrative-data handling.
+The Codex edition includes `examples/build-rich-examples.mjs` with revised demonstrations of 02 photograph/crop with native region marks, 04 scaled feature planes, 05 concrete paired patterns and a correspondence matrix, 06 stable token identities and weighted vectors, 07 irregular samples and aligned support. The original builder is a structural baseline, not a target for publication quality. See [visual design](visual-design.md) for representation choices and honest illustrative-data handling.
+
+## Atlas sources
+
+The following source pages support the decisions in [Design patterns](design-patterns.md). Each link points to the PDF edition studied. Publication and preprint pagination can differ. The examples are optional when using the skill offline.
+
+| Pattern | Reference figures |
+|---|---|
+| [Identity](design-patterns.md#identity) | [VGGT Fig. 2](https://openaccess.thecvf.com/content/CVPR2025/papers/Wang_VGGT_Visual_Geometry_Grounded_Transformer_CVPR_2025_paper.pdf#page=3) · [MAE Fig. 1](https://openaccess.thecvf.com/content/CVPR2022/papers/He_Masked_Autoencoders_Are_Scalable_Vision_Learners_CVPR_2022_paper.pdf#page=1) |
+| [Expand](design-patterns.md#expand) | [ViT Fig. 1](https://arxiv.org/pdf/2010.11929v2#page=3) · [Graph Network Simulator Fig. 2](https://proceedings.mlr.press/v119/sanchez-gonzalez20a/sanchez-gonzalez20a.pdf#page=2) · [Whisper Fig. 1](https://proceedings.mlr.press/v202/radford23a/radford23a.pdf#page=3) |
+| [Variant](design-patterns.md#variant) | [DiT Fig. 3](https://openaccess.thecvf.com/content/ICCV2023/papers/Peebles_Scalable_Diffusion_Models_with_Transformers_ICCV_2023_paper.pdf#page=3) · [Mamba Fig. 3](https://arxiv.org/pdf/2312.00752v2#page=8) |
+| [Scope](design-patterns.md#scope) | [Flamingo Fig. 3](https://proceedings.neurips.cc/paper_files/paper/2022/file/960a172bc7fbf0177ccccbb411a7d800-Paper-Conference.pdf#page=4) · [Dreamer Fig. 1](https://pmc-oa-opendata.s3.amazonaws.com/PMC12003158.1/PMC12003158.1.pdf#page=2) · [AlphaTensor Fig. 2](https://pmc-oa-opendata.s3.amazonaws.com/PMC9534758.1/PMC9534758.1.pdf#page=3) |
+| [Translate](design-patterns.md#translate) | [pixelSplat Fig. 3](https://openaccess.thecvf.com/content/CVPR2024/papers/Charatan_pixelSplat_3D_Gaussian_Splats_from_Image_Pairs_for_Scalable_Generalizable_CVPR_2024_paper.pdf#page=4) · [D4RT Fig. 1](https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_Efficiently_Reconstructing_Dynamic_Scenes_One_D4RT_at_a_Time_CVPR_2026_paper.pdf#page=1) · [CLIP Fig. 1](https://proceedings.mlr.press/v139/radford21a/radford21a.pdf#page=2) |
+| [Geometry](design-patterns.md#geometry) | [Swin Transformer Fig. 1](https://openaccess.thecvf.com/content/ICCV2021/papers/Liu_Swin_Transformer_Hierarchical_Vision_Transformer_Using_Shifted_Windows_ICCV_2021_paper.pdf#page=1) · [Mip-NeRF Fig. 1](https://openaccess.thecvf.com/content/ICCV2021/papers/Barron_Mip-NeRF_A_Multiscale_Representation_for_Anti-Aliasing_Neural_Radiance_Fields_ICCV_2021_paper.pdf#page=1) · [Diffusion Policy Fig. 1](https://www.roboticsproceedings.org/rss19/p026.pdf#page=1) |
+| [Planes](design-patterns.md#planes) | [Reef Cover Fig. 1](https://pmc-oa-opendata.s3.amazonaws.com/PMC8329285.1/PMC8329285.1.pdf#page=2) · [STAM Fig. 2](https://pmc-oa-opendata.s3.amazonaws.com/PMC12422980.1/PMC12422980.1.pdf#page=3) |
+| [Detail](design-patterns.md#detail) | [Marigold Fig. 1](https://openaccess.thecvf.com/content/CVPR2024/papers/Ke_Repurposing_Diffusion-Based_Image_Generators_for_Monocular_Depth_Estimation_CVPR_2024_paper.pdf#page=1) · [Humans in 4D Fig. 1](https://openaccess.thecvf.com/content/ICCV2023/papers/Goel_Humans_in_4D_Reconstructing_and_Tracking_Humans_with_Transformers_ICCV_2023_paper.pdf#page=1) |
+| [Grid](design-patterns.md#grid) | [TokenVerse Fig. 7](https://arxiv.org/pdf/2501.12224v1#page=8) · [ControlNet Fig. 7](https://openaccess.thecvf.com/content/ICCV2023/papers/Zhang_Adding_Conditional_Control_to_Text-to-Image_Diffusion_Models_ICCV_2023_paper.pdf#page=6) |
+| [Event](design-patterns.md#event) | [ALOHA · ACT Fig. 4](https://roboticsproceedings.org/rss19/p016.pdf#page=4) · [Video Depth Anything Fig. 1](https://openaccess.thecvf.com/content/CVPR2025/papers/Chen_Video_Depth_Anything_Consistent_Depth_Estimation_for_Super-Long_Videos_CVPR_2025_paper.pdf#page=1) · [Dreamer Fig. 5](https://pmc-oa-opendata.s3.amazonaws.com/PMC12003158.1/PMC12003158.1.pdf#page=6) |
+| [Delta](design-patterns.md#delta) | [CLIP Fig. 4](https://proceedings.mlr.press/v139/radford21a/radford21a.pdf#page=5) · [ConvNeXt Fig. 2](https://openaccess.thecvf.com/content/CVPR2022/papers/Liu_A_ConvNet_for_the_2020s_CVPR_2022_paper.pdf#page=3) |
+| [Facets](design-patterns.md#facets) | [Aurora Fig. 4](https://pmc-oa-opendata.s3.amazonaws.com/PMC12119322.1/PMC12119322.1.pdf#page=5) · [Pangu-Weather Fig. 2](https://pmc-oa-opendata.s3.amazonaws.com/PMC10356604.1/PMC10356604.1.pdf#page=3) |
+| [Join](design-patterns.md#join) | [Kilosort4 Fig. 5](https://pmc-oa-opendata.s3.amazonaws.com/PMC11093732.1/PMC11093732.1.pdf#page=7) · [ReVISit 2 Fig. 4](https://www.sci.utah.edu/~vdl/papers/2025_vis_revisit_accessible.pdf#page=6) |
+| [Matrix](design-patterns.md#matrix) | [Rastermap Fig. 2](https://pmc-oa-opendata.s3.amazonaws.com/PMC11706777.1/PMC11706777.1.pdf#page=3) · [FlyWire Fig. 4](https://pmc-oa-opendata.s3.amazonaws.com/PMC11446842.1/PMC11446842.1.pdf#page=8) |
+| [Maps](design-patterns.md#maps) | [Canopy height Fig. 2](https://pmc-oa-opendata.s3.amazonaws.com/PMC10627820.1/PMC10627820.1.pdf#page=5) · [Global Fishing Watch Fig. 2](https://pmc-oa-opendata.s3.amazonaws.com/PMC10764273.1/PMC10764273.1.pdf#page=4) |
+| [Claim](design-patterns.md#claim) | [AlphaFold Fig. 1](https://pmc-oa-opendata.s3.amazonaws.com/PMC8371605.1/PMC8371605.1.pdf#page=2) · [FlashAttention Fig. 1](https://proceedings.neurips.cc/paper_files/paper/2022/file/67d57c32e20fd0a7a302cb81d36e40d5-Paper-Conference.pdf#page=2) · [Segment Anything Fig. 7](https://openaccess.thecvf.com/content/ICCV2023/papers/Kirillov_Segment_Anything_ICCV_2023_paper.pdf#page=8) |

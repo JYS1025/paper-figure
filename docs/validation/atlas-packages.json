@@ -1,0 +1,746 @@
+{
+  "codex": {
+    "archive": "output/paper-figure-skill.zip",
+    "sha256": "d51d248423c6fd45048c46c1a547d99dc687a85b392786fb8f87974a34b555c2",
+    "files": 154,
+    "proofs": [
+      {
+        "file": "coarsening.svg",
+        "counts": {
+          "text": 75,
+          "groups": 13,
+          "images": 0,
+          "edges": 14
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "coarsening.pptx",
+        "counts": {
+          "sp": 78,
+          "cxnSp": 14,
+          "grpSp": 13,
+          "pic": 0,
+          "graphicFrame": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "token-encoding.svg",
+        "counts": {
+          "text": 25,
+          "groups": 4,
+          "images": 0,
+          "edges": 11
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "token-encoding.pptx",
+        "counts": {
+          "sp": 30,
+          "cxnSp": 11,
+          "grpSp": 4,
+          "pic": 0,
+          "graphicFrame": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "chirp.svg",
+        "counts": {
+          "text": 40,
+          "groups": 85,
+          "images": 0,
+          "edges": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "neighborhoods.svg",
+        "counts": {
+          "text": 17,
+          "groups": 9,
+          "images": 0,
+          "edges": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "neighborhoods.pptx",
+        "counts": {
+          "sp": 79,
+          "cxnSp": 0,
+          "grpSp": 9,
+          "pic": 0,
+          "graphicFrame": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "tracking-ablation.svg",
+        "counts": {
+          "text": 101,
+          "groups": 27,
+          "images": 0,
+          "edges": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "style-proof.svg",
+        "counts": {
+          "text": 20,
+          "groups": 0,
+          "images": 0,
+          "edges": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "style-proof.pptx",
+        "counts": {
+          "sp": 34,
+          "cxnSp": 0,
+          "grpSp": 0,
+          "pic": 0,
+          "graphicFrame": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      }
+    ],
+    "styleBooks": {
+      "venues": 18,
+      "papers": 75,
+      "presets": 138,
+      "palettes": 28,
+      "fonts": 11,
+      "lines": 3,
+      "scales": 3
+    },
+    "studies": {
+      "claim": {
+        "sha256": "1b4ce455dc9b2eb5eb91db55710d51e47f6af5d3719be65478caaa4f5d644c6b",
+        "rendered": true
+      },
+      "delta": {
+        "sha256": "bafc02f8c09c17dc030f023325c45a35167ee2e63787470b5ad8d4f06a7a12a0",
+        "rendered": true
+      },
+      "detail": {
+        "sha256": "616b76d70ed58541121cedbf0c7a60fc35c041230d2b3c4b07f90a8076046870",
+        "rendered": true
+      },
+      "event": {
+        "sha256": "aea5d093f552c50e7f932383bac4d8143b7105d7329c435fb2bc649c3a63f44f",
+        "rendered": true
+      },
+      "expand": {
+        "sha256": "72e50ce3291fc9938d9b1aa76d7dd49e4a66c15d0f9a8bbd3ac50035002cdebc",
+        "rendered": true
+      },
+      "facets": {
+        "sha256": "c4ac0f29b13d353a0fb4a0b38b10d587e18f8926174c3297af755670da4d13dc",
+        "rendered": true
+      },
+      "geometry": {
+        "sha256": "07fb02a8f986781b86e0ecaa793cf47bf4cf1d71d31ad91ccefe440a843593a6",
+        "rendered": true
+      },
+      "grid": {
+        "sha256": "5bd3029eaf152b5a52a54d1c4ee1e85fe3b59d1dfda56a90c441ba38242c7c89",
+        "rendered": true
+      },
+      "identity": {
+        "sha256": "ecd4fecee83fba2bfb13d31163d4fc50b8b7f7c04c5a7668c0b51f2a54def3d6",
+        "rendered": true
+      },
+      "join": {
+        "sha256": "0422ec07a1f982df8ed4f0c322dcbfb9b849517732d45f2d3703d88410bd529d",
+        "rendered": true
+      },
+      "maps": {
+        "sha256": "dc20c3c273484ff3168d0362b1d15a4e994fdb92d4e7678570a473de2f048041",
+        "rendered": true
+      },
+      "matrix": {
+        "sha256": "3a7d25303bd1a98021933a84b619bf1e3c6f755d18ce4059970962dcd6f67352",
+        "rendered": true
+      },
+      "planes": {
+        "sha256": "1b11f04e47fa040055a53bc60940274981afcd07aa9be105a55d24f2c2c5f751",
+        "rendered": true
+      },
+      "scope": {
+        "sha256": "8707dbfb4783dde54f57c2f00cf776eaa7512eb0a38b7ed80ad1acfbf4fa840d",
+        "rendered": true
+      },
+      "translate": {
+        "sha256": "c37a39b63728f8fcbe39f4f516e7b758d7a342236aeba84ce8e6d74e9753465b",
+        "rendered": true
+      },
+      "variant": {
+        "sha256": "667519e05d21ec23a7ad74dacb7a5d4fd83a6845d9c00eea01cff8b34a755395",
+        "rendered": true
+      }
+    },
+    "lineStyles": {
+      "frame": {
+        "sha256": "e7984e56b3165873e09975b1816d0149642a3f7edb1e322b0ce6ce3a4f12b5d9",
+        "rendered": true
+      },
+      "tone": {
+        "sha256": "da11b9cba7d3891ce1e0f6dfb0f582205c54c4525ffd3d3cb837220183e32df8",
+        "rendered": true
+      },
+      "weight": {
+        "sha256": "439932bc9b6c1ee71731c768e7b5da32518b6ddaa297f068dac65d4b4f4e43f6",
+        "rendered": true
+      }
+    },
+    "typeColor": {
+      "apricot-mono": {
+        "sha256": "5f99975be8e7a62e5cb0ac98bddf4e1b2c6548afd77fcefbb0c564b6f84eec44",
+        "rendered": true
+      },
+      "apricot-sans": {
+        "sha256": "0130441eb970a0b0599fc5239210730f6ca41bf53b3af9166b681abc1deef37e",
+        "rendered": true
+      },
+      "apricot-serif": {
+        "sha256": "56537616b80202b5346d715d0ffd5a97bb94322f0e86957ba93ba4c64cb99cc5",
+        "rendered": true
+      },
+      "blue-mono": {
+        "sha256": "006e6a4ea4f39341767328086643b741b67dffb40cdd1247e8e3bbc7f596787e",
+        "rendered": true
+      },
+      "blue-sans": {
+        "sha256": "128ecd0cd093f190f986948d760c36339d91229c6988e1dc1677c98630e11548",
+        "rendered": true
+      },
+      "blue-serif": {
+        "sha256": "1fd3f1fb14c246b0b9db8c34c68027cf6d4e9fc66a41836b71c1f3e71ddaab2a",
+        "rendered": true
+      },
+      "mist-mono": {
+        "sha256": "f1358f4c53e9d90df45f9c6fa0a0f8376aa6c5eeae8e9240b8b1b6f860c8dbbc",
+        "rendered": true
+      },
+      "mist-sans": {
+        "sha256": "132464295e6c940d38696119ae500ebe83858fa62e9047cbe1d0692b5a283130",
+        "rendered": true
+      },
+      "mist-serif": {
+        "sha256": "c013d8899d8779a7a0120a86d9d146aa03080ec06a99bbefe2a09144aa6b5463",
+        "rendered": true
+      }
+    }
+  },
+  "claude": {
+    "archive": "output/paper-figure-claude-skill.zip",
+    "sha256": "42dfe770e39c89208a0aeea9e0afa6a31b07ba4b5ea723a3f10f1b9ecd5013af",
+    "files": 154,
+    "proofs": [
+      {
+        "file": "coarsening.svg",
+        "counts": {
+          "text": 75,
+          "groups": 13,
+          "images": 0,
+          "edges": 14
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "coarsening.pptx",
+        "counts": {
+          "sp": 78,
+          "cxnSp": 14,
+          "grpSp": 13,
+          "pic": 0,
+          "graphicFrame": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "token-encoding.svg",
+        "counts": {
+          "text": 25,
+          "groups": 4,
+          "images": 0,
+          "edges": 11
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "token-encoding.pptx",
+        "counts": {
+          "sp": 30,
+          "cxnSp": 11,
+          "grpSp": 4,
+          "pic": 0,
+          "graphicFrame": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "chirp.svg",
+        "counts": {
+          "text": 40,
+          "groups": 85,
+          "images": 0,
+          "edges": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "neighborhoods.svg",
+        "counts": {
+          "text": 17,
+          "groups": 9,
+          "images": 0,
+          "edges": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "neighborhoods.pptx",
+        "counts": {
+          "sp": 79,
+          "cxnSp": 0,
+          "grpSp": 9,
+          "pic": 0,
+          "graphicFrame": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "tracking-ablation.svg",
+        "counts": {
+          "text": 101,
+          "groups": 27,
+          "images": 0,
+          "edges": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "style-proof.svg",
+        "counts": {
+          "text": 20,
+          "groups": 0,
+          "images": 0,
+          "edges": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "style-proof.pptx",
+        "counts": {
+          "sp": 34,
+          "cxnSp": 0,
+          "grpSp": 0,
+          "pic": 0,
+          "graphicFrame": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      }
+    ],
+    "styleBooks": {
+      "venues": 18,
+      "papers": 75,
+      "presets": 138,
+      "palettes": 28,
+      "fonts": 11,
+      "lines": 3,
+      "scales": 3
+    },
+    "studies": {
+      "claim": {
+        "sha256": "1b4ce455dc9b2eb5eb91db55710d51e47f6af5d3719be65478caaa4f5d644c6b",
+        "rendered": true
+      },
+      "delta": {
+        "sha256": "bafc02f8c09c17dc030f023325c45a35167ee2e63787470b5ad8d4f06a7a12a0",
+        "rendered": true
+      },
+      "detail": {
+        "sha256": "616b76d70ed58541121cedbf0c7a60fc35c041230d2b3c4b07f90a8076046870",
+        "rendered": true
+      },
+      "event": {
+        "sha256": "aea5d093f552c50e7f932383bac4d8143b7105d7329c435fb2bc649c3a63f44f",
+        "rendered": true
+      },
+      "expand": {
+        "sha256": "72e50ce3291fc9938d9b1aa76d7dd49e4a66c15d0f9a8bbd3ac50035002cdebc",
+        "rendered": true
+      },
+      "facets": {
+        "sha256": "c4ac0f29b13d353a0fb4a0b38b10d587e18f8926174c3297af755670da4d13dc",
+        "rendered": true
+      },
+      "geometry": {
+        "sha256": "07fb02a8f986781b86e0ecaa793cf47bf4cf1d71d31ad91ccefe440a843593a6",
+        "rendered": true
+      },
+      "grid": {
+        "sha256": "5bd3029eaf152b5a52a54d1c4ee1e85fe3b59d1dfda56a90c441ba38242c7c89",
+        "rendered": true
+      },
+      "identity": {
+        "sha256": "ecd4fecee83fba2bfb13d31163d4fc50b8b7f7c04c5a7668c0b51f2a54def3d6",
+        "rendered": true
+      },
+      "join": {
+        "sha256": "0422ec07a1f982df8ed4f0c322dcbfb9b849517732d45f2d3703d88410bd529d",
+        "rendered": true
+      },
+      "maps": {
+        "sha256": "dc20c3c273484ff3168d0362b1d15a4e994fdb92d4e7678570a473de2f048041",
+        "rendered": true
+      },
+      "matrix": {
+        "sha256": "3a7d25303bd1a98021933a84b619bf1e3c6f755d18ce4059970962dcd6f67352",
+        "rendered": true
+      },
+      "planes": {
+        "sha256": "1b11f04e47fa040055a53bc60940274981afcd07aa9be105a55d24f2c2c5f751",
+        "rendered": true
+      },
+      "scope": {
+        "sha256": "8707dbfb4783dde54f57c2f00cf776eaa7512eb0a38b7ed80ad1acfbf4fa840d",
+        "rendered": true
+      },
+      "translate": {
+        "sha256": "c37a39b63728f8fcbe39f4f516e7b758d7a342236aeba84ce8e6d74e9753465b",
+        "rendered": true
+      },
+      "variant": {
+        "sha256": "667519e05d21ec23a7ad74dacb7a5d4fd83a6845d9c00eea01cff8b34a755395",
+        "rendered": true
+      }
+    },
+    "lineStyles": {
+      "frame": {
+        "sha256": "e7984e56b3165873e09975b1816d0149642a3f7edb1e322b0ce6ce3a4f12b5d9",
+        "rendered": true
+      },
+      "tone": {
+        "sha256": "da11b9cba7d3891ce1e0f6dfb0f582205c54c4525ffd3d3cb837220183e32df8",
+        "rendered": true
+      },
+      "weight": {
+        "sha256": "439932bc9b6c1ee71731c768e7b5da32518b6ddaa297f068dac65d4b4f4e43f6",
+        "rendered": true
+      }
+    },
+    "typeColor": {
+      "apricot-mono": {
+        "sha256": "5f99975be8e7a62e5cb0ac98bddf4e1b2c6548afd77fcefbb0c564b6f84eec44",
+        "rendered": true
+      },
+      "apricot-sans": {
+        "sha256": "0130441eb970a0b0599fc5239210730f6ca41bf53b3af9166b681abc1deef37e",
+        "rendered": true
+      },
+      "apricot-serif": {
+        "sha256": "56537616b80202b5346d715d0ffd5a97bb94322f0e86957ba93ba4c64cb99cc5",
+        "rendered": true
+      },
+      "blue-mono": {
+        "sha256": "006e6a4ea4f39341767328086643b741b67dffb40cdd1247e8e3bbc7f596787e",
+        "rendered": true
+      },
+      "blue-sans": {
+        "sha256": "128ecd0cd093f190f986948d760c36339d91229c6988e1dc1677c98630e11548",
+        "rendered": true
+      },
+      "blue-serif": {
+        "sha256": "1fd3f1fb14c246b0b9db8c34c68027cf6d4e9fc66a41836b71c1f3e71ddaab2a",
+        "rendered": true
+      },
+      "mist-mono": {
+        "sha256": "f1358f4c53e9d90df45f9c6fa0a0f8376aa6c5eeae8e9240b8b1b6f860c8dbbc",
+        "rendered": true
+      },
+      "mist-sans": {
+        "sha256": "132464295e6c940d38696119ae500ebe83858fa62e9047cbe1d0692b5a283130",
+        "rendered": true
+      },
+      "mist-serif": {
+        "sha256": "c013d8899d8779a7a0120a86d9d146aa03080ec06a99bbefe2a09144aa6b5463",
+        "rendered": true
+      }
+    }
+  },
+  "antigravity": {
+    "archive": "output/paper-figure-antigravity-plugin.zip",
+    "sha256": "6d1cd12c5e6d194b25d682be65cbf023ea3fc8db9d2590a3c0639725cf20f243",
+    "files": 158,
+    "proofs": [
+      {
+        "file": "coarsening.svg",
+        "counts": {
+          "text": 75,
+          "groups": 13,
+          "images": 0,
+          "edges": 14
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "coarsening.pptx",
+        "counts": {
+          "sp": 78,
+          "cxnSp": 14,
+          "grpSp": 13,
+          "pic": 0,
+          "graphicFrame": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "token-encoding.svg",
+        "counts": {
+          "text": 25,
+          "groups": 4,
+          "images": 0,
+          "edges": 11
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "token-encoding.pptx",
+        "counts": {
+          "sp": 30,
+          "cxnSp": 11,
+          "grpSp": 4,
+          "pic": 0,
+          "graphicFrame": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "chirp.svg",
+        "counts": {
+          "text": 40,
+          "groups": 85,
+          "images": 0,
+          "edges": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "neighborhoods.svg",
+        "counts": {
+          "text": 17,
+          "groups": 9,
+          "images": 0,
+          "edges": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "neighborhoods.pptx",
+        "counts": {
+          "sp": 79,
+          "cxnSp": 0,
+          "grpSp": 9,
+          "pic": 0,
+          "graphicFrame": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "tracking-ablation.svg",
+        "counts": {
+          "text": 101,
+          "groups": 27,
+          "images": 0,
+          "edges": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "style-proof.svg",
+        "counts": {
+          "text": 20,
+          "groups": 0,
+          "images": 0,
+          "edges": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      },
+      {
+        "file": "style-proof.pptx",
+        "counts": {
+          "sp": 34,
+          "cxnSp": 0,
+          "grpSp": 0,
+          "pic": 0,
+          "graphicFrame": 0
+        },
+        "checksPassed": true,
+        "rendered": true
+      }
+    ],
+    "styleBooks": {
+      "venues": 18,
+      "papers": 75,
+      "presets": 138,
+      "palettes": 28,
+      "fonts": 11,
+      "lines": 3,
+      "scales": 3
+    },
+    "studies": {
+      "claim": {
+        "sha256": "1b4ce455dc9b2eb5eb91db55710d51e47f6af5d3719be65478caaa4f5d644c6b",
+        "rendered": true
+      },
+      "delta": {
+        "sha256": "bafc02f8c09c17dc030f023325c45a35167ee2e63787470b5ad8d4f06a7a12a0",
+        "rendered": true
+      },
+      "detail": {
+        "sha256": "616b76d70ed58541121cedbf0c7a60fc35c041230d2b3c4b07f90a8076046870",
+        "rendered": true
+      },
+      "event": {
+        "sha256": "aea5d093f552c50e7f932383bac4d8143b7105d7329c435fb2bc649c3a63f44f",
+        "rendered": true
+      },
+      "expand": {
+        "sha256": "72e50ce3291fc9938d9b1aa76d7dd49e4a66c15d0f9a8bbd3ac50035002cdebc",
+        "rendered": true
+      },
+      "facets": {
+        "sha256": "c4ac0f29b13d353a0fb4a0b38b10d587e18f8926174c3297af755670da4d13dc",
+        "rendered": true
+      },
+      "geometry": {
+        "sha256": "07fb02a8f986781b86e0ecaa793cf47bf4cf1d71d31ad91ccefe440a843593a6",
+        "rendered": true
+      },
+      "grid": {
+        "sha256": "5bd3029eaf152b5a52a54d1c4ee1e85fe3b59d1dfda56a90c441ba38242c7c89",
+        "rendered": true
+      },
+      "identity": {
+        "sha256": "ecd4fecee83fba2bfb13d31163d4fc50b8b7f7c04c5a7668c0b51f2a54def3d6",
+        "rendered": true
+      },
+      "join": {
+        "sha256": "0422ec07a1f982df8ed4f0c322dcbfb9b849517732d45f2d3703d88410bd529d",
+        "rendered": true
+      },
+      "maps": {
+        "sha256": "dc20c3c273484ff3168d0362b1d15a4e994fdb92d4e7678570a473de2f048041",
+        "rendered": true
+      },
+      "matrix": {
+        "sha256": "3a7d25303bd1a98021933a84b619bf1e3c6f755d18ce4059970962dcd6f67352",
+        "rendered": true
+      },
+      "planes": {
+        "sha256": "1b11f04e47fa040055a53bc60940274981afcd07aa9be105a55d24f2c2c5f751",
+        "rendered": true
+      },
+      "scope": {
+        "sha256": "8707dbfb4783dde54f57c2f00cf776eaa7512eb0a38b7ed80ad1acfbf4fa840d",
+        "rendered": true
+      },
+      "translate": {
+        "sha256": "c37a39b63728f8fcbe39f4f516e7b758d7a342236aeba84ce8e6d74e9753465b",
+        "rendered": true
+      },
+      "variant": {
+        "sha256": "667519e05d21ec23a7ad74dacb7a5d4fd83a6845d9c00eea01cff8b34a755395",
+        "rendered": true
+      }
+    },
+    "lineStyles": {
+      "frame": {
+        "sha256": "e7984e56b3165873e09975b1816d0149642a3f7edb1e322b0ce6ce3a4f12b5d9",
+        "rendered": true
+      },
+      "tone": {
+        "sha256": "da11b9cba7d3891ce1e0f6dfb0f582205c54c4525ffd3d3cb837220183e32df8",
+        "rendered": true
+      },
+      "weight": {
+        "sha256": "439932bc9b6c1ee71731c768e7b5da32518b6ddaa297f068dac65d4b4f4e43f6",
+        "rendered": true
+      }
+    },
+    "typeColor": {
+      "apricot-mono": {
+        "sha256": "5f99975be8e7a62e5cb0ac98bddf4e1b2c6548afd77fcefbb0c564b6f84eec44",
+        "rendered": true
+      },
+      "apricot-sans": {
+        "sha256": "0130441eb970a0b0599fc5239210730f6ca41bf53b3af9166b681abc1deef37e",
+        "rendered": true
+      },
+      "apricot-serif": {
+        "sha256": "56537616b80202b5346d715d0ffd5a97bb94322f0e86957ba93ba4c64cb99cc5",
+        "rendered": true
+      },
+      "blue-mono": {
+        "sha256": "006e6a4ea4f39341767328086643b741b67dffb40cdd1247e8e3bbc7f596787e",
+        "rendered": true
+      },
+      "blue-sans": {
+        "sha256": "128ecd0cd093f190f986948d760c36339d91229c6988e1dc1677c98630e11548",
+        "rendered": true
+      },
+      "blue-serif": {
+        "sha256": "1fd3f1fb14c246b0b9db8c34c68027cf6d4e9fc66a41836b71c1f3e71ddaab2a",
+        "rendered": true
+      },
+      "mist-mono": {
+        "sha256": "f1358f4c53e9d90df45f9c6fa0a0f8376aa6c5eeae8e9240b8b1b6f860c8dbbc",
+        "rendered": true
+      },
+      "mist-sans": {
+        "sha256": "132464295e6c940d38696119ae500ebe83858fa62e9047cbe1d0692b5a283130",
+        "rendered": true
+      },
+      "mist-serif": {
+        "sha256": "c013d8899d8779a7a0120a86d9d146aa03080ec06a99bbefe2a09144aa6b5463",
+        "rendered": true
+      }
+    }
+  }
+}

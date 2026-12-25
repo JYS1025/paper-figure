@@ -48,10 +48,10 @@ def boundary_state(node):
     return 'transparent' if fill==stroke=='transparent' else 'unspecified'
 
 def supported_endpoint(node,site):
-    if node.tag!=P.q('p:sp') or site not in ('0','1','2','3'):return False
+    if node.tag!=P.q('p:sp') or site not in {str(i) for i in P.sites(node).values()}:return False
     tr=P.xfrm(node);geom=node.find('p:spPr/a:prstGeom',P.NS)
     return (tr is not None and P.bounds(node) is not None and geom is not None
-            and geom.get('prst') in ('rect','roundRect')
+            and geom.get('prst') in ('rect','roundRect','ellipse')
             and float(tr.get('rot','0'))==0
             and not any(tr.get(k) in ('1','true') for k in ('flipH','flipV'))
             and identity_group_space(node))
@@ -96,7 +96,7 @@ def audit_tree(root,slide_number=1,tolerance_px=.5):
                 actual=[(x+w*(1-u if fx else u),y+h*(1-v if fy else v)) for u,v in (custom_points[0],custom_points[-1])]
             row['geometryStatus']='checked';row['endpointOffsetsPx']={}
             for label,(node,site),pt in zip(('from','to'),resolved,actual):
-                expected=P.anchor(P.bounds(node),site)
+                expected=P.anchor_for(node,site)
                 delta=max(abs(a-b) for a,b in zip(pt,expected))/P.EMU
                 row['endpointOffsetsPx'][label]=round(delta,5)
                 if delta>tolerance_px:row['reviewReasons'].append(label+':endpoint_offset')

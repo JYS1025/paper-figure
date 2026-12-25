@@ -1,0 +1,203 @@
+{
+  "review": "Native saved-file checks. PowerPoint files rendered via LibreOffice. All three datasets are synthetic.",
+  "figures": {
+    "triangulation": {
+      "svg": {
+        "renderer": "sharp 0.35.5 / librsvg 2.63.2",
+        "sourceSha256": "7ca9ee76267e652ec0f5fd6c923c06533c5a3302fe7f8d1fc80b8232e03256df",
+        "publicationWidthMm": 177.8,
+        "contractChecked": true,
+        "checksPassed": true,
+        "errors": [],
+        "warnings": [],
+        "counts": {
+          "text": 22,
+          "groups": 14,
+          "images": 0,
+          "edges": 0
+        }
+      },
+      "pptx": {
+        "renderer": "LibreOffice → PDF → Poppler",
+        "sourceSha256": "330bf7e8cf32dd9b276f6aab4753e6dd968f49dd0e5e915b11d5d4479b0125c1",
+        "publicationWidthMm": 177.8,
+        "contractChecked": true,
+        "checksPassed": true,
+        "errors": [],
+        "warnings": [],
+        "counts": {
+          "sp": 521,
+          "cxnSp": 0,
+          "grpSp": 14,
+          "pic": 0,
+          "graphicFrame": 0
+        },
+        "ooxmlValid": true,
+        "printedText": {
+          "page": 1,
+          "printedPtRange": [
+            5.59,
+            11.66
+          ],
+          "printedSizesPt": {
+            "5.59": 3,
+            "6.2": 3,
+            "8.33": 3,
+            "8.67": 3,
+            "9.68": 3,
+            "10.34": 18,
+            "10.66": 49,
+            "11.66": 4
+          },
+          "minimumReviewPt": 5.5,
+          "fonts": [
+            "LiberationSerif-Bold",
+            "LiberationSerif-BoldItalic",
+            "LiberationSerif-Italic"
+          ],
+          "missingCharacters": {},
+          "outsidePage": [],
+          "overlappingGlyphs": []
+        },
+        "connectorChecks": {
+          "connectors": 0,
+          "requiringRenderedReview": 0,
+          "geometryUnchecked": 0
+        }
+      },
+      "matchingTextLabels": 22
+    },
+    "adapter": {
+      "svg": {
+        "renderer": "sharp 0.35.5 / librsvg 2.63.2",
+        "sourceSha256": "fa9b93b340c91b695ea3b5ee3db40672e58f2356f48ca14f6588ad38c0444060",
+        "publicationWidthMm": 177.8,
+        "contractChecked": true,
+        "checksPassed": true,
+        "errors": [],
+        "warnings": [],
+        "counts": {
+          "text": 92,
+          "groups": 15,
+          "images": 0,
+          "edges": 8
+        }
+      },
+      "pptx": {
+        "renderer": "LibreOffice → PDF → Poppler",
+        "sourceSha256": "98c7f372f56ab17065fc1bee18daf31449eaf1042b1e2ca781d499f521d76d70",
+        "publicationWidthMm": 177.8,
+        "contractChecked": true,
+        "checksPassed": true,
+        "errors": [],
+        "warnings": [],
+        "counts": {
+          "sp": 228,
+          "cxnSp": 8,
+          "grpSp": 15,
+          "pic": 0,
+          "graphicFrame": 0
+        },
+        "ooxmlValid": true,
+        "printedText": {
+          "page": 1,
+          "printedPtRange": [
+            6.0,
+            11.34
+          ],
+          "printedSizesPt": {
+            "6.0": 11,
+            "7.99": 61,
+            "8.33": 40,
+            "8.67": 34,
+            "9.0": 10,
+            "9.68": 43,
+            "10.34": 36,
+            "11.0": 1,
+            "11.34": 3
+          },
+          "minimumReviewPt": 5.5,
+          "fonts": [
+            "LiberationMono",
+            "LiberationMono-Bold",
+            "LiberationSans",
+            "LiberationSans-Bold",
+            "LiberationSerif",
+            "LiberationSerif-Italic"
+          ],
+          "missingCharacters": {},
+          "outsidePage": [],
+          "overlappingGlyphs": []
+        },
+        "connectorChecks": {
+          "connectors": 8,
+          "requiringRenderedReview": 0,
+          "geometryUnchecked": 0
+        }
+      },
+      "matchingTextLabels": 92
+    },
+    "tracks": {
+      "svg": {
+        "renderer": "sharp 0.35.5 / librsvg 2.63.2",
+        "sourceSha256": "4969f4b33c59a9cf1368281ee46a48c07fcd12003ce0373a3ceef10000059108",
+        "publicationWidthMm": 183,
+        "contractChecked": true,
+        "checksPassed": true,
+        "errors": [],
+        "warnings": [],
+        "counts": {
+          "text": 55,
+          "groups": 27,
+          "images": 0,
+          "edges": 0
+        }
+      },
+      "pptx": {
+        "renderer": "LibreOffice → PDF → Poppler",
+        "sourceSha256": "f8d346ad49caa7b18f7d9bb23c93ffd4df5cd5695280146fdb7c733cfb334646",
+        "publicationWidthMm": 183,
+        "contractChecked": true,
+        "checksPassed": true,
+        "errors": [],
+        "warnings": [],
+        "counts": {
+          "sp": 290,
+          "cxnSp": 0,
+          "grpSp": 27,
+          "pic": 0,
+          "graphicFrame": 0
+        },
+        "ooxmlValid": true,
+        "printedText": {
+          "page": 1,
+          "printedPtRange": [
+            7.99,
+            9.67
+          ],
+          "printedSizesPt": {
+            "7.99": 163,
+            "8.33": 25,
+            "8.67": 38,
+            "9.33": 42,
+            "9.67": 3
+          },
+          "minimumReviewPt": 7.5,
+          "fonts": [
+            "LiberationSans",
+            "LiberationSans-Bold"
+          ],
+          "missingCharacters": {},
+          "outsidePage": [],
+          "overlappingGlyphs": []
+        },
+        "connectorChecks": {
+          "connectors": 0,
+          "requiringRenderedReview": 0,
+          "geometryUnchecked": 0
+        }
+      },
+      "matchingTextLabels": 55
+    }
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper Figure"
+  short_description: "Design editable paper figures in SVG or PowerPoint"
+  default_prompt: "Use $paper-figure to turn this method into an editable figure and verify it at the target publication width."

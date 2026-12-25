@@ -1,0 +1,34 @@
+{
+  "publicationWidthMm": 178,
+  "minBodyPt": 7.8,
+  "minScriptPt": 5.7,
+  "slides": [{
+    "nodes": {
+      "input1":"x1", "input2":"x2", "input3":"x3", "input4":"x4", "input5":"x5", "input6":"x6",
+      "kept2":"x2", "kept4":"x4", "kept5":"x5",
+      "encoder":"Shared\nencoder\nOne pass",
+      "encoded2":"h2", "encoded4":"h4", "encoded5":"h5",
+      "mean":"Mean\npooling", "representation":"z", "outputLabel":"Inference\noutput",
+      "trainingLabel":"Training only", "classifier":"Classifier", "prediction":"Predicted\nlabel", "loss":"Auxiliary\nloss", "target":"Target\nlabel",
+      "averagingRule":"z = (h2 + h4 + h5) / 3"
+    },
+    "edges": [
+      ["input2","kept2"], ["input4","kept4"], ["input5","kept5"],
+      ["sequence","encoder"], ["encoder","states"], ["states","mean"], ["mean","representation"],
+      {"from":"representation","to":"classifier","dashed":true},
+      ["classifier","prediction"], ["prediction","loss"], ["target","loss"]
+    ],
+    "exactEdges": true,
+    "groups": ["inputTokens","retainedTokens","encodedTokens","trainingOnly"],
+    "members": {
+      "inputTokens":["input1","input2","input3","input4","input5","input6"],
+      "retainedTokens":["sequence","kept2","kept4","kept5","sequenceTop","sequenceBottom"],
+      "encodedTokens":["states","encoded2","encoded4","encoded5"]
+    },
+    "fills": {
+      "input1":"#F3F5F6","input3":"#F3F5F6","input6":"#F3F5F6",
+      "input2":"#00665C","input4":"#00665C","input5":"#00665C","kept2":"#00665C","kept4":"#00665C","kept5":"#00665C"
+    },
+    "nativeOnly": true
+  }]
+}

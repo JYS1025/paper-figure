@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="88.9mm" height="51.8583mm" viewBox="0 0 252 147" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+  <title id="title">Common regions, separate scales</title>
+  <desc id="desc">Synthetic example. Six synthetic districts. At the marked district the height is 46 m and the standard deviation is 1 m.</desc>
+  <rect x="0" y="0" width="252" height="147" fill="#FFFFFF" stroke="none" stroke-width="0.65" id="paper" />
+  <g id="height">
+    <text x="63" y="13" fill="#142F40" font-size="9.5" text-anchor="middle" font-weight="bold">Height (m)</text>
+    <g id="field0-district0">
+      <path d="M12 32L43 24L50 54L7 63Z" fill="#DFEFEB" stroke="#FFFFFF" stroke-width="1.15" stroke-linejoin="round" />
+      <text x="28" y="46.25" fill="#142F40" font-size="9" text-anchor="middle" font-weight="bold">11</text>
+    </g>
+    <g id="field0-district1">
+      <path d="M43 24L73 29L80 64L50 54Z" fill="#297F76" stroke="#FFFFFF" stroke-width="1.15" stroke-linejoin="round" />
+      <circle cx="61.5" cy="42.75" r="10" fill="none" stroke="#FFFFFF" stroke-width="1" />
+      <text x="61.5" y="45.75" fill="#FFFFFF" font-size="9" text-anchor="middle" font-weight="bold">46</text>
+    </g>
+    <g id="field0-district2">
+      <path d="M73 29L113 25L110 59L80 64Z" fill="#034C47" stroke="#FFFFFF" stroke-width="1.15" stroke-linejoin="round" />
+      <text x="94" y="47.25" fill="#FFFFFF" font-size="9" text-anchor="middle" font-weight="bold">63</text>
+    </g>
+    <g id="field0-district3">
+      <path d="M7 63L50 54L38 92L19 88Z" fill="#98D0C5" stroke="#FFFFFF" stroke-width="1.15" stroke-linejoin="round" />
+      <text x="28.5" y="77.25" fill="#142F40" font-size="9" text-anchor="middle" font-weight="bold">34</text>
+    </g>
+    <g id="field0-district4">
+      <path d="M50 54L80 64L74 85L38 92Z" fill="#034C47" stroke="#FFFFFF" stroke-width="1.15" stroke-linejoin="round" />
+      <text x="60.5" y="76.75" fill="#FFFFFF" font-size="9" text-anchor="middle" font-weight="bold">71</text>
+    </g>
+    <g id="field0-district5">
+      <path d="M80 64L110 59L119 88L74 85Z" fill="#297F76" stroke="#FFFFFF" stroke-width="1.15" stroke-linejoin="round" />
+      <text x="95.75" y="77" fill="#FFFFFF" font-size="9" text-anchor="middle" font-weight="bold">57</text>
+    </g>
+    <rect x="12" y="103" width="25" height="7" fill="#DFEFEB" stroke="none" stroke-width="0.65" />
+    <rect x="37" y="103" width="25" height="7" fill="#98D0C5" stroke="none" stroke-width="0.65" />
+    <rect x="62" y="103" width="25" height="7" fill="#297F76" stroke="none" stroke-width="0.65" />
+    <rect x="87" y="103" width="25" height="7" fill="#034C47" stroke="none" stroke-width="0.65" />
+    <text x="12" y="121" fill="#455E6D" font-size="8" text-anchor="middle">0</text>
+    <text x="37" y="121" fill="#455E6D" font-size="8" text-anchor="middle">20</text>
+    <text x="62" y="121" fill="#455E6D" font-size="8" text-anchor="middle">40</text>
+    <text x="87" y="121" fill="#455E6D" font-size="8" text-anchor="middle">60</text>
+    <text x="112" y="121" fill="#455E6D" font-size="8" text-anchor="middle">80</text>
+  </g>
+  <g id="sd">
+    <text x="189" y="13" fill="#142F40" font-size="9.5" text-anchor="middle" font-weight="bold">Std. deviation (m)</text>
+    <g id="field1-district0">
+      <path d="M138 32L169 24L176 54L133 63Z" fill="#8660A1" stroke="#FFFFFF" stroke-width="1.15" stroke-linejoin="round" />
+      <text x="154" y="46.25" fill="#FFFFFF" font-size="9" text-anchor="middle" font-weight="bold">5</text>
+    </g>
+    <g id="field1-district1">
+      <path d="M169 24L199 29L206 64L176 54Z" fill="#EFEBF7" stroke="#FFFFFF" stroke-width="1.15" stroke-linejoin="round" />
+      <circle cx="187.5" cy="42.75" r="10" fill="none" stroke="#142F40" stroke-width="1" />
+      <text x="187.5" y="45.75" fill="#142F40" font-size="9" text-anchor="middle" font-weight="bold">1</text>
+    </g>
+    <g id="field1-district2">
+      <path d="M199 29L239 25L236 59L206 64Z" fill="#8660A1" stroke="#FFFFFF" stroke-width="1.15" stroke-linejoin="round" />
+      <text x="220" y="47.25" fill="#FFFFFF" font-size="9" text-anchor="middle" font-weight="bold">4</text>
+    </g>
+    <g id="field1-district3">
+      <path d="M133 63L176 54L164 92L145 88Z" fill="#C8B2DE" stroke="#FFFFFF" stroke-width="1.15" stroke-linejoin="round" />
+      <text x="154.5" y="77.25" fill="#142F40" font-size="9" text-anchor="middle" font-weight="bold">3</text>
+    </g>
+    <g id="field1-district4">
+      <path d="M176 54L206 64L200 85L164 92Z" fill="#C8B2DE" stroke="#FFFFFF" stroke-width="1.15" stroke-linejoin="round" />
+      <text x="186.5" y="76.75" fill="#142F40" font-size="9" text-anchor="middle" font-weight="bold">2</text>
+    </g>
+    <g id="field1-district5">
+      <path d="M206 64L236 59L245 88L200 85Z" fill="#4B2869" stroke="#FFFFFF" stroke-width="1.15" stroke-linejoin="round" />
+      <text x="221.75" y="77" fill="#FFFFFF" font-size="9" text-anchor="middle" font-weight="bold">7</text>
+    </g>
+    <rect x="138" y="103" width="25" height="7" fill="#EFEBF7" stroke="none" stroke-width="0.65" />
+    <rect x="163" y="103" width="25" height="7" fill="#C8B2DE" stroke="none" stroke-width="0.65" />
+    <rect x="188" y="103" width="25" height="7" fill="#8660A1" stroke="none" stroke-width="0.65" />
+    <rect x="213" y="103" width="25" height="7" fill="#4B2869" stroke="none" stroke-width="0.65" />
+    <text x="138" y="121" fill="#455E6D" font-size="8" text-anchor="middle">0</text>
+    <text x="163" y="121" fill="#455E6D" font-size="8" text-anchor="middle">2</text>
+    <text x="188" y="121" fill="#455E6D" font-size="8" text-anchor="middle">4</text>
+    <text x="213" y="121" fill="#455E6D" font-size="8" text-anchor="middle">6</text>
+    <text x="238" y="121" fill="#455E6D" font-size="8" text-anchor="middle">8</text>
+  </g>
+  <text x="126" y="140" fill="#455E6D" font-size="8.5" text-anchor="middle">Circles identify the same district.</text>
+</svg>

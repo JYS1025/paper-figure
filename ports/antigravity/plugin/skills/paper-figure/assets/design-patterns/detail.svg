@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="88.9mm" height="45.8611mm" viewBox="0 0 252 130" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+  <title id="title">Registered field of view and enlarged detail</title>
+  <desc id="desc">Synthetic example. The same landmark and a ten micrometre bar are mapped by the same transform in each view.</desc>
+  <rect x="0" y="0" width="252" height="130" fill="#FFFFFF" stroke="none" stroke-width="0.65" id="paper" />
+  <g id="field">
+    <text x="55" y="13" fill="#142F40" font-size="9.5" text-anchor="middle" font-weight="bold">Survey</text>
+    <rect x="5" y="22" width="100" height="80" fill="#EFF4F6" stroke="#8097A4" stroke-width="0.65" />
+    <circle cx="12" cy="31" r="2" fill="#006F68" stroke="none" stroke-width="0.7" id="field-p0" />
+    <circle cx="32" cy="34" r="3" fill="#006F68" stroke="none" stroke-width="0.7" id="field-p1" />
+    <circle cx="60" cy="36" r="2.6" fill="#006F68" stroke="none" stroke-width="0.7" id="field-p2" />
+    <circle cx="89" cy="31" r="2" fill="#006F68" stroke="none" stroke-width="0.7" id="field-p3" />
+    <circle cx="15" cy="49" r="3" fill="#006F68" stroke="none" stroke-width="0.7" id="field-p4" />
+    <circle cx="25" cy="51" r="2" fill="#006F68" stroke="none" stroke-width="0.7" id="field-p5" />
+    <circle cx="44" cy="50" r="2" fill="#006F68" stroke="none" stroke-width="0.7" id="field-p6" />
+    <circle cx="55" cy="54" r="3" fill="#006F68" stroke="none" stroke-width="0.7" id="field-p7" />
+    <circle cx="69" cy="47" r="2.3" fill="#006F68" stroke="none" stroke-width="0.7" id="field-p8" />
+    <circle cx="79" cy="60" r="2" fill="#006F68" stroke="none" stroke-width="0.7" id="field-p9" />
+    <circle cx="95" cy="51" r="2.5" fill="#006F68" stroke="none" stroke-width="0.7" id="field-p10" />
+    <circle cx="23" cy="67" r="3" fill="#006F68" stroke="none" stroke-width="0.7" id="field-p11" />
+    <circle cx="46" cy="70" r="2.2" fill="#006F68" stroke="none" stroke-width="0.7" id="field-p12" />
+    <circle cx="60" cy="70" r="2.8" fill="#AB4916" stroke="none" stroke-width="0.7" id="field-p13" />
+    <circle cx="60" cy="70" r="4.6" fill="none" stroke="#AB4916" stroke-width="0.85" />
+    <circle cx="73" cy="69" r="2" fill="#006F68" stroke="none" stroke-width="0.7" id="field-p14" />
+    <circle cx="91" cy="75" r="3.5" fill="#006F68" stroke="none" stroke-width="0.7" id="field-p15" />
+    <circle cx="30" cy="87" r="2" fill="#006F68" stroke="none" stroke-width="0.7" id="field-p16" />
+    <circle cx="55" cy="94" r="2.8" fill="#006F68" stroke="none" stroke-width="0.7" id="field-p17" />
+    <circle cx="79" cy="87" r="2" fill="#006F68" stroke="none" stroke-width="0.7" id="field-p18" />
+    <circle cx="12" cy="82" r="2.2" fill="#006F68" stroke="none" stroke-width="0.7" id="field-p19" />
+    <path d="M5 114L15 114" fill="none" stroke="#142F40" stroke-width="1.8" stroke-linejoin="round" id="field-scale" />
+    <text x="20" y="117" fill="#142F40" font-size="8.5" text-anchor="start">10 µm</text>
+  </g>
+  <g id="detail">
+    <text x="197" y="13" fill="#142F40" font-size="9.5" text-anchor="middle" font-weight="bold">2× detail</text>
+    <rect x="147" y="22" width="100" height="80" fill="#EFF4F6" stroke="#8097A4" stroke-width="0.65" />
+    <circle cx="165" cy="38" r="4" fill="#006F68" stroke="none" stroke-width="0.7" id="detail-p6" />
+    <circle cx="187" cy="46" r="6" fill="#006F68" stroke="none" stroke-width="0.7" id="detail-p7" />
+    <circle cx="215" cy="32" r="4.6" fill="#006F68" stroke="none" stroke-width="0.7" id="detail-p8" />
+    <circle cx="235" cy="58" r="4" fill="#006F68" stroke="none" stroke-width="0.7" id="detail-p9" />
+    <circle cx="169" cy="78" r="4.4" fill="#006F68" stroke="none" stroke-width="0.7" id="detail-p12" />
+    <circle cx="197" cy="78" r="5.6" fill="#AB4916" stroke="none" stroke-width="0.7" id="detail-p13" />
+    <circle cx="197" cy="78" r="9.2" fill="none" stroke="#AB4916" stroke-width="0.85" />
+    <circle cx="223" cy="76" r="4" fill="#006F68" stroke="none" stroke-width="0.7" id="detail-p14" />
+    <path d="M147 114L167 114" fill="none" stroke="#142F40" stroke-width="1.8" stroke-linejoin="round" id="detail-scale" />
+    <text x="172" y="117" fill="#142F40" font-size="8.5" text-anchor="start">10 µm</text>
+  </g>
+  <g id="crop">
+    <rect x="35" y="42" width="50" height="40" fill="none" stroke="#AB4916" stroke-width="1" />
+    <path d="M85 42L147 22" fill="none" stroke="#AB4916" stroke-width="0.75" stroke-linejoin="round" />
+    <path d="M85 82L147 102" fill="none" stroke="#AB4916" stroke-width="0.75" stroke-linejoin="round" />
+  </g>
+</svg>

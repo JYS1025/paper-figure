@@ -1,0 +1,13 @@
+id,regime,rmse_mm,latency_ms
+S4,drift,1.78,8.9
+S3,steady,1.30,10.2
+S0,drift,2.15,8.2
+S1,steady,1.62,6.1
+S2,drift,1.39,9.3
+S5,drift,1.21,12.4
+S3,drift,1.96,10.5
+S2,steady,1.49,9.1
+S4,steady,1.24,8.8
+S1,drift,,6.3
+S0,steady,1.42,8.0
+S5,steady,1.29,12.0

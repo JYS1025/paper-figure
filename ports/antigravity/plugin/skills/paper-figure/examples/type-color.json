@@ -1,0 +1,175 @@
+{
+  "schema": "paper-figure.type-color.v1",
+  "observations": {
+    "mamba-f3": {
+      "citation": "Mamba Fig. 3",
+      "cropLock": "642d453deaf14ec2eb46ddcdf74ec0be425b0ef32754256cd94e51cc523de4af",
+      "colors": [
+        {
+          "role": "projection",
+          "rgb": "#E2F0D9",
+          "xywh": [28.4, 14.3, 10.8, 7.2]
+        },
+        {
+          "role": "sequence transform",
+          "rgb": "#DEEBF7",
+          "xywh": [57.3, 55.7, 6.4, 7.1]
+        },
+        {
+          "role": "nonlinearity",
+          "rgb": "#FBE5D6",
+          "xywh": [32.8, 25.4, 2.0, 5.1]
+        }
+      ],
+      "type": [
+        {
+          "role": "legend",
+          "face": "OpenSans-Regular",
+          "pt": 6.16,
+          "rgb": "#000000",
+          "xywh": [89.162, 51.719, 9.584, 2.65]
+        },
+        {
+          "role": "operators",
+          "face": "OpenSansCondensed-Bold",
+          "pt": 8.22,
+          "rgb": "#000000",
+          "xywh": [11.187, 57.539, 3.422, 3.346]
+        },
+        {
+          "role": "block names",
+          "face": "OpenSans-SemiBold",
+          "pt": 10.27,
+          "rgb": "#000000",
+          "xywh": [62.492, 92.185, 8.014, 4.388]
+        }
+      ]
+    },
+    "vggt-f2": {
+      "citation": "VGGT Fig. 2",
+      "cropLock": "9e6bbbc80fdc4aa74d22117e80a53a1833f1ff679eaab6db560b45ef9bb30d7c",
+      "colors": [
+        {
+          "role": "first frame",
+          "rgb": "#F4B183",
+          "xywh": [17.7, 24.4, 1.8, 4.9]
+        },
+        {
+          "role": "second frame",
+          "rgb": "#A9D18E",
+          "xywh": [17.7, 48.8, 1.8, 4.9]
+        },
+        {
+          "role": "third frame",
+          "rgb": "#9DC3E6",
+          "xywh": [17.7, 72.9, 1.8, 4.9]
+        }
+      ],
+      "type": [
+        {
+          "role": "stage label",
+          "face": "TimesNewRomanPSMT",
+          "pt": 7.49,
+          "rgb": "#000000",
+          "xywh": [85.218, 5.048, 5.111, 2.837]
+        },
+        {
+          "role": "token annotation",
+          "face": "TimesNewRomanPSMT",
+          "pt": 6.09,
+          "rgb": "#C55A11",
+          "xywh": [24.161, 11.685, 3.573, 1.57]
+        }
+      ]
+    },
+    "flamingo-f3": {
+      "citation": "Flamingo Fig. 3",
+      "cropLock": "859071d1e8b6da913453bf499023fa3349e0919be1650ef41999d362307cc4a7",
+      "colors": [
+        {
+          "role": "frozen block",
+          "rgb": "#6D9EEB",
+          "xywh": [52.7, 39.3, 37.5, 5.8]
+        },
+        {
+          "role": "new block",
+          "rgb": "#E6D6FF",
+          "xywh": [52.7, 26.0, 37.5, 6.4]
+        },
+        {
+          "role": "container",
+          "rgb": "#E0F0FF",
+          "xywh": [44.6, 16.4, 54.0, 39.5]
+        }
+      ],
+      "type": [
+        {
+          "role": "content",
+          "face": "RobotoMono-Regular",
+          "pt": 7.33,
+          "rgb": "#000000",
+          "xywh": [7.656, 6.793, 10.645, 3.12]
+        },
+        {
+          "role": "heading",
+          "face": "RobotoMono-Bold",
+          "pt": 6.67,
+          "rgb": "#000000",
+          "xywh": [42.48, 73.045, 10.695, 2.836]
+        }
+      ]
+    }
+  },
+  "inks": {
+    "text": "#172734",
+    "outline": "#334655",
+    "guide": "#AAB6BD",
+    "paper": "#FFFFFF"
+  },
+  "palettes": {
+    "mist": {
+      "source": "mamba-f3",
+      "name": "옅은 면",
+      "note": "투영·시퀀스 변환·비선형 연산을 나타내는 세 색입니다. 밝기가 매우 비슷해 흑백에서는 선과 글자가 중요합니다."
+    },
+    "apricot": {
+      "source": "vggt-f2",
+      "name": "중간 채도",
+      "note": "세 프레임에 반복된 색입니다. 같은 항목이 어디로 옮겨 갔는지 추적할 때 쓰고, 해당 항목의 순서나 기호를 함께 남깁니다."
+    },
+    "blue": {
+      "source": "flamingo-f3",
+      "name": "파랑 강조",
+      "note": "고정 층, 새 층, 배경에서 뽑은 색입니다. 첫 항목이 다른 둘보다 무거워 보입니다. 세 항목을 동등하게 다뤄야 한다면 이 차이가 적합한지 확인하세요."
+    }
+  },
+  "faces": {
+    "sans": {
+      "source": "mamba-f3",
+      "name": "산세리프",
+      "family": "Open Sans, Arial, Helvetica, Liberation Sans, sans-serif",
+      "note": "원문은 범례와 내부 연산명의 글씨 폭이 다릅니다. 여기서는 한 계열의 일반 폭으로 통일하고 제목과 결과만 굵게 뒀습니다."
+    },
+    "serif": {
+      "source": "vggt-f2",
+      "name": "세리프",
+      "family": "Times New Roman, Times, Liberation Serif, serif",
+      "note": "원문의 단계명과 같은 계열입니다. 숫자와 소문자가 차지하는 면적, 가는 획이 축소 후에도 남는지 비교해 보세요."
+    },
+    "mono": {
+      "source": "flamingo-f3",
+      "name": "고정폭",
+      "family": "Roboto Mono, Menlo, Consolas, Liberation Mono, monospace",
+      "note": "원문에서는 긴 모듈명과 예시 문장을 고정폭으로 썼습니다. 숫자의 자릿수는 잘 맞지만 긴 단어에 필요한 가로폭도 커집니다."
+    }
+  },
+  "roles": {
+    "panel": [11, 700],
+    "heading": [10, 700],
+    "row": [8.5, 400],
+    "cell": [9, 400],
+    "key": [8.5, 700],
+    "result": [9.5, 700]
+  },
+  "widthMM": 88.9
+}

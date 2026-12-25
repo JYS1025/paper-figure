@@ -1,5 +1,7 @@
 # Install Paper Figure
 
+Use a local checkout or the ZIP files from the desired revision to test unreleased changes. Remote commands follow the published branch. The CLI and plugin installation records below predate version 2.
+
 Codex and Claude use the [skills CLI](https://github.com/vercel-labs/skills), requiring Node.js **22.20+** and Git. Antigravity uses its plugin bundle (`agy plugin install` for Antigravity CLI, or copying the plugin folder for Antigravity App 2.0 / IDE). The commands fetch files from GitHub without a manual ZIP download.
 
 ## Public installation
@@ -89,9 +91,17 @@ The earlier [installation verification record](cli-install-validation.json) chec
 
 ## Runtime and image setup
 
-Installation places files; it does not install authoring dependencies or add a renderer. Codex and Antigravity use their available host image tools by default. Claude uses direct native authoring. No external-service menu or credential check appears during ordinary setup. See [host workflows](claude-image-generation.md).
+All three editions start from the scientific source and code. Direct SVG can be authored with no PowerPoint dependency. Only a requested [image workflow](claude-image-generation.md) calls for image tools. No image credentials are checked during ordinary use. Installation places files and leaves runtime dependencies to the host.
 
-The portable engine uses Node.js 20+, Python 3.10+ and public dependencies. The Codex engine uses its host's bundled runtime. See the [README requirements](../README.md#2-check-the-required-tools), [Claude environment](../ports/claude/paper-figure/references/claude-environment.md) and [Antigravity environment](../ports/antigravity/plugin/skills/paper-figure/references/antigravity-environment.md).
+| Goal | Tools |
+|---|---|
+| Build an SVG using the examples | Recent Node.js LTS. `node examples/chirp.mjs OUT` or `node examples/coarsening.mjs OUT svg` |
+| Inspect SVG | Python 3.10+ with `lxml`. Run `python3 scripts/svg.py FILE.svg` |
+| Preview SVG | Python with `lxml` and Pillow plus Node with `sharp`. Use `NODE_PATH` for a shared installation |
+| Build PPTX | Codex host with Presentations and Artifact Tool, or PptxGenJS in either portable edition. Both use Python with `lxml` and Pillow |
+| Review PPTX | LibreOffice with Poppler, plus `pdfplumber` for measured text. A compatible saved-file renderer can supply an independent preview |
+
+In a portable skill directory, `node scripts/preflight.mjs --svg` checks the local SVG proof tools and `node scripts/preflight.mjs` checks slide authoring. When packages are missing, use available host packages first. For allowed local installs, see the [Claude environment](../ports/claude/paper-figure/references/claude-environment.md) or [Antigravity environment](../ports/antigravity/plugin/skills/paper-figure/references/antigravity-environment.md). For Codex, see [runtime and finalization](../skills/paper-figure/references/codex-environment.md). Confirm capabilities in the actual host before reporting success.
 
 ## ZIP installation
 
@@ -117,7 +127,7 @@ cp -R /path/to/extracted/paper-figure ~/.gemini/config/plugins/paper-figure
 | Wrong authoring engine | Check the loaded entry-point path. Install the edition-specific directory; check for an existing `.agents/skills/paper-figure` collision in Antigravity. |
 | Old edits disappear after update | Restore your backup; installation replaces the selected copy. |
 | Skill is missing in claude.ai | Local CLI installation does not upload a cloud account skill; use the Claude ZIP. |
-| Host image tool is unavailable | Report the actual limitation and discuss retrying that tool, using a supplied image, or an appropriate direct-native route. |
+| Host image tool is unavailable | Continue direct drawing. If the imagery itself was requested, identify any missing asset and keep that scope explicit. |
 
 For an existing checkout, Codex/Claude also accept local source paths:
 

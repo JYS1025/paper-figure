@@ -1,0 +1,30 @@
+{
+  "publicationWidthMm": 177.8,
+  "minBodyPt": 7.5,
+  "minScriptPt": 5.5,
+  "slides": [
+    {
+      "nodes": {
+        "a-title": "Input views",
+        "b-title": "Feature maps",
+        "c-title": "Peak scores",
+        "d-title": "Ray intersection",
+        "world-coords": "X = (0, 0, 2.2)"
+      },
+      "groups": [
+        "view-1",
+        "view-2",
+        "view-3",
+        "projection-1",
+        "projection-2",
+        "projection-3",
+        "reconstructed-scene"
+      ],
+      "fills": {
+        "camera-1": "#F4B183",
+        "camera-2": "#A9D18E",
+        "camera-3": "#9DC3E6"
+      }
+    }
+  ]
+}

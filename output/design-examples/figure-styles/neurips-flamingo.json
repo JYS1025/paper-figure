@@ -1,0 +1,172 @@
+{
+  "schema": "paper-figure.style.v1",
+  "id": "flamingo-f3",
+  "name": "neurips-flamingo",
+  "note": "파랑은 고정 모듈, 연보라는 새로 학습하는 층, 옅은 하늘색은 공통 영역이다. 상태를 글자로도 표시한다.",
+  "options": {
+    "palette": "blue",
+    "font": "mono",
+    "lines": "frame",
+    "scale": "standard"
+  },
+  "evidence": {
+    "venue": "NeurIPS",
+    "paperCount": 10,
+    "figureCount": 16,
+    "paper": {
+      "name": "Flamingo",
+      "year": 2022,
+      "edition": "학회 공개본",
+      "publication": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/960a172bc7fbf0177ccccbb411a7d800-Abstract-Conference.html"
+    },
+    "figure": 3,
+    "fonts": [
+      "Roboto Mono"
+    ],
+    "observation": "Roboto Mono 보통체 7.33 pt와 굵은 6.67 pt가 공존한다. 굵은 표제는 더 작아도 잘 보인다. 파란 블록 위 검은 글자와 긴 고정폭 문자열을 한 쌍으로 시험한다.",
+    "rule": "scope",
+    "apply": "상태 표식을 제거해도 신호 경로가 온전해야 한다. 학습하지 않는 모듈을 실행되지 않는 모듈처럼 비우지 않는다.",
+    "title": "실행과 업데이트를 따로 표시한다",
+    "draw": "연산선과 상태 표식에 서로 다른 시각 수단을 쓴다. 회귀선은 바깥으로 돌리고 그 선이 전하는 데이터나 갱신 상태를 적는다.",
+    "check": "추론 상태에서 학습 전용 요소를 가려도 필요한 입력이 남는가? 고정이 실행 중단처럼 보이지 않는가?",
+    "switch": "같은 블록의 유한 반복을 되먹임으로 표현하면 없는 순환이 생길 수 있다."
+  },
+  "palette": {
+    "name": "고정 층과 추가 층",
+    "kind": "sampled",
+    "source": "flamingo-f3",
+    "colors": {
+      "frozen": {
+        "fill": "#6D9EEB",
+        "stroke": "#172734",
+        "accent": "#364F75",
+        "text": "#172734"
+      },
+      "learned": {
+        "fill": "#E6D6FF",
+        "stroke": "#172734",
+        "accent": "#736B7F",
+        "text": "#172734"
+      },
+      "container": {
+        "fill": "#E0F0FF",
+        "stroke": "#172734",
+        "accent": "#70787F",
+        "text": "#172734"
+      }
+    },
+    "neutral": {
+      "canvas": "#FFFFFF",
+      "ink": "#172734",
+      "connector": "#334655",
+      "surface": "#F2F4F6",
+      "secondary_text": "#465863",
+      "stroke": "#687785"
+    },
+    "samples": {
+      "frozen": {
+        "role": "고정 언어 블록",
+        "xywh": [
+          52.7,
+          39.3,
+          37.5,
+          5.8
+        ]
+      },
+      "learned": {
+        "role": "새로 학습하는 층",
+        "xywh": [
+          52.7,
+          26,
+          37.5,
+          6.4
+        ]
+      },
+      "container": {
+        "role": "전체 영역",
+        "xywh": [
+          44.6,
+          16.4,
+          54,
+          39.5
+        ]
+      }
+    },
+    "cropLock": "859071d1e8b6da913453bf499023fa3349e0919be1650ef41999d362307cc4a7",
+    "reference": {
+      "id": "flamingo-f3",
+      "figure": 3,
+      "venue": "NeurIPS",
+      "name": "Flamingo",
+      "year": 2022,
+      "edition": "학회 공개본",
+      "publication": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/960a172bc7fbf0177ccccbb411a7d800-Abstract-Conference.html"
+    }
+  },
+  "type": {
+    "families": [
+      "Roboto Mono",
+      "Menlo",
+      "Consolas",
+      "Liberation Mono",
+      "monospace"
+    ],
+    "roles": {
+      "panel": [
+        11,
+        700
+      ],
+      "heading": [
+        10,
+        700
+      ],
+      "row": [
+        8.5,
+        400
+      ],
+      "cell": [
+        9,
+        400
+      ],
+      "key": [
+        8.5,
+        700
+      ],
+      "result": [
+        9.5,
+        700
+      ]
+    },
+    "units": "pt at final print size"
+  },
+  "lines": {
+    "source": "mamba-f3",
+    "roles": {
+      "grid": {
+        "pt": 0.514,
+        "rgb": "#000000"
+      },
+      "module": {
+        "pt": 0.514,
+        "rgb": "#000000"
+      },
+      "frame": {
+        "pt": 1.156,
+        "rgb": "#000000"
+      },
+      "flow": {
+        "pt": 0.77,
+        "rgb": "#000000"
+      }
+    },
+    "reference": {
+      "id": "mamba-f3",
+      "figure": 3,
+      "venue": "COLM",
+      "name": "Mamba",
+      "year": 2024,
+      "edition": "arXiv 2312.00752v2",
+      "publication": "https://openreview.net/forum?id=tEYskw1VY2"
+    }
+  }
+}

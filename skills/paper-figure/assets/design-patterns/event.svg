@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="88.9mm" height="49.7417mm" viewBox="0 0 252 141" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+  <title id="title">Two events on one force trace</title>
+  <desc id="desc">Synthetic example. Events are attached to samples at 1.25 and 3.5 seconds. Labels can move independently of the samples.</desc>
+  <rect x="0" y="0" width="252" height="141" fill="#FFFFFF" stroke="none" stroke-width="0.65" id="paper" />
+  <g id="axes">
+    <text x="4" y="12" fill="#142F40" font-size="9" text-anchor="start" font-weight="bold">Force (N)</text>
+    <text x="16" y="112" fill="#455E6D" font-size="8.5" text-anchor="end">0</text>
+    <path d="M24 109L239 109" fill="none" stroke="#8097A4" stroke-width="0.55" stroke-linejoin="round" />
+    <text x="16" y="84" fill="#455E6D" font-size="8.5" text-anchor="end">2</text>
+    <path d="M24 81L239 81" fill="none" stroke="#CCD8DD" stroke-width="0.55" stroke-linejoin="round" />
+    <text x="16" y="56" fill="#455E6D" font-size="8.5" text-anchor="end">4</text>
+    <path d="M24 53L239 53" fill="none" stroke="#CCD8DD" stroke-width="0.55" stroke-linejoin="round" />
+    <path d="M24 109L24 112" fill="none" stroke="#8097A4" stroke-width="0.65" stroke-linejoin="round" />
+    <text x="24" y="123" fill="#142F40" font-size="8.5" text-anchor="middle">0</text>
+    <path d="M67 109L67 112" fill="none" stroke="#8097A4" stroke-width="0.65" stroke-linejoin="round" />
+    <text x="67" y="123" fill="#142F40" font-size="8.5" text-anchor="middle">1</text>
+    <path d="M110 109L110 112" fill="none" stroke="#8097A4" stroke-width="0.65" stroke-linejoin="round" />
+    <text x="110" y="123" fill="#142F40" font-size="8.5" text-anchor="middle">2</text>
+    <path d="M153 109L153 112" fill="none" stroke="#8097A4" stroke-width="0.65" stroke-linejoin="round" />
+    <text x="153" y="123" fill="#142F40" font-size="8.5" text-anchor="middle">3</text>
+    <path d="M196 109L196 112" fill="none" stroke="#8097A4" stroke-width="0.65" stroke-linejoin="round" />
+    <text x="196" y="123" fill="#142F40" font-size="8.5" text-anchor="middle">4</text>
+    <path d="M239 109L239 112" fill="none" stroke="#8097A4" stroke-width="0.65" stroke-linejoin="round" />
+    <text x="239" y="123" fill="#142F40" font-size="8.5" text-anchor="middle">5</text>
+    <text x="131" y="137" fill="#142F40" font-size="8.5" text-anchor="middle" font-weight="bold">Time (s)</text>
+  </g>
+  <g id="measured-samples">
+    <path d="M24 109L34.75 109L45.5 107.6L56.25 109L67 107.6L77.75 89.4L88.5 54.4L99.25 41.8L110 47.4L120.75 53L131.5 50.2L142.25 47.4L153 53L163.75 58.6L174.5 75.4L185.25 103.4L196 107.6L206.75 109L217.5 107.6L228.25 109L239 109" fill="none" stroke="#006F68" stroke-width="1.4" stroke-linejoin="round" id="force" />
+  </g>
+  <g id="contact">
+    <path d="M71 36L77.75 36L77.75 89.4" fill="none" stroke="#AB4916" stroke-width="0.8" stroke-linejoin="round" id="Contact-leader" />
+    <circle cx="77.75" cy="89.4" r="3.3" fill="#AB4916" stroke="#FFFFFF" stroke-width="0.9" />
+    <text x="57" y="19" fill="#AB4916" font-size="9" text-anchor="start" font-weight="bold">Contact</text>
+    <text x="57" y="30" fill="#455E6D" font-size="8.5" text-anchor="start">1.25 s</text>
+  </g>
+  <g id="release">
+    <path d="M213 36L174.5 36L174.5 75.4" fill="none" stroke="#AB4916" stroke-width="0.8" stroke-linejoin="round" id="Release-leader" />
+    <circle cx="174.5" cy="75.4" r="3.3" fill="#AB4916" stroke="#FFFFFF" stroke-width="0.9" />
+    <text x="199" y="19" fill="#AB4916" font-size="9" text-anchor="start" font-weight="bold">Release</text>
+    <text x="199" y="30" fill="#455E6D" font-size="8.5" text-anchor="start">3.50 s</text>
+  </g>
+</svg>

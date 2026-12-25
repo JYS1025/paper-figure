@@ -1,0 +1,5110 @@
+{
+  "schema": "paper-figure.style-books.v1",
+  "venues": {
+    "cvpr": {
+      "name": "CVPR",
+      "aliases": [],
+      "focus": "프레임을 추적할 때는 VGGT, 토큰의 생략과 복원은 MAE, 결과의 국소 확대는 Marigold를 참고하세요.",
+      "papers": 19,
+      "figures": 28,
+      "featured": 7,
+      "fontPapers": {
+        "Times New Roman": 5,
+        "Nimbus Roman No9 L": 4,
+        "Arial": 2,
+        "Calibri": 2,
+        "AvenirNextCyr-Demi": 1,
+        "GeorgiaPro-Regular": 1,
+        "Helvetica": 1,
+        "Helvetica Neue": 1,
+        "Liberation Sans": 1,
+        "Liberation Serif": 1,
+        "STIXGeneral-Regular": 1
+      }
+    },
+    "iccv": {
+      "name": "ICCV",
+      "aliases": [],
+      "focus": "블록 대안은 DiT, 공간 해상도는 Swin, 예시와 전체 결과의 구분은 SAM에서 살펴보세요.",
+      "papers": 7,
+      "figures": 16,
+      "featured": 5,
+      "fontPapers": {
+        "Nimbus Roman No9 L": 3,
+        "Arial": 2,
+        "Helvetica": 2,
+        "Times New Roman": 2,
+        "Avenir-Book": 1,
+        "Baskerville": 1,
+        "CMR5": 1,
+        "LinLibertine": 1,
+        "LinLibertineB": 1,
+        "LinLibertineBI": 1
+      }
+    },
+    "icml": {
+      "name": "ICML",
+      "aliases": [],
+      "focus": "CLIP의 두 사례는 입력 간 대응과 부호 있는 변화량을 따로 다룹니다. 반복 과정은 GNS와 Whisper를 비교하세요.",
+      "papers": 6,
+      "figures": 11,
+      "featured": 4,
+      "fontPapers": {
+        "Arial": 3,
+        "DejaVu Sans": 2,
+        "Helvetica": 2,
+        "Helvetica Neue": 2,
+        "Times New Roman": 2,
+        "CMBX10": 1,
+        "CMCSC10": 1,
+        "CMMI10": 1,
+        "CMMI5": 1,
+        "CMMI7": 1,
+        "CMMI9": 1,
+        "CMR10": 1,
+        "CMR5": 1,
+        "CMR7": 1,
+        "Courier New": 1,
+        "GoogleSans18pt-Bold": 1,
+        "GoogleSans18pt-BoldItalic": 1,
+        "GoogleSans18pt-Italic": 1,
+        "GoogleSans18pt-Regular": 1,
+        "Nimbus Roman No9 L": 1,
+        "Roboto": 1,
+        "Verdana": 1
+      }
+    },
+    "neurips": {
+      "name": "NeurIPS",
+      "aliases": [
+        "NIPS"
+      ],
+      "focus": "학습 여부와 신호 경로는 Flamingo, 자원과 실행 시간의 근거는 FlashAttention에서 분리해 읽으세요.",
+      "papers": 10,
+      "figures": 16,
+      "featured": 2,
+      "fontPapers": {
+        "Arial": 2,
+        "Nimbus Roman No9 L": 2,
+        "CMBX10": 1,
+        "CMBX7": 1,
+        "CMMI10": 1,
+        "CMMI5": 1,
+        "CMMI7": 1,
+        "CMR5": 1,
+        "CMR7": 1,
+        "CMR9": 1,
+        "Consolas": 1,
+        "Helvetica Neue": 1,
+        "Lora-Bold": 1,
+        "Myriad Pro": 1,
+        "Roboto Mono": 1,
+        "STIXGeneral-Bold": 1,
+        "STIXGeneral-Regular": 1,
+        "Times New Roman": 1
+      }
+    },
+    "nature": {
+      "name": "Nature",
+      "aliases": [
+        "네이처"
+      ],
+      "focus": "사례와 집계는 AlphaFold, 반복 실험의 공통축은 Aurora, 행과 열의 방향은 FlyWire에서 확인하세요.",
+      "papers": 10,
+      "figures": 24,
+      "featured": 7,
+      "fontPapers": {
+        "Helvetica Neue": 10
+      }
+    },
+    "nature-methods": {
+      "name": "Nature Methods",
+      "aliases": [
+        "Nat Methods",
+        "Nat Meth"
+      ],
+      "focus": "Kilosort4처럼 조건별 결과를 연결하거나 Squidpy처럼 같은 단면에서 다른 양을 비교할 수 있습니다.",
+      "papers": 2,
+      "figures": 4,
+      "featured": 1,
+      "fontPapers": {
+        "Graphik Naturel": 1,
+        "Helvetica": 1,
+        "Whitney-Bold2": 1,
+        "Whitney-Bold5": 1
+      }
+    },
+    "nature-ecology-evolution": {
+      "name": "Nature Ecology & Evolution",
+      "aliases": [
+        "Nat Ecol Evol",
+        "Nature Ecology and Evolution"
+      ],
+      "focus": "Canopy 사례에서 예측량과 불확실성은 서로 다른 범례로, 연도별 같은 양은 공통 척도로 읽습니다.",
+      "papers": 1,
+      "figures": 3,
+      "featured": 1,
+      "fontPapers": {
+        "Graphik Naturel": 1
+      }
+    },
+    "nature-neuroscience": {
+      "name": "Nature Neuroscience",
+      "aliases": [
+        "Nat Neurosci"
+      ],
+      "focus": "Rastermap은 정렬된 행과 시간축을 서로 다른 패널과 공유합니다. 각 축이 어디까지 이어지는지 정하세요.",
+      "papers": 1,
+      "figures": 3,
+      "featured": 1,
+      "fontPapers": {
+        "Graphik Naturel": 1
+      }
+    },
+    "iclr": {
+      "name": "ICLR",
+      "aliases": [],
+      "focus": "ViT의 반복 블록, MeshGraphNets의 공간 비교, LoRA의 행렬 정규화 중 필요한 관계를 고르세요.",
+      "papers": 3,
+      "figures": 5,
+      "featured": 1,
+      "fontPapers": {
+        "DejaVu Sans": 2,
+        "Myriad Pro": 1
+      }
+    },
+    "ieee-vis": {
+      "name": "IEEE VIS",
+      "aliases": [
+        "VIS"
+      ],
+      "focus": "CNN Explainer의 세부 확대와 reVISit의 조건별 응답 정렬에서 독자가 따라갈 한 항목을 고르세요.",
+      "papers": 3,
+      "figures": 5,
+      "featured": 1,
+      "fontPapers": {
+        "Roboto": 1,
+        "SFProDisplay-Bold": 1,
+        "SFProDisplay-Semibold": 1,
+        "SanFranciscoDisplay-Heavy": 1,
+        "SanFranciscoDisplay-Semibold": 1
+      }
+    },
+    "rss": {
+      "name": "RSS",
+      "aliases": [
+        "Robotics Science and Systems"
+      ],
+      "focus": "정책 비교는 Diffusion Policy의 좌표를, 동작 사진과 곡선은 ALOHA의 시간 기준을 참고하세요.",
+      "papers": 4,
+      "figures": 9,
+      "featured": 2,
+      "fontPapers": {
+        "Arial": 1,
+        "Nunito": 1,
+        "Roboto": 1
+      }
+    },
+    "scientific-data": {
+      "name": "Scientific Data",
+      "aliases": [
+        "Sci Data"
+      ],
+      "focus": "Reef Cover의 관측 층과 GLOBMAP의 차이 지도를 구분하세요. 관측값에 쓰인 색과 도식의 주석은 따로 정합니다.",
+      "papers": 3,
+      "figures": 4,
+      "featured": 1,
+      "fontPapers": {}
+    },
+    "colm": {
+      "name": "COLM",
+      "aliases": [],
+      "focus": "Mamba의 두 대안을 나란히 비교할지, 시간에 따른 상태 갱신을 따라갈지 정하세요.",
+      "papers": 1,
+      "figures": 2,
+      "featured": 1,
+      "fontPapers": {
+        "Muli-Light": 1,
+        "Open Sans": 1,
+        "Open Sans Condensed": 1
+      }
+    },
+    "corl": {
+      "name": "CoRL",
+      "aliases": [],
+      "focus": "RT-2에서 텍스트 응답이 실제 행동으로 옮겨갈 때 표현과 단위가 달라지는 경계를 확인하세요.",
+      "papers": 1,
+      "figures": 1,
+      "featured": 0,
+      "fontPapers": {
+        "Helvetica Neue": 1
+      }
+    },
+    "eccv": {
+      "name": "ECCV",
+      "aliases": [],
+      "focus": "DETR에서 질의의 정체성과 공간 반응의 세기를 각각 어떻게 읽는지 확인하세요.",
+      "papers": 1,
+      "figures": 2,
+      "featured": 0,
+      "fontPapers": {
+        "DejaVu Sans": 1,
+        "Helvetica": 1,
+        "Helvetica Neue": 1
+      }
+    },
+    "naacl": {
+      "name": "NAACL",
+      "aliases": [
+        "NAACL-HLT"
+      ],
+      "focus": "BERT의 입력과 임베딩처럼 같은 위치를 공유하는 열을 정렬하고 특수 토큰까지 세어 보세요.",
+      "papers": 1,
+      "figures": 1,
+      "featured": 0,
+      "fontPapers": {
+        "Arial": 1,
+        "Verdana": 1
+      }
+    },
+    "siggraph": {
+      "name": "SIGGRAPH",
+      "aliases": [],
+      "focus": "TokenVerse에서 학습과 적용 시 달라지는 경로와 결과 예시를 배열하는 기준을 따로 살펴보세요.",
+      "papers": 1,
+      "figures": 2,
+      "featured": 1,
+      "fontPapers": {
+        "AmericanTypewriter": 1,
+        "Times New Roman": 1,
+        "Times-BoldItalic": 1,
+        "Times-Roman": 1
+      }
+    },
+    "tmlr": {
+      "name": "TMLR",
+      "aliases": [],
+      "focus": "DINOv2에서 특징 지도의 색 좌표와 과제별 성능 지표가 각각 어디까지 비교 가능한지 확인하세요.",
+      "papers": 1,
+      "figures": 2,
+      "featured": 0,
+      "fontPapers": {
+        "STIXGeneral-Regular": 1
+      }
+    }
+  },
+  "papers": {
+    "vggt": {
+      "name": "VGGT",
+      "year": 2025,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/CVPR2025/html/Wang_VGGT_Visual_Geometry_Grounded_Transformer_CVPR_2025_paper.html"
+    },
+    "mae": {
+      "name": "MAE",
+      "year": 2022,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/CVPR2022/html/He_Masked_Autoencoders_Are_Scalable_Vision_Learners_CVPR_2022_paper.html"
+    },
+    "video-depth": {
+      "name": "Video Depth Anything",
+      "year": 2025,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/CVPR2025/html/Chen_Video_Depth_Anything_Consistent_Depth_Estimation_for_Super-Long_Videos_CVPR_2025_paper.html"
+    },
+    "convnext": {
+      "name": "ConvNeXt",
+      "year": 2022,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/CVPR2022/html/Liu_A_ConvNet_for_the_2020s_CVPR_2022_paper.html"
+    },
+    "ldm": {
+      "name": "Latent Diffusion",
+      "year": 2022,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/CVPR2022/html/Rombach_High-Resolution_Image_Synthesis_With_Latent_Diffusion_Models_CVPR_2022_paper.html"
+    },
+    "flowformer": {
+      "name": "FlowFormer++",
+      "year": 2023,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/CVPR2023/html/Shi_FlowFormer_Masked_Cost_Volume_Autoencoding_for_Pretraining_Optical_Flow_Estimation_CVPR_2023_paper.html"
+    },
+    "odise": {
+      "name": "ODISE",
+      "year": 2023,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/CVPR2023/html/Xu_Open-Vocabulary_Panoptic_Segmentation_With_Text-to-Image_Diffusion_Models_CVPR_2023_paper.html"
+    },
+    "foundationpose": {
+      "name": "FoundationPose",
+      "year": 2024,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/CVPR2024/html/Wen_FoundationPose_Unified_6D_Pose_Estimation_and_Tracking_of_Novel_Objects_CVPR_2024_paper.html"
+    },
+    "motioncrafter": {
+      "name": "MotionCrafter",
+      "year": 2026,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/CVPR2026/html/Zhu_MotionCrafter_Dense_Geometry_and_Motion_Reconstruction_with_a_4D_VAE_CVPR_2026_paper.html"
+    },
+    "pixelsplat": {
+      "name": "pixelSplat",
+      "year": 2024,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/CVPR2024/html/Charatan_pixelSplat_3D_Gaussian_Splats_from_Image_Pairs_for_Scalable_Generalizable_CVPR_2024_paper.html"
+    },
+    "d4rt": {
+      "name": "D4RT",
+      "year": 2026,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_Efficiently_Reconstructing_Dynamic_Scenes_One_D4RT_at_a_Time_CVPR_2026_paper.html"
+    },
+    "must3r": {
+      "name": "MUSt3R",
+      "year": 2025,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/CVPR2025/html/Cabon_MUSt3R_Multi-view_Network_for_Stereo_3D_Reconstruction_CVPR_2025_paper.html"
+    },
+    "p3sim": {
+      "name": "P3Sim",
+      "year": 2026,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/CVPR2026/html/Lee_Perceptual_3D_Simulation_With_Physical_World_Modeling_CVPR_2026_paper.html"
+    },
+    "o-voxel": {
+      "name": "O-Voxel",
+      "year": 2026,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/CVPR2026/html/Xiang_Native_and_Compact_Structured_Latents_for_3D_Generation_CVPR_2026_paper.html"
+    },
+    "marigold": {
+      "name": "Marigold",
+      "year": 2024,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/CVPR2024/html/Ke_Repurposing_Diffusion-Based_Image_Generators_for_Monocular_Depth_Estimation_CVPR_2024_paper.html"
+    },
+    "gs-slam": {
+      "name": "Gaussian Splatting SLAM",
+      "year": 2024,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/CVPR2024/html/Matsuki_Gaussian_Splatting_SLAM_CVPR_2024_paper.html"
+    },
+    "sgsst": {
+      "name": "SGSST",
+      "year": 2025,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/CVPR2025/html/Galerne_SGSST_Scaling_Gaussian_Splatting_Style_Transfer_CVPR_2025_paper.html"
+    },
+    "depth-anything": {
+      "name": "Depth Anything",
+      "year": 2024,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/CVPR2024/html/Yang_Depth_Anything_Unleashing_the_Power_of_Large-Scale_Unlabeled_Data_CVPR_2024_paper.html"
+    },
+    "dinov": {
+      "name": "DINOv",
+      "year": 2024,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/CVPR2024/html/Li_Visual_In-Context_Prompting_CVPR_2024_paper.html"
+    },
+    "swin": {
+      "name": "Swin Transformer",
+      "year": 2021,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/ICCV2021/html/Liu_Swin_Transformer_Hierarchical_Vision_Transformer_Using_Shifted_Windows_ICCV_2021_paper.html"
+    },
+    "dit": {
+      "name": "DiT",
+      "year": 2023,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/ICCV2023/html/Peebles_Scalable_Diffusion_Models_with_Transformers_ICCV_2023_paper.html"
+    },
+    "controlnet": {
+      "name": "ControlNet",
+      "year": 2023,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/ICCV2023/html/Zhang_Adding_Conditional_Control_to_Text-to-Image_Diffusion_Models_ICCV_2023_paper.html"
+    },
+    "dino": {
+      "name": "DINO",
+      "year": 2021,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/ICCV2021/html/Caron_Emerging_Properties_in_Self-Supervised_Vision_Transformers_ICCV_2021_paper.html"
+    },
+    "sam": {
+      "name": "Segment Anything",
+      "year": 2023,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/ICCV2023/html/Kirillov_Segment_Anything_ICCV_2023_paper.html"
+    },
+    "humans4d": {
+      "name": "Humans in 4D",
+      "year": 2023,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/ICCV2023/html/Goel_Humans_in_4D_Reconstructing_and_Tracking_Humans_with_Transformers_ICCV_2023_paper.html"
+    },
+    "mipnerf": {
+      "name": "Mip-NeRF",
+      "year": 2021,
+      "edition": "학회 공개본",
+      "publication": "https://openaccess.thecvf.com/content/ICCV2021/html/Barron_Mip-NeRF_A_Multiscale_Representation_for_Anti-Aliasing_Neural_Radiance_Fields_ICCV_2021_paper.html"
+    },
+    "gns": {
+      "name": "Graph Network Simulator",
+      "year": 2020,
+      "edition": "학회 공개본",
+      "publication": "https://proceedings.mlr.press/v119/sanchez-gonzalez20a.html"
+    },
+    "whisper": {
+      "name": "Whisper",
+      "year": 2023,
+      "edition": "학회 공개본",
+      "publication": "https://proceedings.mlr.press/v202/radford23a.html"
+    },
+    "vit22b": {
+      "name": "ViT-22B",
+      "year": 2023,
+      "edition": "학회 공개본",
+      "publication": "https://proceedings.mlr.press/v202/dehghani23a.html"
+    },
+    "blip": {
+      "name": "BLIP-2",
+      "year": 2023,
+      "edition": "학회 공개본",
+      "publication": "https://proceedings.mlr.press/v202/li23q.html"
+    },
+    "clip": {
+      "name": "CLIP",
+      "year": 2021,
+      "edition": "학회 공개본",
+      "publication": "https://proceedings.mlr.press/v139/radford21a.html"
+    },
+    "palm": {
+      "name": "PaLM-E",
+      "year": 2023,
+      "edition": "학회 공개본",
+      "publication": "https://proceedings.mlr.press/v202/driess23a.html"
+    },
+    "videomae": {
+      "name": "VideoMAE",
+      "year": 2022,
+      "edition": "학회 공개본",
+      "publication": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/416f9cb3276121c42eebb86352a4354a-Abstract-Conference.html"
+    },
+    "decision-transformer": {
+      "name": "Decision Transformer",
+      "year": 2021,
+      "edition": "학회 공개본",
+      "publication": "https://proceedings.neurips.cc/paper_files/paper/2021/hash/7f489f642a0ddb10272b5c31057f0663-Abstract.html"
+    },
+    "mixer": {
+      "name": "MLP-Mixer",
+      "year": 2021,
+      "edition": "학회 공개본",
+      "publication": "https://proceedings.neurips.cc/paper_files/paper/2021/hash/cba0a4ee5ccd02fda0fe3f9a3e7b89fe-Abstract.html"
+    },
+    "transformer": {
+      "name": "Transformer",
+      "year": 2017,
+      "edition": "학회 공개본",
+      "publication": "https://papers.nips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html"
+    },
+    "flamingo": {
+      "name": "Flamingo",
+      "year": 2022,
+      "edition": "학회 공개본",
+      "publication": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/960a172bc7fbf0177ccccbb411a7d800-Abstract-Conference.html"
+    },
+    "cot": {
+      "name": "Chain of Thought",
+      "year": 2022,
+      "edition": "학회 공개본",
+      "publication": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/9d5609613524ecf4f15af0f7b31abca4-Abstract-Conference.html"
+    },
+    "ddpm": {
+      "name": "DDPM",
+      "year": 2020,
+      "edition": "학회 공개본",
+      "publication": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/4c5bcfec8584af0d967f1ab10179ca4b-Abstract.html"
+    },
+    "stylegan3": {
+      "name": "StyleGAN3",
+      "year": 2021,
+      "edition": "학회 공개본",
+      "publication": "https://proceedings.neurips.cc/paper_files/paper/2021/hash/076ccd93ad68be51f23707988e934906-Abstract.html"
+    },
+    "flashattention": {
+      "name": "FlashAttention",
+      "year": 2022,
+      "edition": "학회 공개본",
+      "publication": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/67d57c32e20fd0a7a302cb81d36e40d5-Abstract-Conference.html"
+    },
+    "gated-attention": {
+      "name": "Gated Attention",
+      "year": 2025,
+      "edition": "학회 공개본",
+      "publication": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/904e89bb4e632e75fb47f093b620b257-Abstract-Conference.html"
+    },
+    "alphafold": {
+      "name": "AlphaFold",
+      "year": 2021,
+      "edition": "NLM · PMC8371605.1",
+      "publication": "https://doi.org/10.1038/s41586-021-03819-2"
+    },
+    "dreamer": {
+      "name": "Dreamer",
+      "year": 2025,
+      "edition": "NLM · PMC12003158.1",
+      "publication": "https://doi.org/10.1038/s41586-025-08744-2"
+    },
+    "alphatensor": {
+      "name": "AlphaTensor",
+      "year": 2022,
+      "edition": "NLM · PMC9534758.1",
+      "publication": "https://doi.org/10.1038/s41586-022-05172-4"
+    },
+    "microns": {
+      "name": "MICrONS",
+      "year": 2025,
+      "edition": "NLM · PMC11981939.1",
+      "publication": "https://doi.org/10.1038/s41586-025-08790-w"
+    },
+    "stam": {
+      "name": "STAM",
+      "year": 2025,
+      "edition": "NLM · PMC12422980.1",
+      "publication": "https://doi.org/10.1038/s41586-025-09211-8"
+    },
+    "pangu-weather": {
+      "name": "Pangu-Weather",
+      "year": 2023,
+      "edition": "NLM · PMC10356604.1",
+      "publication": "https://doi.org/10.1038/s41586-023-06185-3"
+    },
+    "mouse-cortex": {
+      "name": "Mouse visual cortex",
+      "year": 2025,
+      "edition": "NLM · PMC11981947.1",
+      "publication": "https://doi.org/10.1038/s41586-025-08840-3"
+    },
+    "ocean": {
+      "name": "Global Fishing Watch",
+      "year": 2024,
+      "edition": "NLM · PMC10764273.1",
+      "publication": "https://doi.org/10.1038/s41586-023-06825-8"
+    },
+    "aurora": {
+      "name": "Aurora",
+      "year": 2025,
+      "edition": "NLM · PMC12119322.1",
+      "publication": "https://doi.org/10.1038/s41586-025-09005-y"
+    },
+    "flywire": {
+      "name": "FlyWire",
+      "year": 2024,
+      "edition": "NLM · PMC11446842.1",
+      "publication": "https://doi.org/10.1038/s41586-024-07558-y"
+    },
+    "kilosort4": {
+      "name": "Kilosort4",
+      "year": 2024,
+      "edition": "NLM · PMC11093732.1",
+      "publication": "https://doi.org/10.1038/s41592-024-02232-7"
+    },
+    "squidpy": {
+      "name": "Squidpy",
+      "year": 2022,
+      "edition": "NLM · PMC8828470.1",
+      "publication": "https://doi.org/10.1038/s41592-021-01358-2"
+    },
+    "canopy": {
+      "name": "Canopy height",
+      "year": 2023,
+      "edition": "NLM · PMC10627820.1",
+      "publication": "https://doi.org/10.1038/s41559-023-02206-6"
+    },
+    "rastermap": {
+      "name": "Rastermap",
+      "year": 2025,
+      "edition": "NLM · PMC11706777.1",
+      "publication": "https://doi.org/10.1038/s41593-024-01783-4"
+    },
+    "vit": {
+      "name": "ViT",
+      "year": 2021,
+      "edition": "arXiv 2010.11929v2",
+      "publication": "https://openreview.net/forum?id=YicbFdNTTy"
+    },
+    "meshgraphnets": {
+      "name": "MeshGraphNets",
+      "year": 2021,
+      "edition": "arXiv 2010.03409v4",
+      "publication": "https://openreview.net/forum?id=roNqYL0_XP"
+    },
+    "lora": {
+      "name": "LoRA",
+      "year": 2022,
+      "edition": "arXiv 2106.09685v2",
+      "publication": "https://openreview.net/forum?id=nZeVKeeFYf9"
+    },
+    "cnnexplainer": {
+      "name": "CNN Explainer",
+      "year": 2020,
+      "edition": "arXiv 2004.15004v3",
+      "publication": "https://content.ieeevis.org/year/2020/paper_f-vast-1080.html"
+    },
+    "conceptviz": {
+      "name": "ConceptViz",
+      "year": 2025,
+      "edition": "arXiv 2509.20376v1",
+      "publication": "https://doi.org/10.1109/TVCG.2025.3634806"
+    },
+    "revisit2": {
+      "name": "ReVISit 2",
+      "year": 2025,
+      "edition": "University of Utah · 저자 공개본",
+      "publication": "https://doi.org/10.1109/TVCG.2025.3633896"
+    },
+    "fast": {
+      "name": "FAST",
+      "year": 2025,
+      "edition": "학회 공개본",
+      "publication": "https://www.roboticsproceedings.org/rss21/p012.html"
+    },
+    "diffusion-policy": {
+      "name": "Diffusion Policy",
+      "year": 2023,
+      "edition": "학회 공개본",
+      "publication": "https://www.roboticsproceedings.org/rss19/p026.html"
+    },
+    "feast": {
+      "name": "FEAST",
+      "year": 2025,
+      "edition": "학회 공개본",
+      "publication": "https://www.roboticsproceedings.org/rss21/p083.html"
+    },
+    "aloha": {
+      "name": "ALOHA · ACT",
+      "year": 2023,
+      "edition": "학회 공개본",
+      "publication": "https://roboticsproceedings.org/rss19/p016.html"
+    },
+    "reef-cover": {
+      "name": "Reef Cover",
+      "year": 2021,
+      "edition": "NLM · PMC8329285.1",
+      "publication": "https://doi.org/10.1038/s41597-021-00958-z"
+    },
+    "habitat": {
+      "name": "Habitat mapping",
+      "year": 2020,
+      "edition": "NLM · PMC7406504.1",
+      "publication": "https://doi.org/10.1038/s41597-020-00599-8"
+    },
+    "globmap": {
+      "name": "GLOBMAP",
+      "year": 2024,
+      "edition": "NLM · PMC11294532.1",
+      "publication": "https://doi.org/10.1038/s41597-024-03671-9"
+    },
+    "mamba": {
+      "name": "Mamba",
+      "year": 2024,
+      "edition": "arXiv 2312.00752v2",
+      "publication": "https://openreview.net/forum?id=tEYskw1VY2"
+    },
+    "rt2": {
+      "name": "RT-2",
+      "year": 2023,
+      "edition": "학회 공개본",
+      "publication": "https://proceedings.mlr.press/v229/zitkovich23a.html"
+    },
+    "detr": {
+      "name": "DETR",
+      "year": 2020,
+      "edition": "학회 공개본",
+      "publication": "https://www.ecva.net/papers/eccv_2020/papers_ECCV/html/832_ECCV_2020_paper.php"
+    },
+    "bert": {
+      "name": "BERT",
+      "year": 2019,
+      "edition": "학회 공개본",
+      "publication": "https://aclanthology.org/N19-1423/"
+    },
+    "tokenverse": {
+      "name": "TokenVerse",
+      "year": 2025,
+      "edition": "arXiv 2501.12224v1",
+      "publication": "https://doi.org/10.1145/3730843"
+    },
+    "dino2": {
+      "name": "DINOv2",
+      "year": 2024,
+      "edition": "arXiv 2304.07193v2",
+      "publication": "https://openreview.net/forum?id=a68SUt6zFt"
+    }
+  },
+  "presets": {
+    "vggt-f2": {
+      "venue": "cvpr",
+      "paper": "vggt",
+      "figure": 2,
+      "category": "모델 구조",
+      "title": "공통 표현에서 갈라지는 출력",
+      "rule": "identity",
+      "featured": true,
+      "apply": "같은 색을 추적하면 소속 프레임을, 별도 표식을 추적하면 출력 헤드를 읽을 수 있어야 한다. 프레임 정체성과 토큰 종류를 한 가지 색으로 함께 표현하지 않는다.",
+      "observedFonts": [
+        "Times New Roman"
+      ],
+      "observation": "일반 단계명은 검은 Times New Roman 약 7.5 pt다. 카메라 토큰을 덧붙이는 짧은 문구만 약 6.1 pt 주황으로 기호에 연결한다. 색을 따라 읽지 않아도 삽입 위치가 보이게 한다.",
+      "options": {
+        "palette": "apricot",
+        "font": "serif",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "mae-f1": {
+      "venue": "cvpr",
+      "paper": "mae",
+      "figure": 1,
+      "category": "모델 구조",
+      "title": "패치 수로 그린 비대칭 구조",
+      "rule": "identity",
+      "featured": true,
+      "apply": "삭제와 복원이 모두 보이도록 하나의 선택 인덱스로 두 배열을 만든다. 축약 기호가 있는 열에서 보이는 칸 수만 세어 마스킹 비율을 추정하지 않는다.",
+      "observedFonts": [
+        "Arial"
+      ],
+      "observation": "입출력 이름과 두 연산명이 모두 Arial 6.33 pt다. 글자를 키워 차례를 강조할 필요가 없을 때는 이름의 위치와 토큰 열의 청록·회색·산호색 변화를 먼저 쓴다.",
+      "options": {
+        "palette": "mae",
+        "font": "arial",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "video-depth-f2": {
+      "venue": "cvpr",
+      "paper": "video-depth",
+      "figure": 2,
+      "category": "모델 구조",
+      "title": "전체 경로와 시간 처리 모듈",
+      "rule": "expand",
+      "featured": false,
+      "apply": "상세도에 나타나는 피처 레벨이 입력 프레임 순서로 읽히지 않도록 축 이름을 바꾼다.",
+      "observedFonts": [],
+      "observation": "",
+      "options": {
+        "palette": "blue-apricot",
+        "font": "sans",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "convnext-f4": {
+      "venue": "cvpr",
+      "paper": "convnext",
+      "figure": 4,
+      "category": "모델 구조",
+      "title": "같은 폭에서 비교한 세 블록",
+      "rule": "variant",
+      "featured": false,
+      "apply": "같은 폭은 비교 틀로 쓰되 실제로 다른 깊이를 억지로 맞추려고 없는 단계를 끼워 넣지 않는다.",
+      "observedFonts": [
+        "Helvetica"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "helvetica",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "ldm-f3": {
+      "venue": "cvpr",
+      "paper": "ldm",
+      "figure": 3,
+      "category": "모델 구조",
+      "title": "세 영역으로 나눈 확산 모델",
+      "rule": "scope",
+      "featured": false,
+      "apply": "면은 어디에 속하는지, 선은 무엇이 이동하는지 답하게 한다. 색면 경계가 시간 순서로 오인되지 않게 한다.",
+      "observedFonts": [
+        "Arial"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "celadon-blush",
+        "font": "arial",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "flowformer-f2": {
+      "venue": "cvpr",
+      "paper": "flowformer",
+      "figure": 2,
+      "category": "모델 구조",
+      "title": "학습 경로별 화살표",
+      "rule": "scope",
+      "featured": false,
+      "apply": "공통 경로 하나를 두 학습 단계에서 따라간다. 조그만 범례에만 의존하는 구간은 경로 옆에 짧게 표기한다.",
+      "observedFonts": [
+        "Calibri"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "sage-lavender",
+        "font": "sans",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "odise-f2": {
+      "venue": "cvpr",
+      "paper": "odise",
+      "figure": 2,
+      "category": "방법·과정",
+      "title": "이미지와 문장이 합류하는 곳",
+      "rule": "scope",
+      "featured": false,
+      "apply": "대체 가능한 입력을 동시에 필요한 두 입력으로 그리지 않는다. 각 손실이 어느 출력에 닿는지도 확인한다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "teal-coral",
+        "font": "neue",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "foundationpose-f2": {
+      "venue": "cvpr",
+      "paper": "foundationpose",
+      "figure": 2,
+      "category": "방법·과정",
+      "title": "복잡한 학습 과정을 나눈 네 구역",
+      "rule": "scope",
+      "featured": false,
+      "apply": "한 번만 만드는 자료와 사례마다 반복하는 연산을 분리한다. 절 번호는 독서 안내에만 쓴다.",
+      "observedFonts": [],
+      "observation": "",
+      "options": {
+        "palette": "cyan-lilac",
+        "font": "sans",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "motioncrafter-f2": {
+      "venue": "cvpr",
+      "paper": "motioncrafter",
+      "figure": 2,
+      "category": "방법·과정",
+      "title": "장면 표현과 영상의 두 경로",
+      "rule": "scope",
+      "featured": false,
+      "apply": "학습 보조 도해가 배포 중 필요한 추가 입력처럼 연결되어 있지 않은지 본다.",
+      "observedFonts": [
+        "Calibri"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "blue-apricot",
+        "font": "sans",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "pixelsplat-f3": {
+      "venue": "cvpr",
+      "paper": "pixelsplat",
+      "figure": 3,
+      "category": "개념 도해",
+      "title": "분포와 공간 좌표의 대응",
+      "rule": "translate",
+      "featured": true,
+      "apply": "각 대응의 ID는 보존하고 가로축의 의미는 새로 적는다. 확률 분포의 봉우리를 선택된 공간 좌표로 단정하지 않는다.",
+      "observedFonts": [],
+      "observation": "검은 식에서 광선별 아래첨자만 빨강·파랑·초록으로 이어진다. 아래첨자의 문자 자체로도 광선을 구별할 수 있어야 한다. 보이는 수식의 서체명은 확인되지 않았다.",
+      "options": {
+        "palette": "teal-coral",
+        "font": "serif",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "d4rt-f1": {
+      "venue": "cvpr",
+      "paper": "d4rt",
+      "figure": 1,
+      "category": "방법·과정",
+      "title": "입력 질의와 3D 출력의 대응",
+      "rule": "translate",
+      "featured": true,
+      "apply": "공유 표현과 질의별 출력을 구분한다. 서로 독립적인 질의를 시간 순으로 잇거나 결과 전체를 하나의 물리량으로 묶지 않는다.",
+      "observedFonts": [],
+      "observation": "짙은 세 가지 궤적과 대조되도록 연산 이름은 크림색 바탕에 검게 썼다. 큰 글자와 연결선 설명은 7.25 pt와 5.18 pt로 갈린다. 내부 식별자만 남아 있어 서체 계열은 단정할 수 없다.",
+      "options": {
+        "palette": "amethyst-honey",
+        "font": "sans",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "must3r-f2": {
+      "venue": "cvpr",
+      "paper": "must3r",
+      "figure": 2,
+      "category": "방법·과정",
+      "title": "짧은 경로와 장면 복원",
+      "rule": "translate",
+      "featured": false,
+      "apply": "중간 결과에 어느 좌표계인지 붙인다. 같은 점 모양을 쓴다는 이유로 국소 좌표와 전역 좌표를 겹치지 않는다.",
+      "observedFonts": [
+        "Liberation Sans",
+        "Liberation Serif"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "blue-apricot",
+        "font": "sans",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "p3sim-f2": {
+      "venue": "cvpr",
+      "paper": "p3sim",
+      "figure": 2,
+      "category": "개념 도해",
+      "title": "공간과 시간의 조합",
+      "rule": "translate",
+      "featured": false,
+      "apply": "큐브 하나의 시간·위치·종류를 일렬 표현의 인덱스에서 거꾸로 찾는다. 흐린 면이 미래인지 누락인지 밝힌다.",
+      "observedFonts": [],
+      "observation": "",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "sans",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "pixelsplat-f2": {
+      "venue": "cvpr",
+      "paper": "pixelsplat",
+      "figure": 2,
+      "category": "개념 도해",
+      "title": "카메라와 나무의 상대 크기",
+      "rule": "geometry",
+      "featured": false,
+      "apply": "투영점이 같아야 하는 경우 먼저 광선을 계산한다. 물체 크기를 눈대중으로 맞춰 설명할 관계를 깨지 않는다.",
+      "observedFonts": [],
+      "observation": "",
+      "options": {
+        "palette": "moss-clay",
+        "font": "serif",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "o-voxel-f3": {
+      "venue": "cvpr",
+      "paper": "o-voxel",
+      "figure": 3,
+      "category": "개념 도해",
+      "title": "형상과 재질을 표현하는 두 과정",
+      "rule": "planes",
+      "featured": false,
+      "apply": "두 경로에서 같은 셀을 찾을 수 있게 한다. 행이 바뀌며 진행 방향이 반전되는 지점을 분명히 표시한다.",
+      "observedFonts": [
+        "Times New Roman",
+        "AvenirNextCyr-Demi"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "plum-sand",
+        "font": "serif",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "marigold-f1": {
+      "venue": "cvpr",
+      "paper": "marigold",
+      "figure": 1,
+      "category": "결과 비교",
+      "title": "평면 추정에서 입체 장면까지",
+      "rule": "detail",
+      "featured": true,
+      "apply": "모든 열에 결과가 있는 구간과 사례를 골라 확대한 구간을 나눈다. 화살표 대신 열 맞춤만 쓰면 다른 사례를 가리키기 쉽다.",
+      "observedFonts": [],
+      "observation": "수많은 객체명을 생략하고 동일한 칸 너비와 붉은 연결선으로 읽는 순서를 만든다. 깊이의 연속색을 장식색으로 가져오지 않는다. 척도가 중요하면 행 이름과 단위를 여백에 붙인다.",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "serif",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "marigold-f4": {
+      "venue": "cvpr",
+      "paper": "marigold",
+      "figure": 4,
+      "category": "결과 비교",
+      "title": "작게 표시한 차이의 위치",
+      "rule": "detail",
+      "featured": false,
+      "apply": "표시가 실제 경계를 가리지 않게 하고 기준 자료가 없는 픽셀을 낮은 측정값과 분리한다.",
+      "observedFonts": [
+        "Nimbus Roman No9 L"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "serif",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "flowformer-f4": {
+      "venue": "cvpr",
+      "paper": "flowformer",
+      "figure": 4,
+      "category": "결과 비교",
+      "title": "움직임 오차를 가리키는 화살표",
+      "rule": "detail",
+      "featured": false,
+      "apply": "한 장면에 관심 영역이 둘이면 식별자와 화살표 끝을 별도로 확인한다. 색만으로 두 영역을 하나로 묶지 않는다.",
+      "observedFonts": [
+        "Nimbus Roman No9 L"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "serif",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "gs-slam-f4": {
+      "venue": "cvpr",
+      "paper": "gs-slam",
+      "figure": 4,
+      "category": "결과 비교",
+      "title": "같은 영역을 확대한 세 열",
+      "rule": "detail",
+      "featured": false,
+      "apply": "캡처 좌표를 한 번만 정해 모든 열에 적용한다. 확대 띠가 다음 장면의 첫 줄로 보이지 않게 간격을 달리한다.",
+      "observedFonts": [
+        "GeorgiaPro-Regular"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "serif",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "d4rt-f6": {
+      "venue": "cvpr",
+      "paper": "d4rt",
+      "figure": 6,
+      "category": "결과 비교",
+      "title": "대각선으로 나눈 같은 장면",
+      "rule": "detail",
+      "featured": false,
+      "apply": "분할선이 가린 부분을 두 확대도에서 모두 볼 수 있어야 한다. 공간 정합이 확인되지 않으면 분할 합성을 피한다.",
+      "observedFonts": [
+        "Nimbus Roman No9 L"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "serif",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "vggt-f1": {
+      "venue": "cvpr",
+      "paper": "vggt",
+      "figure": 1,
+      "category": "결과 비교",
+      "title": "한 장면에 연결한 입력과 예측",
+      "rule": "detail",
+      "featured": false,
+      "apply": "투영선과 단순 설명선을 구분하고 어떤 지도에서 어떤 카메라를 참조하는지 적는다.",
+      "observedFonts": [],
+      "observation": "",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "serif",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "sgsst-f6": {
+      "venue": "cvpr",
+      "paper": "sgsst",
+      "figure": 6,
+      "category": "복합 패널",
+      "title": "부분 확대와 수렴 곡선",
+      "rule": "detail",
+      "featured": false,
+      "apply": "확대 행의 열 제목과 수렴 곡선의 조건명을 대조한다. 그래프의 한 시점이 곧바로 왼쪽 샘플이라고 단정하지 않는다.",
+      "observedFonts": [
+        "Times New Roman",
+        "STIXGeneral-Regular"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "serif",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "ldm-f7": {
+      "venue": "cvpr",
+      "paper": "ldm",
+      "figure": 7,
+      "category": "결과 비교",
+      "title": "입력 조건과 네 가지 출력",
+      "rule": "grid",
+      "featured": false,
+      "apply": "반복 수와 조건 종류를 구분한다. 오른쪽 네 열에 서로 다른 방법 이름을 만들어 넣지 않는다.",
+      "observedFonts": [
+        "Nimbus Roman No9 L"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "serif",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "depth-anything-f1": {
+      "venue": "cvpr",
+      "paper": "depth-anything",
+      "figure": 1,
+      "category": "결과 비교",
+      "title": "여러 환경의 깊이 지도",
+      "rule": "grid",
+      "featured": false,
+      "apply": "장면별 정규화라면 그 사실을 밝힌다. 같은 색이 장면 간 같은 실제 거리를 뜻하는 것처럼 보이지 않게 한다.",
+      "observedFonts": [],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "serif",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "p3sim-f7": {
+      "venue": "cvpr",
+      "paper": "p3sim",
+      "figure": 7,
+      "category": "결과 비교",
+      "title": "휘어지는 물체의 두 예측",
+      "rule": "grid",
+      "featured": false,
+      "apply": "두 예측이 시간 순인지 대안인지 머리글에 밝힌다. 표시한 이동은 실제 물체의 이동과 구분한다.",
+      "observedFonts": [],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "serif",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "video-depth-f1": {
+      "venue": "cvpr",
+      "paper": "video-depth",
+      "figure": 1,
+      "category": "복합 패널",
+      "title": "긴 영상의 흐름과 성능",
+      "rule": "event",
+      "featured": true,
+      "apply": "줄바꿈 직전과 직후의 시간을 소리 내어 읽는다. 비균일한 표본 간격을 필름 칸의 면적으로 해석하지 않는다.",
+      "observedFonts": [
+        "Times New Roman"
+      ],
+      "observation": "시간 표식은 중앙 흰 띠에 검은 세리프로 모아 어두운 깊이 영상과 분리했다. 오른쪽 그래프의 붉은 글자는 강조 대상의 이름과 시간에만 쓴다. 왼쪽의 시간 단위와 구별한다.",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "serif",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "convnext-f2": {
+      "venue": "cvpr",
+      "paper": "convnext",
+      "figure": 2,
+      "category": "정량 그래프",
+      "title": "성능 변화와 설계 변경 이력",
+      "rule": "delta",
+      "featured": true,
+      "apply": "행 순서와 그룹만 옮긴다. 축을 자른 절대값은 점으로 바꾸고 연산량은 별도 열로 옮겨 막대 길이와 공통축이라는 착시를 줄인다.",
+      "observedFonts": [
+        "Helvetica"
+      ],
+      "observation": "막대 속 약 5 pt의 흰 Helvetica가 짧은 막대 끝을 넘어 옅은 회색에 걸린다. 가장 짧은 막대에 숫자 전체가 들어가지 않으면 바깥의 짙은 글자로 옮긴다.",
+      "options": {
+        "palette": "plum-sand",
+        "font": "helvetica",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "dinov-f3": {
+      "venue": "cvpr",
+      "paper": "dinov",
+      "figure": 3,
+      "category": "모델 구조",
+      "title": "공통 모듈과 과제별 질의",
+      "rule": "join",
+      "featured": false,
+      "apply": "한 종류의 질의를 고정해 어느 축이 비교 대상인지 각 과제에서 다시 찾는다.",
+      "observedFonts": [
+        "Times New Roman"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "blue-apricot",
+        "font": "serif",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "swin-f3": {
+      "venue": "iccv",
+      "paper": "swin",
+      "figure": 3,
+      "category": "모델 구조",
+      "title": "전체 구조와 반복 블록",
+      "rule": "expand",
+      "featured": false,
+      "apply": "단계 수, 단계 안의 블록 수, 번갈아 나타나는 블록 종류를 독립적으로 센다.",
+      "observedFonts": [
+        "Times New Roman",
+        "Arial"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "pistachio-rose",
+        "font": "serif",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "dit-f3": {
+      "venue": "iccv",
+      "paper": "dit",
+      "figure": 3,
+      "category": "모델 구조",
+      "title": "한 블록과 세 가지 대안",
+      "rule": "variant",
+      "featured": true,
+      "apply": "채택안의 윤곽을 강조해도 비교할 포트와 연산명은 읽혀야 한다. 세 블록을 순서대로 통과하는 경로를 만들지 않는다.",
+      "observedFonts": [
+        "Arial",
+        "Helvetica",
+        "Avenir-Book"
+      ],
+      "observation": "블록 내부에 5.38 pt 안팎의 작은 문자가 많다. 다른 안을 흐리게 할 때는 배경과 외곽선을 먼저 낮춘다. 같은 비중으로 비교할 이름은 원래 명암을 유지한다.",
+      "options": {
+        "palette": "dit",
+        "font": "arial",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "controlnet-f2": {
+      "venue": "iccv",
+      "paper": "controlnet",
+      "figure": 2,
+      "category": "개념 도해",
+      "title": "기본 블록에 추가된 경로",
+      "rule": "variant",
+      "featured": false,
+      "apply": "원본 경로를 가려 보지 말고 새 가지를 가렸을 때 기본 입출력이 남는지 본다. 고정 상태와 우회 경로를 분리한다.",
+      "observedFonts": [
+        "LinLibertine",
+        "LinLibertineB",
+        "LinLibertineBI"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "serif",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "dino-f2": {
+      "venue": "iccv",
+      "paper": "dino",
+      "figure": 2,
+      "category": "방법·과정",
+      "title": "흑백으로 그린 자기 증류",
+      "rule": "scope",
+      "featured": false,
+      "apply": "추론 방향, 역전파 중단 지점, 파라미터 갱신을 서로 다른 관계로 고정한다.",
+      "observedFonts": [
+        "Baskerville"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "serif",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "sam-f1": {
+      "venue": "iccv",
+      "paper": "sam",
+      "figure": 1,
+      "category": "방법·과정",
+      "title": "과제에서 데이터 구축까지",
+      "rule": "scope",
+      "featured": false,
+      "apply": "사례 하나의 처리 경로가 자료 구축 루프를 매번 통과하는 것처럼 그리지 않는다.",
+      "observedFonts": [
+        "Nimbus Roman No9 L"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "mist",
+        "font": "serif",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "humans4d-f2": {
+      "venue": "iccv",
+      "paper": "humans4d",
+      "figure": 2,
+      "category": "방법·과정",
+      "title": "한 프레임의 복원과 시간 추적",
+      "rule": "translate",
+      "featured": false,
+      "apply": "프레임 내 자세 추정과 프레임 사이의 신원 연결이 구별되어야 한다. 두 사람이 교차하는 곳을 추적한다.",
+      "observedFonts": [
+        "Helvetica"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "blue-apricot",
+        "font": "helvetica",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "sam-f4": {
+      "venue": "iccv",
+      "paper": "sam",
+      "figure": 4,
+      "category": "모델 구조",
+      "title": "작은 그림에서 읽히는 두 경로",
+      "rule": "translate",
+      "featured": false,
+      "apply": "입력 프롬프트의 개수와 가능한 출력 후보의 개수를 독립적으로 정한다. 점수를 출력별로 붙인다.",
+      "observedFonts": [
+        "Nimbus Roman No9 L"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "pistachio-rose",
+        "font": "serif",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "swin-f1": {
+      "venue": "iccv",
+      "paper": "swin",
+      "figure": 1,
+      "category": "개념 도해",
+      "title": "해상도 차이를 보여 주는 층",
+      "rule": "geometry",
+      "featured": true,
+      "apply": "시점과 대응 단계의 기준선을 맞춘다. 패널에 표시한 배율과 그린 격자 수가 어떤 양을 뜻하는지 구분한다.",
+      "observedFonts": [],
+      "observation": "투영한 이미지에는 가는 적갈색 경계만 얹고 배율은 바깥의 흰 여백에 수평으로 썼다. 추출할 수 있는 글꼴·단색 표본이 없으므로 배치와 명암 관계만 가져온다.",
+      "options": {
+        "palette": "moss-clay",
+        "font": "sans",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "mipnerf-f1": {
+      "venue": "iccv",
+      "paper": "mipnerf",
+      "figure": 1,
+      "category": "개념 도해",
+      "title": "광선에서 원뿔로",
+      "rule": "geometry",
+      "featured": true,
+      "apply": "시선을 고정하고 변화가 생기는 지지 영역만 교체한다. 근사 분포를 실제 측정된 외곽선으로 읽지 않도록 표시한다.",
+      "observedFonts": [
+        "Times New Roman"
+      ],
+      "observation": "패널 이름은 Times New Roman 약 8 pt다. 보라색 원뿔 주변의 변수와 첨자는 별도로 확인한다. 투명한 면에서 연속으로 나온 비슷한 보라색을 별개 범주로 세지 않는다.",
+      "options": {
+        "palette": "plum-sand",
+        "font": "serif",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "humans4d-f1": {
+      "venue": "iccv",
+      "paper": "humans4d",
+      "figure": 1,
+      "category": "결과 비교",
+      "title": "한 화면에 겹쳐 놓은 동작",
+      "rule": "detail",
+      "featured": true,
+      "apply": "입력의 검출 대상과 오른쪽 복원 형상을 한 쌍씩 대조한다. 추가 근거 없이 인물 수나 시간 순서까지 추론하지 않는다.",
+      "observedFonts": [],
+      "observation": "배경의 파랑이 큰 면적을 차지해도 도해의 강조색이라고 볼 수 없다. 사진 위에 사람마다 색과 이름을 더하기 전에 두 열 상단의 공통 비교 제목으로 충분한지 본다.",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "sans",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "mipnerf-f5": {
+      "venue": "iccv",
+      "paper": "mipnerf",
+      "figure": 5,
+      "category": "결과 비교",
+      "title": "확대해서 비교하는 렌더링",
+      "rule": "detail",
+      "featured": false,
+      "apply": "기준 열에서 정한 확대 영역과 배율을 모든 열에 적용한다. 각 방법의 보기 좋은 위치를 따로 고르지 않는다.",
+      "observedFonts": [
+        "CMR5",
+        "Nimbus Roman No9 L"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "serif",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "controlnet-f7": {
+      "venue": "iccv",
+      "paper": "controlnet",
+      "figure": 7,
+      "category": "결과 비교",
+      "title": "조건을 바꿔도 유지되는 열",
+      "rule": "grid",
+      "featured": false,
+      "apply": "반복 예시에 공통 시드나 같은 인물이라는 근거가 없으면 행별 대응을 주장하지 않는다. 조건별 묶음과 간격으로 읽힌다.",
+      "observedFonts": [
+        "Nimbus Roman No9 L"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "serif",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "dino-f1": {
+      "venue": "iccv",
+      "paper": "dino",
+      "figure": 1,
+      "category": "결과 비교",
+      "title": "원본과 어텐션 맵의 교차 배열",
+      "rule": "grid",
+      "featured": false,
+      "apply": "시선이 다른 이미지로 건너가지 않도록 짝 내부의 간격을 짝 사이보다 좁힌다. 반응 지도를 정답 마스크라고 부르지 않는다.",
+      "observedFonts": [],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "sans",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "dit-f2": {
+      "venue": "iccv",
+      "paper": "dit",
+      "figure": 2,
+      "category": "정량 그래프",
+      "title": "연산량을 나타내는 원의 크기",
+      "rule": "facets",
+      "featured": false,
+      "apply": "면적이 수량이라면 반지름을 제곱근에 비례시킨다. 두 패널에서 바뀌는 축 범위와 겹치는 원을 확인한다.",
+      "observedFonts": [
+        "Helvetica"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "blue-apricot",
+        "font": "helvetica",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "dit-f9": {
+      "venue": "iccv",
+      "paper": "dit",
+      "figure": 9,
+      "category": "정량 그래프",
+      "title": "겹치는 곡선의 부분 확대",
+      "rule": "facets",
+      "featured": false,
+      "apply": "확대 원본의 범위와 확대창의 한계를 맞춘다. 긴 선이나 가려진 곡선 때문에 다른 영역을 가리키지 않게 한다.",
+      "observedFonts": [],
+      "observation": "",
+      "options": {
+        "palette": "blue-apricot",
+        "font": "helvetica",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "sam-f7": {
+      "venue": "iccv",
+      "paper": "sam",
+      "figure": 7,
+      "category": "복합 패널",
+      "title": "예시에서 벤치마크까지",
+      "rule": "claim",
+      "featured": true,
+      "apply": "표본 수와 대상이 바뀌는 패널마다 범위를 붙인다. 한 장의 좋은 예시가 전체 순위의 근거로 보이지 않게 한다.",
+      "observedFonts": [
+        "Nimbus Roman No9 L"
+      ],
+      "observation": "사진과 막대에서 같은 데이터셋 이름을 Nimbus Roman 계열로 반복한다. 파란 인용 번호와 음수 막대의 파랑은 별개다. 괄호와 위치로 출처 표시를 데이터에서 분리한다.",
+      "options": {
+        "palette": "delta",
+        "font": "serif",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "gns-f2": {
+      "venue": "icml",
+      "paper": "gns",
+      "figure": 2,
+      "category": "방법·과정",
+      "title": "물리 상태와 그래프 연산",
+      "rule": "expand",
+      "featured": true,
+      "apply": "물리 시간의 한 스텝과 그 안의 메시지 교환 횟수를 다른 계층에 쓴다. 아래로 내려가는 설명선에는 시간 방향 화살촉을 붙이지 않는다.",
+      "observedFonts": [
+        "CMR10",
+        "CMCSC10",
+        "CMMI10",
+        "Times New Roman",
+        "CMMI7",
+        "CMR7",
+        "CMBX10",
+        "CMR5",
+        "CMMI5"
+      ],
+      "observation": "처리 단계의 작은 대문자와 이탤릭 첨자가 같은 수식 계열 안에서 갈린다. 회색 띠에는 설명과 첨자를 검게 유지하고 파랑과 빨강은 입자 상태에 남겨 둔다.",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "serif",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "whisper-f1": {
+      "venue": "icml",
+      "paper": "whisper",
+      "figure": 1,
+      "category": "방법·과정",
+      "title": "학습 과제와 토큰의 대응",
+      "rule": "expand",
+      "featured": true,
+      "apply": "정상 사례뿐 아니라 분기 하나를 끝까지 따라간다. 확대 설명을 새로운 계산 단계로 오인하지 않도록 같은 표식과 무방향 경계를 쓴다.",
+      "observedFonts": [
+        "Arial",
+        "Verdana"
+      ],
+      "observation": "문단 제목은 굵은 Arial 약 9 pt, 영문 발화와 전사 예시는 짙은 남색·초록의 Verdana 약 6 pt다. 다국어 예제는 대체 글꼴의 높이와 두 줄의 기준선도 함께 확인한다.",
+      "options": {
+        "palette": "blue-apricot",
+        "font": "arial",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "vit22b-f3": {
+      "venue": "icml",
+      "paper": "vit22b",
+      "figure": 3,
+      "category": "방법·과정",
+      "title": "두 가지 분할 방식의 통신 경로",
+      "rule": "variant",
+      "featured": false,
+      "apply": "같은 조각 하나를 두 방식에서 끝까지 따라간다. 도식의 수평 간격을 측정된 지연시간으로 읽히게 하지 않는다.",
+      "observedFonts": [
+        "Roboto",
+        "Nimbus Roman No9 L",
+        "CMMI9"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "sky-leaf",
+        "font": "roboto",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "blip-f2": {
+      "venue": "icml",
+      "paper": "blip",
+      "figure": 2,
+      "category": "모델 구조",
+      "title": "모듈 옆의 마스크 세 가지",
+      "rule": "variant",
+      "featured": false,
+      "apply": "비대칭 마스크의 Q에서 T로 가는 칸과 T에서 Q로 가는 칸을 따로 검증한다.",
+      "observedFonts": [
+        "Helvetica Neue",
+        "Helvetica"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "royal-wheat",
+        "font": "neue",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "clip-f1": {
+      "venue": "icml",
+      "paper": "clip",
+      "figure": 1,
+      "category": "방법·과정",
+      "title": "학습과 추론의 시각적 연결",
+      "rule": "translate",
+      "featured": true,
+      "apply": "가지의 역할과 축 방향은 유지하되 훈련 배치와 적용 시의 클래스가 동일한 집합이라는 가정을 넣지 않는다. 대각선 밖의 짝도 읽혀야 한다.",
+      "observedFonts": [
+        "Helvetica",
+        "Times New Roman",
+        "Courier New"
+      ],
+      "observation": "제목과 인코더는 Helvetica, 행렬 기호는 Times New Roman, 문장 예시는 Courier New 계열로 역할을 나눈다. 프롬프트에서 바뀌는 짧은 단어만 색을 달리하고 중괄호를 남긴다.",
+      "options": {
+        "palette": "clip",
+        "font": "helvetica",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "gns-f1": {
+      "venue": "icml",
+      "paper": "gns",
+      "figure": 1,
+      "category": "결과 비교",
+      "title": "물질과 시간의 직교 배열",
+      "rule": "grid",
+      "featured": false,
+      "apply": "시간 순서만 알려져 있다면 순서로 표시한다. 동일 열을 물질 간 같은 실제 시각으로 해석하려면 시간 정보가 필요하다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "neue",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "blip-f6": {
+      "venue": "icml",
+      "paper": "blip",
+      "figure": 6,
+      "category": "결과 비교",
+      "title": "실패를 설명하는 세 사례",
+      "rule": "grid",
+      "featured": false,
+      "apply": "선택한 오류 유형의 예시임을 밝힌다. 예시 수를 오류의 빈도처럼 보이게 하지 않는다.",
+      "observedFonts": [
+        "Arial"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "blue-apricot",
+        "font": "arial",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "palm-f4": {
+      "venue": "icml",
+      "paper": "palm",
+      "figure": 4,
+      "category": "결과 비교",
+      "title": "명령과 행동의 시간 순서",
+      "rule": "event",
+      "featured": false,
+      "apply": "중단 후 재시도와 새 과제의 시작을 구별한다. 프레임 간격을 실제 걸린 시간으로 읽지 않게 한다.",
+      "observedFonts": [
+        "GoogleSans18pt-Regular",
+        "GoogleSans18pt-Italic",
+        "GoogleSans18pt-Bold",
+        "GoogleSans18pt-BoldItalic"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "moss-clay",
+        "font": "sans",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "clip-f4": {
+      "venue": "icml",
+      "paper": "clip",
+      "figure": 4,
+      "category": "정량 그래프",
+      "title": "차이의 부호를 살린 막대",
+      "rule": "delta",
+      "featured": true,
+      "apply": "비교 방향과 단위를 축 가까이에 쓴다. 양수·음수 하나씩 원값으로 재계산하고 부호가 바뀌어도 이름이 올바른 막대에 붙는지 본다.",
+      "observedFonts": [
+        "DejaVu Sans"
+      ],
+      "observation": "항목과 수치가 같은 DejaVu Sans 8.34 pt다. 부호가 있는 값만 막대와 같은 잉크를 쓴다. 축소해 초록 숫자가 흐리면 숫자를 어둡게 하고 막대 색과 부호는 그대로 둔다.",
+      "options": {
+        "palette": "delta",
+        "font": "dejavu",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "whisper-f4": {
+      "venue": "icml",
+      "paper": "whisper",
+      "figure": 4,
+      "category": "정량 그래프",
+      "title": "여러 조건 속 대표 곡선",
+      "rule": "facets",
+      "featured": false,
+      "apply": "배경의 개별 시리즈와 강조한 집계를 명명한다. 여러 지표의 선이 같은 쪽으로 움직여야 한다고 가정하지 않는다.",
+      "observedFonts": [
+        "DejaVu Sans"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "dejavu",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "clip-f7": {
+      "venue": "icml",
+      "paper": "clip",
+      "figure": 7,
+      "category": "복합 패널",
+      "title": "분포 변화의 예시와 수치",
+      "rule": "join",
+      "featured": false,
+      "apply": "표의 행을 정렬할 때 예시와 차이 열도 같이 옮긴다. 옆 그래프의 임의 점과 한 사진을 대응시키지 않는다.",
+      "observedFonts": [
+        "DejaVu Sans",
+        "Arial"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "teal-coral",
+        "font": "dejavu",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "videomae-f1": {
+      "venue": "neurips",
+      "paper": "videomae",
+      "figure": 1,
+      "category": "모델 구조",
+      "title": "프레임에서 토큰으로",
+      "rule": "identity",
+      "featured": false,
+      "apply": "시공간 좌표가 유지되는 구간과 압축된 토큰 열을 구분한다. 매 프레임을 독립 추출한 것처럼 그리지 않는다.",
+      "observedFonts": [
+        "Arial"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "mae",
+        "font": "arial",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "decision-transformer-f1": {
+      "venue": "neurips",
+      "paper": "decision-transformer",
+      "figure": 1,
+      "category": "모델 구조",
+      "title": "세 종류의 토큰이 만드는 순서",
+      "rule": "identity",
+      "featured": false,
+      "apply": "반복 단위와 실제 예측 위치를 별도로 정한다. 토큰을 아래에 넣었다는 사실만으로 정답을 입력에 미리 보인 것처럼 보이지 않게 한다.",
+      "observedFonts": [
+        "Lora-Bold"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "blue-apricot",
+        "font": "serif",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "mixer-f1": {
+      "venue": "neurips",
+      "paper": "mixer",
+      "figure": 1,
+      "category": "모델 구조",
+      "title": "패치 혼합과 채널 혼합",
+      "rule": "identity",
+      "featured": false,
+      "apply": "토큰 하나와 채널 하나를 찍어 두 전치를 거슬러 간다. 모양이 같은 격자 사이에서 어느 축을 섞는지 숨기지 않는다.",
+      "observedFonts": [],
+      "observation": "",
+      "options": {
+        "palette": "teal-coral",
+        "font": "sans",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "decision-transformer-f2": {
+      "venue": "neurips",
+      "paper": "decision-transformer",
+      "figure": 2,
+      "category": "개념 도해",
+      "title": "경로 조각을 합치는 예시",
+      "rule": "identity",
+      "featured": false,
+      "apply": "여러 조각을 합성한 결과의 각 간선이 어느 경로에서 왔는지 확인한다. 합친 경로 전체를 한 관측 궤적으로 오인할 여지를 없앤다.",
+      "observedFonts": [
+        "Lora-Bold"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "blue-apricot",
+        "font": "serif",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "transformer-f1": {
+      "venue": "neurips",
+      "paper": "transformer",
+      "figure": 1,
+      "category": "모델 구조",
+      "title": "인코더와 디코더의 두 기둥",
+      "rule": "expand",
+      "featured": false,
+      "apply": "반복하지 않는 연산은 경계 밖에 둔다. 임의의 잔차선이 돌아오는 연산을 정확히 짚을 수 있게 한다.",
+      "observedFonts": [],
+      "observation": "",
+      "options": {
+        "palette": "blue-apricot",
+        "font": "sans",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "flamingo-f4": {
+      "venue": "neurips",
+      "paper": "flamingo",
+      "figure": 4,
+      "category": "복합 패널",
+      "title": "블록에서 구현까지",
+      "rule": "expand",
+      "featured": false,
+      "apply": "블록 포트, 상세 연산, 코드 인자의 이름을 맞춘다. 세 표현을 별도 네트워크 세 개처럼 직렬로 잇지 않는다.",
+      "observedFonts": [
+        "Roboto Mono",
+        "Consolas"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "periwinkle-orchid",
+        "font": "mono",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "cot-f1": {
+      "venue": "neurips",
+      "paper": "cot",
+      "figure": 1,
+      "category": "개념 도해",
+      "title": "문장 안에서 달라진 부분만 강조",
+      "rule": "variant",
+      "featured": false,
+      "apply": "바뀐 입력 구절과 달라진 출력 판단을 분리한다. 사례 하나의 정답을 전체 정확도로 확장하지 않는다.",
+      "observedFonts": [
+        "Arial",
+        "Helvetica Neue"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "teal-coral",
+        "font": "arial",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "flamingo-f3": {
+      "venue": "neurips",
+      "paper": "flamingo",
+      "figure": 3,
+      "category": "모델 구조",
+      "title": "두 입력을 엮은 읽기 순서",
+      "rule": "scope",
+      "featured": true,
+      "apply": "상태 표식을 제거해도 신호 경로가 온전해야 한다. 학습하지 않는 모듈을 실행되지 않는 모듈처럼 비우지 않는다.",
+      "observedFonts": [
+        "Roboto Mono"
+      ],
+      "observation": "Roboto Mono 보통체 7.33 pt와 굵은 6.67 pt가 공존한다. 굵은 표제는 더 작아도 잘 보인다. 파란 블록 위 검은 글자와 긴 고정폭 문자열을 한 쌍으로 시험한다.",
+      "options": {
+        "palette": "blue",
+        "font": "mono",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "ddpm-f2": {
+      "venue": "neurips",
+      "paper": "ddpm",
+      "figure": 2,
+      "category": "개념 도해",
+      "title": "양방향 전이를 그린 확률 모형",
+      "rule": "scope",
+      "featured": false,
+      "apply": "한쪽 화살표씩 가리고 도착 상태와 식의 왼쪽 변수가 맞는지 대조한다. 양방향 화살표 하나로 줄이지 않는다.",
+      "observedFonts": [
+        "CMBX10",
+        "CMMI7",
+        "CMMI10",
+        "CMR7",
+        "CMBX7",
+        "CMMI5",
+        "CMR5"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "serif",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "stylegan3-f2": {
+      "venue": "neurips",
+      "paper": "stylegan3",
+      "figure": 2,
+      "category": "개념 도해",
+      "title": "이산 격자와 연속 신호",
+      "rule": "translate",
+      "featured": false,
+      "apply": "변환의 성립 조건을 표시하고 대응이 깨지는 단계를 억지로 완결하지 않는다.",
+      "observedFonts": [
+        "Times New Roman"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "serif",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "cot-f4": {
+      "venue": "neurips",
+      "paper": "cot",
+      "figure": 4,
+      "category": "정량 그래프",
+      "title": "과제와 모델을 나눈 아홉 그래프",
+      "rule": "facets",
+      "featured": false,
+      "apply": "독자가 같은 값으로 비교할 수 있는 방향만 정렬한다. 가로축 값이 다르면 같은 열 위치의 높이를 직접 빼지 않는다.",
+      "observedFonts": [
+        "Nimbus Roman No9 L",
+        "CMR9"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "serif",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "flashattention-f3": {
+      "venue": "neurips",
+      "paper": "flashattention",
+      "figure": 3,
+      "category": "정량 그래프",
+      "title": "실행 시간과 메모리 사용량",
+      "rule": "facets",
+      "featured": false,
+      "apply": "손익분기점과 배율은 해당 그래프의 실제 축에서만 계산한다. 각 그래프의 같은 가로 픽셀을 같은 길이로 취급하지 않는다.",
+      "observedFonts": [
+        "Myriad Pro"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "myriad",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "mixer-f4": {
+      "venue": "neurips",
+      "paper": "mixer",
+      "figure": 4,
+      "category": "복합 패널",
+      "title": "입력을 섞는 방식과 성능",
+      "rule": "join",
+      "featured": false,
+      "apply": "조건 이름을 키로 색과 선을 생성한다. 가능하면 범례 순서도 예시와 맞춰 번역할 단계를 하나 줄인다.",
+      "observedFonts": [
+        "STIXGeneral-Regular",
+        "STIXGeneral-Bold"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "mist",
+        "font": "serif",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "gated-attention-f1": {
+      "venue": "neurips",
+      "paper": "gated-attention",
+      "figure": 1,
+      "category": "복합 패널",
+      "title": "모듈의 위치와 측정값",
+      "rule": "join",
+      "featured": false,
+      "apply": "구성요소와 실험의 대응표를 만들고 일부만 그린 결과에는 보이는 조건의 이름을 다시 쓴다.",
+      "observedFonts": [],
+      "observation": "",
+      "options": {
+        "palette": "sage-lavender",
+        "font": "sans",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "flashattention-f1": {
+      "venue": "neurips",
+      "paper": "flashattention",
+      "figure": 1,
+      "category": "복합 패널",
+      "title": "메모리 구조와 실행 시간",
+      "rule": "claim",
+      "featured": true,
+      "apply": "저장 위치를 나타낸 색을 시간 차의 원인별 기여로 확장하지 않는다. 실제 측정된 단계만 시간 막대의 부분으로 나눈다.",
+      "observedFonts": [
+        "Myriad Pro"
+      ],
+      "observation": "Myriad Pro Semibold의 약 8 pt 패널명과 7 pt 설명 아래에 6 pt 국소 문구가 들어간다. 흰 글자가 올라가는 작은 주황 면이 특히 약하다. 약어를 면 밖으로 빼거나 검은 글자로 바꾼다.",
+      "options": {
+        "palette": "flash",
+        "font": "myriad",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "stylegan3-f4": {
+      "venue": "neurips",
+      "paper": "stylegan3",
+      "figure": 4,
+      "category": "복합 패널",
+      "title": "필터에서 모델과 주파수까지",
+      "rule": "claim",
+      "featured": false,
+      "apply": "설계 사양의 곡선과 성능 측정 곡선을 분리한다. 레이어 번호와 주파수 단위가 중앙 도해와 맞아야 한다.",
+      "observedFonts": [
+        "Times New Roman",
+        "Nimbus Roman No9 L"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "sage-lavender",
+        "font": "serif",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "alphafold-f3": {
+      "venue": "nature",
+      "paper": "alphafold",
+      "figure": 3,
+      "category": "모델 구조",
+      "title": "연결을 갱신하는 방식",
+      "rule": "expand",
+      "featured": false,
+      "apply": "반복 수를 모두 같은 기호로 줄일 때도 매개변수 공유 여부는 각 경계에 따로 남긴다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "pistachio-rose",
+        "font": "neue",
+        "lines": "frame",
+        "scale": "compact"
+      }
+    },
+    "dreamer-f1": {
+      "venue": "nature",
+      "paper": "dreamer",
+      "figure": 1,
+      "category": "방법·과정",
+      "title": "실제 경험과 내부 예측의 분기",
+      "rule": "scope",
+      "featured": true,
+      "apply": "마지막 실제 관측과 첫 내부 예측을 짚는다. 오른쪽 이후 시점마다 관측을 복제하면 입력 가정이 바뀐다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "잠재 변수는 이탤릭, 설명은 바로 세운 Helvetica Neue 계열이다. 하늘색 블록 안 파란 글자처럼 같은 계열을 겹치면 작은 첨자부터 흐려진다. 흑백에서 첨자를 먼저 읽어 본다.",
+      "options": {
+        "palette": "teal-coral",
+        "font": "neue",
+        "lines": "weight",
+        "scale": "compact"
+      }
+    },
+    "alphatensor-f2": {
+      "venue": "nature",
+      "paper": "alphatensor",
+      "figure": 2,
+      "category": "방법·과정",
+      "title": "탐색과 학습의 순환",
+      "rule": "scope",
+      "featured": true,
+      "apply": "반환 경로 양끝에 넘어가는 물건을 쓴다. 경로를 한 바퀴 돌면 자료와 학습된 상태를 구별할 수 있어야 한다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "6 pt 보통체와 굵은 글자가 공존한다. 진한 큐브의 면 위로 글자를 겹치지 않고 바깥의 흰 공간에 둔다. 벡터의 굵기와 위첨자 위치를 일관되게 유지한다.",
+      "options": {
+        "palette": "pistachio-rose",
+        "font": "neue",
+        "lines": "weight",
+        "scale": "compact"
+      }
+    },
+    "microns-f1": {
+      "venue": "nature",
+      "paper": "microns",
+      "figure": 1,
+      "category": "복합 패널",
+      "title": "데이터 예시와 파생 관계",
+      "rule": "translate",
+      "featured": false,
+      "apply": "대조할 항목을 같은 이름으로 묶는다. 왼쪽 화면 배열 순서를 오른쪽 분석 단계로 해석하지 않게 한다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "neue",
+        "lines": "weight",
+        "scale": "compact"
+      }
+    },
+    "stam-f2": {
+      "venue": "nature",
+      "paper": "stam",
+      "figure": 2,
+      "category": "지도·공간",
+      "title": "조직 단면에서 뇌 지도까지",
+      "rule": "planes",
+      "featured": true,
+      "apply": "방향 전환, 확대, 채널 교체를 서로 다른 표식으로 알린다. 인접한 두 절편을 한 물리 좌표로 간주하지 않는다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "패널 문자는 8 pt의 무거운 글꼴로, 단면의 작은 표지는 약 6 pt로 보인다. 복잡한 조직 위에는 흰 테두리나 빈 공간을 써서 글자와 표본을 분리한다. 경계를 가리는지도 확인한다.",
+      "options": {
+        "palette": "cyan-lilac",
+        "font": "neue",
+        "lines": "tone",
+        "scale": "compact"
+      }
+    },
+    "pangu-weather-f1": {
+      "venue": "nature",
+      "paper": "pangu-weather",
+      "figure": 1,
+      "category": "모델 구조",
+      "title": "서로 다른 높이의 기상 입력",
+      "rule": "planes",
+      "featured": false,
+      "apply": "고도·채널·예측 간격을 동일한 적층 방향에 모두 싣지 않는다. 단위가 있는 축을 먼저 정한다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "blue-apricot",
+        "font": "neue",
+        "lines": "tone",
+        "scale": "compact"
+      }
+    },
+    "stam-f4": {
+      "venue": "nature",
+      "paper": "stam",
+      "figure": 4,
+      "category": "지도·공간",
+      "title": "한 위치를 따라가는 확대",
+      "rule": "planes",
+      "featured": false,
+      "apply": "단면을 바꿀 때 방향표와 위치 정보를 갱신한다. 같은 영역의 단순 확대인지 새 절단면인지 판별하게 한다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "sage-lavender",
+        "font": "neue",
+        "lines": "frame",
+        "scale": "compact"
+      }
+    },
+    "mouse-cortex-f1": {
+      "venue": "nature",
+      "paper": "mouse-cortex",
+      "figure": 1,
+      "category": "복합 패널",
+      "title": "서로 다른 두 관찰 규모",
+      "rule": "planes",
+      "featured": false,
+      "apply": "동일성을 주장하는 범위를 대응이 확인된 국소 영역으로 제한한다. 서로 다른 전체 부피를 같다고 표현하지 않는다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "neue",
+        "lines": "tone",
+        "scale": "compact"
+      }
+    },
+    "microns-f4": {
+      "venue": "nature",
+      "paper": "microns",
+      "figure": 4,
+      "category": "지도·공간",
+      "title": "관찰 범위를 표시한 확대선",
+      "rule": "detail",
+      "featured": false,
+      "apply": "각 단계에서 상위 영역과 축척 막대를 짝지어 검산한다. 확대 전의 막대를 복제하지 않는다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "neue",
+        "lines": "tone",
+        "scale": "compact"
+      }
+    },
+    "dreamer-f5": {
+      "venue": "nature",
+      "paper": "dreamer",
+      "figure": 5,
+      "category": "정량 그래프",
+      "title": "곡선 위에서 확인하는 이정표",
+      "rule": "event",
+      "featured": false,
+      "apply": "사건이 개인 기록인지 집계인지 표시한다. 대표 이정표를 평균적인 달성 시점으로 옮기지 않는다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "blue-apricot",
+        "font": "neue",
+        "lines": "weight",
+        "scale": "compact"
+      }
+    },
+    "ocean-f3": {
+      "venue": "nature",
+      "paper": "ocean",
+      "figure": 3,
+      "category": "정량 그래프",
+      "title": "시계열을 구분하는 색과 구간",
+      "rule": "event",
+      "featured": false,
+      "apply": "지속 사건은 시작과 끝이 있는 구간으로 표시한다. 기간의 일치만으로 변화의 원인을 단정하지 않는다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "teal-coral",
+        "font": "neue",
+        "lines": "tone",
+        "scale": "compact"
+      }
+    },
+    "alphatensor-f3": {
+      "venue": "nature",
+      "paper": "alphatensor",
+      "figure": 3,
+      "category": "복합 패널",
+      "title": "표에서 찾고 산점도에서 확인하기",
+      "rule": "delta",
+      "featured": false,
+      "apply": "표에서 같은 기준 열과 비교 열을 선택해 한 점의 개선 방향을 검산한다. 이름이 같은 서로 다른 수 체계를 섞지 않는다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "graphite-ochre",
+        "font": "neue",
+        "lines": "tone",
+        "scale": "compact"
+      }
+    },
+    "mouse-cortex-f5": {
+      "venue": "nature",
+      "paper": "mouse-cortex",
+      "figure": 5,
+      "category": "개념 도해",
+      "title": "비교 가설과 관측 분포",
+      "rule": "delta",
+      "featured": false,
+      "apply": "두 집합과 통계적 비교의 범위를 명시한다. 관측과 기대의 뺄셈으로 바꿀 때는 분포와 짝짓기 근거를 확인한다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "neue",
+        "lines": "tone",
+        "scale": "compact"
+      }
+    },
+    "aurora-f4": {
+      "venue": "nature",
+      "paper": "aurora",
+      "figure": 4,
+      "category": "지도·공간",
+      "title": "예측 오차와 실제 이동 경로",
+      "rule": "facets",
+      "featured": true,
+      "apply": "같은 열 안에서 Aurora를 비교 대상으로 삼는다. 열별 평가 표본이 달라지므로 열과 열 사이의 성능 순위를 추론하지 않는다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "검은 8 pt 패널 문자와 6 pt 가로 눈금이 두 표현을 이어 준다. 위의 파랑은 연속값, 아래의 파랑은 예보 계열이므로 아래에는 원·마름모와 함께 이름을 다시 붙인다.",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "neue",
+        "lines": "tone",
+        "scale": "compact"
+      }
+    },
+    "pangu-weather-f2": {
+      "venue": "nature",
+      "paper": "pangu-weather",
+      "figure": 2,
+      "category": "정량 그래프",
+      "title": "기상 변수 10개의 예보 성능",
+      "rule": "facets",
+      "featured": false,
+      "apply": "동일한 예측시간의 가로 위치를 맞추고 지표별 단위·좋아지는 방향은 각 행에서 복구할 수 있게 한다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "neue",
+        "lines": "tone",
+        "scale": "compact"
+      }
+    },
+    "alphafold-f2": {
+      "venue": "nature",
+      "paper": "alphafold",
+      "figure": 2,
+      "category": "정량 그래프",
+      "title": "산점도 모서리를 확대한 패널",
+      "rule": "facets",
+      "featured": false,
+      "apply": "대각선의 식을 유지하되 화면 기울기는 좌표 변환으로 다시 계산한다. 확대 구간에 든 점의 선택 조건을 명시한다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "neue",
+        "lines": "tone",
+        "scale": "compact"
+      }
+    },
+    "aurora-f5": {
+      "venue": "nature",
+      "paper": "aurora",
+      "figure": 5,
+      "category": "복합 패널",
+      "title": "지도·오차·시간을 엮은 예보",
+      "rule": "facets",
+      "featured": false,
+      "apply": "같은 시각의 지도와 시계열을 대조할 때 예보 시작점과 시간대를 확인한다. 오차색의 범위를 풍속에 쓰지 않는다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "plum-sand",
+        "font": "neue",
+        "lines": "tone",
+        "scale": "compact"
+      }
+    },
+    "flywire-f4": {
+      "venue": "nature",
+      "paper": "flywire",
+      "figure": 4,
+      "category": "복합 패널",
+      "title": "행렬 가장자리의 색 분류",
+      "rule": "matrix",
+      "featured": true,
+      "apply": "같은 이름의 행과 열이 있어도 관계가 대칭이라고 가정하지 않는다. 대각선 밖 두 칸을 서로 바꿔 읽어 본다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "범주 띠의 약어는 4 pt 안팎의 검정과 흰색이 섞여 있다. 화면에서 확대해 읽을 수 있어도 인쇄용이라면 범주별 구획을 키우거나 별도 색인을 둔다.",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "neue",
+        "lines": "frame",
+        "scale": "compact"
+      }
+    },
+    "microns-f7": {
+      "venue": "nature",
+      "paper": "microns",
+      "figure": 7,
+      "category": "복합 패널",
+      "title": "연결 구조와 요약 행렬",
+      "rule": "matrix",
+      "featured": false,
+      "apply": "색 막대의 적용 범위를 열 묶음과 맞춘다. 서로 다른 최댓값을 쓰는 두 구간의 채도를 수치처럼 비교하지 않는다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "neue",
+        "lines": "frame",
+        "scale": "compact"
+      }
+    },
+    "ocean-f2": {
+      "venue": "nature",
+      "paper": "ocean",
+      "figure": 2,
+      "category": "지도·공간",
+      "title": "공통 범례로 읽는 여섯 해역",
+      "rule": "maps",
+      "featured": true,
+      "apply": "지역마다 관측 횟수와 통계에 포함된 범위가 달라질 수 있다. 총량, 구성비, 면적당 밀도를 분리한다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "검은 7 pt의 수평 지명과 국명은 회색 육지와 흰 바다 모두에서 읽힌다. 패널 아래 막대의 빨강과 파랑을 합산 숫자에 반복하지 않아 전체와 부분을 구분한다.",
+      "options": {
+        "palette": "blue-apricot",
+        "font": "neue",
+        "lines": "tone",
+        "scale": "compact"
+      }
+    },
+    "ocean-f4": {
+      "venue": "nature",
+      "paper": "ocean",
+      "figure": 4,
+      "category": "지도·공간",
+      "title": "전 지구에서 지역 변화까지",
+      "rule": "maps",
+      "featured": false,
+      "apply": "공간 단위와 집계 면적을 각 범례에 표시한다. 지역 밀도와 세계 지도의 기호 크기에 동일 척도를 강제하지 않는다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "plum-sand",
+        "font": "neue",
+        "lines": "weight",
+        "scale": "compact"
+      }
+    },
+    "alphafold-f1": {
+      "venue": "nature",
+      "paper": "alphafold",
+      "figure": 1,
+      "category": "복합 패널",
+      "title": "성능과 사례를 먼저 보는 구조도",
+      "rule": "claim",
+      "featured": true,
+      "apply": "집계와 개별 사례를 먼저 구분한다. 새 양으로 색의 뜻이 바뀌면 패널 안에서 다시 정의하고 이전 범례가 넘어오지 않게 한다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "구조 두 개에 쓴 파랑과 초록을 약 6 pt의 이름에도 반복한다. 바로 아래 비교값과 단위는 검게 묶는다. 구조를 가려도 두 대상의 이름과 수치가 한 묶음으로 남아야 한다.",
+      "options": {
+        "palette": "delta",
+        "font": "neue",
+        "lines": "weight",
+        "scale": "compact"
+      }
+    },
+    "aurora-f1": {
+      "venue": "nature",
+      "paper": "aurora",
+      "figure": 1,
+      "category": "모델 구조",
+      "title": "네 가지 응용과 한 모델",
+      "rule": "claim",
+      "featured": false,
+      "apply": "적용 범위 목록과 실제 한 번의 계산을 구별한다. 네 응용을 연속으로 수행하는 단계로 그리지 않는다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "neue",
+        "lines": "frame",
+        "scale": "compact"
+      }
+    },
+    "flywire-f2": {
+      "venue": "nature",
+      "paper": "flywire",
+      "figure": 2,
+      "category": "복합 패널",
+      "title": "분류를 세 방식으로 보여 주기",
+      "rule": "claim",
+      "featured": false,
+      "apply": "전체 분류와 확대 대상의 모수를 분리한다. 연결 강도와 개체 수는 서로 다른 기호와 단위로 읽혀야 한다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "graphite-ochre",
+        "font": "neue",
+        "lines": "frame",
+        "scale": "compact"
+      }
+    },
+    "kilosort4-f2": {
+      "venue": "nature-methods",
+      "paper": "kilosort4",
+      "figure": 2,
+      "category": "복합 패널",
+      "title": "군집을 따라가는 색",
+      "rule": "identity",
+      "featured": false,
+      "apply": "병합 뒤의 번호와 색은 명시적인 대응표로 갱신한다. 색이 비슷한 두 집단은 ID로도 찾을 수 있게 한다.",
+      "observedFonts": [
+        "Graphik Naturel"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "teal-coral",
+        "font": "graphik",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "kilosort4-f5": {
+      "venue": "nature-methods",
+      "paper": "kilosort4",
+      "figure": 5,
+      "category": "정량 그래프",
+      "title": "실험 조건과 결과의 연결",
+      "rule": "join",
+      "featured": true,
+      "apply": "이름으로 조인한다. 예를 들어 위의 첫 변경 행은 아래의 둘째 열이다. 같은 번호의 행을 잇거나 기준 열을 잊으면 다른 결과를 설명하게 된다.",
+      "observedFonts": [
+        "Graphik Naturel"
+      ],
+      "observation": "Graphik Naturel 6.5 pt 수치를 셀에 따라 검정과 흰색으로 바꾸고 패널 문자는 9.3 pt의 굵은 글자로 구분한다. 전환점 부근의 중간 빨강 위에서 부호까지 읽히는지 검사한다.",
+      "options": {
+        "palette": "kilosort",
+        "font": "graphik",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "squidpy-f4": {
+      "venue": "nature-methods",
+      "paper": "squidpy",
+      "figure": 4,
+      "category": "복합 패널",
+      "title": "같은 단면과 여러 관측값",
+      "rule": "maps",
+      "featured": false,
+      "apply": "조직 외부, 결측, 영값, 군집 번호를 각각 정의한다. 같은 좌표에서 같은 색이 같은 양인지 확인한다.",
+      "observedFonts": [
+        "Helvetica",
+        "Whitney-Bold5"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "helvetica",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "squidpy-f1": {
+      "venue": "nature-methods",
+      "paper": "squidpy",
+      "figure": 1,
+      "category": "방법·과정",
+      "title": "한 열 안의 분석 순서",
+      "rule": "claim",
+      "featured": false,
+      "apply": "분석 선택지와 필수 처리 단계를 구분한다. 공간상 인접한 응용들을 모두 실행하는 파이프라인으로 만들지 않는다.",
+      "observedFonts": [
+        "Helvetica",
+        "Whitney-Bold2"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "plum-sand",
+        "font": "helvetica",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "canopy-f1": {
+      "venue": "nature-ecology-evolution",
+      "paper": "canopy",
+      "figure": 1,
+      "category": "복합 패널",
+      "title": "전체 모델과 그룹별 오차",
+      "rule": "join",
+      "featured": false,
+      "apply": "표본이 적은 행 하나를 골라 세 그래프에서 같은 집단인지 본다. 분포의 폭과 표본 수를 같은 축에 얹지 않는다.",
+      "observedFonts": [
+        "Graphik Naturel"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "blue-apricot",
+        "font": "graphik",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "canopy-f2": {
+      "venue": "nature-ecology-evolution",
+      "paper": "canopy",
+      "figure": 2,
+      "category": "지도·공간",
+      "title": "예측 지도와 불확실성 지도",
+      "rule": "maps",
+      "featured": true,
+      "apply": "공간 범위와 값 범위를 따로 관리한다. 단위가 m로 같아도 추정량과 불확실성을 한 색 막대에 묶을 근거는 없다.",
+      "observedFonts": [
+        "Graphik Naturel"
+      ],
+      "observation": "6.5 pt 검정과 흰 문자가 함께 나타난다. 확대도에서 흰 눈금과 밝은 영상이 겹칠 수 있다. 서로 다른 위치의 확대도에도 눈금 아래 같은 중립색 여백을 확보한다.",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "graphik",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "canopy-f4": {
+      "venue": "nature-ecology-evolution",
+      "paper": "canopy",
+      "figure": 4,
+      "category": "지도·공간",
+      "title": "지도의 판독과 변화량",
+      "rule": "maps",
+      "featured": false,
+      "apply": "시점 사이에서 동일 값은 동일 색이 되게 한다. 연도별 자동 정규화나 차이 지도의 부호 반전을 검사한다.",
+      "observedFonts": [
+        "Graphik Naturel"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "graphik",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "rastermap-f2": {
+      "venue": "nature-neuroscience",
+      "paper": "rastermap",
+      "figure": 2,
+      "category": "복합 패널",
+      "title": "같은 행을 공유하는 관측과 반응",
+      "rule": "matrix",
+      "featured": true,
+      "apply": "오른쪽과는 행만, 아래와는 시간만 공유한다. 한 행과 한 시점을 각각 골라 독립적으로 따라간다. 오른쪽의 가로축은 위치다.",
+      "observedFonts": [
+        "Graphik Naturel"
+      ],
+      "observation": "검은 패널 표제와 달리 작은 사건 이름은 해당 심벌과 같은 잉크다. 흰 배경에서 옅은 회색·주황 글자의 명암이 약하면 심벌 색을 유지하고 이름만 진하게 쓴다.",
+      "options": {
+        "palette": "rastermap",
+        "font": "graphik",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "rastermap-f6": {
+      "venue": "nature-neuroscience",
+      "paper": "rastermap",
+      "figure": 6,
+      "category": "복합 패널",
+      "title": "반응 분포와 행동 지표의 대응",
+      "rule": "matrix",
+      "featured": false,
+      "apply": "같은 순서를 공유하는 영역과 대조용 재배열의 경계를 명시한다. 순서를 바꾼 행을 그대로 옆 데이터에 연결하지 않는다.",
+      "observedFonts": [
+        "Graphik Naturel"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "graphik",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "rastermap-f1": {
+      "venue": "nature-neuroscience",
+      "paper": "rastermap",
+      "figure": 1,
+      "category": "복합 패널",
+      "title": "알고리즘에서 검증까지의 세 층",
+      "rule": "claim",
+      "featured": false,
+      "apply": "실제 자료와 모의 검증의 경계를 먼저 밝힌다. 성능의 근거를 요약하는 패널에 지표 이름을 남긴다.",
+      "observedFonts": [
+        "Graphik Naturel"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "graphik",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "vit-f1": {
+      "venue": "iclr",
+      "paper": "vit",
+      "figure": 1,
+      "category": "모델 구조",
+      "title": "패치와 인코더를 분리한 설계",
+      "rule": "expand",
+      "featured": true,
+      "apply": "바깥에서 내부로 들어가는 신호 이름을 맞춘다. 오른쪽 블록을 왼쪽 분류 헤드 다음 단계로 읽을 수 있으면 경계를 고친다.",
+      "observedFonts": [],
+      "observation": "두 제목에는 굵은 세리프, 노란 정규화 블록에는 보통 굵기의 검은 글자가 보인다. PDF의 Helvetica는 비표시 텍스트층이므로 실제 서체명으로 인용할 수 없다.",
+      "options": {
+        "palette": "vit",
+        "font": "serif",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "meshgraphnets-f2": {
+      "venue": "iclr",
+      "paper": "meshgraphnets",
+      "figure": 2,
+      "category": "개념 도해",
+      "title": "서로 다른 모의실험의 공통점",
+      "rule": "geometry",
+      "featured": false,
+      "apply": "비교 단위가 서로 다른 영역이면 행의 역할만 맞춘다. 같은 길이 척도를 암시하지 않는다.",
+      "observedFonts": [
+        "Myriad Pro"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "myriad",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "meshgraphnets-f4": {
+      "venue": "iclr",
+      "paper": "meshgraphnets",
+      "figure": 4,
+      "category": "결과 비교",
+      "title": "국소 확대와 전체 크기의 비교",
+      "rule": "detail",
+      "featured": false,
+      "apply": "위치를 맞춘 국소 비교와 장면 규모 자체가 다른 시험을 별도 패널로 나눈다.",
+      "observedFonts": [
+        "Myriad Pro"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "myriad",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "lora-f4": {
+      "venue": "iclr",
+      "paper": "lora",
+      "figure": 4,
+      "category": "정량 그래프",
+      "title": "색 행렬의 공통 척도",
+      "rule": "matrix",
+      "featured": false,
+      "apply": "모든 배열에 동일한 정규화 함수를 적용했는지 수치 하나로 확인한다. 패널별 자동 대비는 이 비교를 깨뜨린다.",
+      "observedFonts": [
+        "DejaVu Sans"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "dejavu",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "vit-f7": {
+      "venue": "iclr",
+      "paper": "vit",
+      "figure": 7,
+      "category": "복합 패널",
+      "title": "표현의 세 가지 진단",
+      "rule": "claim",
+      "featured": false,
+      "apply": "하나의 설명을 지지하는 진단들을 나란히 놓되 표본 그림과 집계 수치를 일대일로 대응시키지 않는다.",
+      "observedFonts": [
+        "DejaVu Sans"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "dejavu",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "cnnexplainer-f5": {
+      "venue": "ieee-vis",
+      "paper": "cnnexplainer",
+      "figure": 5,
+      "category": "방법·과정",
+      "title": "인터페이스를 세 장면으로",
+      "rule": "expand",
+      "featured": false,
+      "apply": "원래 화면의 선택 하나가 식의 어느 항이 되는지 이름과 위치를 이어 준다.",
+      "observedFonts": [
+        "SFProDisplay-Bold",
+        "SanFranciscoDisplay-Heavy"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "neue",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "cnnexplainer-f1": {
+      "venue": "ieee-vis",
+      "paper": "cnnexplainer",
+      "figure": 1,
+      "category": "복합 패널",
+      "title": "화면에 겹쳐진 계산의 확대",
+      "rule": "expand",
+      "featured": false,
+      "apply": "화면 전체의 보조 텍스트를 축소해 넣기보다 선택 셀과 필요한 피연산자만 읽을 수 있게 남긴다.",
+      "observedFonts": [
+        "SFProDisplay-Semibold",
+        "SanFranciscoDisplay-Semibold"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "neue",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "conceptviz-f1": {
+      "venue": "ieee-vis",
+      "paper": "conceptviz",
+      "figure": 1,
+      "category": "복합 패널",
+      "title": "화면 위에 매긴 읽기 순서",
+      "rule": "expand",
+      "featured": false,
+      "apply": "참조 문자를 지면의 본문 순서와 맞춘다. 탐색 순서와 계산 의존성은 다른 기호를 쓴다.",
+      "observedFonts": [],
+      "observation": "",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "roboto",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "revisit2-f4": {
+      "venue": "ieee-vis",
+      "paper": "revisit2",
+      "figure": 4,
+      "category": "정량 그래프",
+      "title": "측정 조건과 응답 분포의 정렬",
+      "rule": "join",
+      "featured": true,
+      "apply": "바깥 자극과 안쪽 응답이 무엇을 공유하는지 명시한다. 빨강과 파랑이 상관계수의 부호라는 잘못된 해석을 시험한다.",
+      "observedFonts": [],
+      "observation": "희미한 개별 점과 같은 계열의 굵고 진한 단어가 짧은 안내선으로 연결된다. 아래 설명에서도 방향 단어만 강조한다. PDF에서 신뢰할 서체명이 나오지 않아 보이는 위계만 가져온다.",
+      "options": {
+        "palette": "blue-apricot",
+        "font": "sans",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "conceptviz-f4": {
+      "venue": "ieee-vis",
+      "paper": "conceptviz",
+      "figure": 4,
+      "category": "개념 도해",
+      "title": "행렬 안의 두 예외 영역",
+      "rule": "matrix",
+      "featured": false,
+      "apply": "강조 상자와 셀 값의 범례를 분리한다. 비어 있는 구역과 관측된 낮은 점수를 구별한다.",
+      "observedFonts": [
+        "Roboto"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "sage-lavender",
+        "font": "roboto",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "fast-f4": {
+      "venue": "rss",
+      "paper": "fast",
+      "figure": 4,
+      "category": "방법·과정",
+      "title": "연속 곡선이 토큰이 되기까지",
+      "rule": "translate",
+      "featured": false,
+      "apply": "실제 숫자 한 개를 양자화와 펼침까지 추적한다. 여러 값이 토큰 하나에 들어가면 일대일 화살표를 끊는다.",
+      "observedFonts": [],
+      "observation": "",
+      "options": {
+        "palette": "teal-coral",
+        "font": "sans",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "diffusion-policy-f1": {
+      "venue": "rss",
+      "paper": "diffusion-policy",
+      "figure": 1,
+      "category": "개념 도해",
+      "title": "세 가지 정책을 비교하는 한 장면",
+      "rule": "geometry",
+      "featured": true,
+      "apply": "맞춰야 하는 것은 상태와 행동의 좌표다. 색의 세기와 화살표의 방향은 각각의 단위와 해석을 가진다.",
+      "observedFonts": [
+        "Arial",
+        "Roboto"
+      ],
+      "observation": "패널 이름에는 굵은 Arial 약 7.3 pt를 쓰고 작은 설명은 파랑으로 묶는다. 연속적인 에너지 값과 같은 색 화살표를 구별하도록 색 막대와 방향장을 각각 제목 가까이에 둔다.",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "arial",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "diffusion-policy-f4": {
+      "venue": "rss",
+      "paper": "diffusion-policy",
+      "figure": 4,
+      "category": "결과 비교",
+      "title": "모델별 행동 궤적",
+      "rule": "geometry",
+      "featured": false,
+      "apply": "배경과 축척을 하나로 고정한다. 궤적의 개수와 의미가 다르면 밀도 차이를 성능으로 읽을 수 없다고 밝힌다.",
+      "observedFonts": [
+        "Roboto"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "teal-coral",
+        "font": "roboto",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "feast-f4": {
+      "venue": "rss",
+      "paper": "feast",
+      "figure": 4,
+      "category": "복합 패널",
+      "title": "실제 장면과 장치의 세부",
+      "rule": "detail",
+      "featured": false,
+      "apply": "물체의 확대와 다른 시점의 사용 예에 다른 이름을 준다. 선 끝이 어느 부품에 속하는지 확인한다.",
+      "observedFonts": [],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "sans",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "aloha-f4": {
+      "venue": "rss",
+      "paper": "aloha",
+      "figure": 4,
+      "category": "정량 그래프",
+      "title": "시간축과 연결한 작업 사진",
+      "rule": "event",
+      "featured": true,
+      "apply": "한 사례의 시간·팔·값으로 선 끝을 다시 계산한다. 사진의 중심 위치나 다른 패널의 같은 가로 위치를 해당 시점으로 간주하지 않는다.",
+      "observedFonts": [
+        "Nunito"
+      ],
+      "observation": "두 동작 주석에는 살구색 띠와 검은 Nunito 약 6.7 pt를 썼다. 주석의 색이 한 팔의 궤적과 비슷하므로 어느 점을 지칭하는지 선의 끝으로 확인한다. 가려진 글자를 축 글꼴의 근거로 쓰지 않는다.",
+      "options": {
+        "palette": "blue-apricot",
+        "font": "nunito",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "aloha-f6": {
+      "venue": "rss",
+      "paper": "aloha",
+      "figure": 6,
+      "category": "개념 도해",
+      "title": "시간에 따라 겹치는 행동",
+      "rule": "event",
+      "featured": false,
+      "apply": "발행 시각과 실행 시각을 따로 쓴다. 열 하나에서 들어가는 예측과 가중치 순서를 대조한다.",
+      "observedFonts": [
+        "Nunito"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "blue-apricot",
+        "font": "nunito",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "diffusion-policy-f8": {
+      "venue": "rss",
+      "paper": "diffusion-policy",
+      "figure": 8,
+      "category": "결과 비교",
+      "title": "과정과 최종 상태의 분리",
+      "rule": "event",
+      "featured": false,
+      "apply": "시간 화살표는 마지막 실제 프레임에서 멈춘다. 요약을 다음 관측 시점으로 읽지 않게 한다.",
+      "observedFonts": [
+        "Roboto"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "ink-cobalt",
+        "font": "roboto",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "fast-f6": {
+      "venue": "rss",
+      "paper": "fast",
+      "figure": 6,
+      "category": "정량 그래프",
+      "title": "과제별 성과와 오차 막대",
+      "rule": "delta",
+      "featured": false,
+      "apply": "백분율만 보고 서로 다른 지표를 평균하지 않는다. 원문 정의대로 집계 대상, 오차와 분모를 명시한다.",
+      "observedFonts": [],
+      "observation": "",
+      "options": {
+        "palette": "moss-clay",
+        "font": "sans",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "aloha-f3": {
+      "venue": "rss",
+      "paper": "aloha",
+      "figure": 3,
+      "category": "복합 패널",
+      "title": "실험 장치와 실제 배치",
+      "rule": "claim",
+      "featured": false,
+      "apply": "치수나 하중을 주장할 때 근거를 사양표에 연결한다. 사진 속 상대 크기로 실제 길이를 정하지 않는다.",
+      "observedFonts": [
+        "Nunito"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "nunito",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "reef-cover-f1": {
+      "venue": "scientific-data",
+      "paper": "reef-cover",
+      "figure": 1,
+      "category": "개념 도해",
+      "title": "바다에서 위성까지 쌓은 단면",
+      "rule": "planes",
+      "featured": true,
+      "apply": "의미가 다른 층에 이름을 붙이고 어떤 관측이 어떤 결과를 지지하는지 표시한다. 층 간격으로 실제 고도나 시간을 암시하지 않는다.",
+      "observedFonts": [],
+      "observation": "보라 바탕의 흰 제목과 노랑 바탕의 짙은 제목처럼 같은 위계라도 배경에 따라 글자 밝기가 달라진다. 기울어진 층 이름이 안 읽히면 바깥에 수평으로 옮긴다.",
+      "options": {
+        "palette": "moss-clay",
+        "font": "sans",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "habitat-f3": {
+      "venue": "scientific-data",
+      "paper": "habitat",
+      "figure": 3,
+      "category": "정량 그래프",
+      "title": "분류 단계와 범주의 대응",
+      "rule": "join",
+      "featured": false,
+      "apply": "상위와 하위를 같은 수의 칸으로 강제하지 않는다. 모든 하위 항목이 정확히 한 부모에 속하는지 확인한다.",
+      "observedFonts": [],
+      "observation": "",
+      "options": {
+        "palette": "teal-coral",
+        "font": "sans",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "reef-cover-f3": {
+      "venue": "scientific-data",
+      "paper": "reef-cover",
+      "figure": 3,
+      "category": "지도·공간",
+      "title": "사진으로 설명하는 색과 질감",
+      "rule": "join",
+      "featured": false,
+      "apply": "실제 관측 표본과 범례용 견본을 분리한다. 질감을 색값 하나로 대체하지 않는다.",
+      "observedFonts": [],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "sans",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "globmap-f8": {
+      "venue": "scientific-data",
+      "paper": "globmap",
+      "figure": 8,
+      "category": "지도·공간",
+      "title": "지도와 차이 분포의 결합",
+      "rule": "maps",
+      "featured": false,
+      "apply": "차를 뺀 순서, 영점과 비교 대상, 포화 범위를 지도와 분포에서 대조한다. 제외 영역의 분모도 확인한다.",
+      "observedFonts": [],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "sans",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "mamba-f3": {
+      "venue": "colm",
+      "paper": "mamba",
+      "figure": 3,
+      "category": "모델 구조",
+      "title": "두 구조에서 하나의 블록으로",
+      "rule": "variant",
+      "featured": true,
+      "apply": "같은 연산의 위치를 맞추고 달라진 배선만 드러낸다. 그림 사이의 결합 기호와 블록 안의 실제 곱셈을 구별한다.",
+      "observedFonts": [
+        "Open Sans",
+        "Open Sans Condensed",
+        "Muli-Light"
+      ],
+      "observation": "연한 세 면은 흑백에서 거의 합쳐진다. 내부의 짧은 연산명은 Open Sans Condensed Bold 8.22 pt, 긴 범례는 Open Sans Regular 6.16 pt다. 글자와 도형만으로도 종류가 남는지 확인한다.",
+      "options": {
+        "palette": "mist",
+        "font": "sans",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "mamba-f1": {
+      "venue": "colm",
+      "paper": "mamba",
+      "figure": 1,
+      "category": "모델 구조",
+      "title": "상태 갱신과 선택 경로",
+      "rule": "event",
+      "featured": false,
+      "apply": "상태 시점을 먼저 맞추고 이번 입력이 만드는 항과 이전 상태에서 온 항을 독립적으로 따라간다.",
+      "observedFonts": [
+        "Open Sans Condensed"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "olive-copper",
+        "font": "sans",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "rt2-f1": {
+      "venue": "corl",
+      "paper": "rt2",
+      "figure": 1,
+      "category": "방법·과정",
+      "title": "로봇 제어로 이어지는 세 구역",
+      "rule": "translate",
+      "featured": false,
+      "apply": "텍스트 응답과 제어량으로 변환된 부분의 경계를 표시한다. 토큰과 물리 단위를 혼동하지 않게 한다.",
+      "observedFonts": [
+        "Helvetica Neue"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "amethyst-honey",
+        "font": "neue",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "detr-f2": {
+      "venue": "eccv",
+      "paper": "detr",
+      "figure": 2,
+      "category": "모델 구조",
+      "title": "색으로 이어지는 객체 질의",
+      "rule": "identity",
+      "featured": false,
+      "apply": "배경으로 분류된 질의도 결과 목록에 남겨야 질의 수와 검출 수의 차이가 보인다.",
+      "observedFonts": [
+        "Helvetica",
+        "Helvetica Neue"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "sky-leaf",
+        "font": "helvetica",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "detr-f3": {
+      "venue": "eccv",
+      "paper": "detr",
+      "figure": 3,
+      "category": "결과 비교",
+      "title": "기준점과 어텐션 분포",
+      "rule": "detail",
+      "featured": false,
+      "apply": "지도는 점 주위의 확대인지 전체 장면에 대한 가중치인지 명시한다. 질의점과 최고 반응점을 구별한다.",
+      "observedFonts": [
+        "DejaVu Sans"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "dejavu",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "bert-f2": {
+      "venue": "naacl",
+      "paper": "bert",
+      "figure": 2,
+      "category": "개념 도해",
+      "title": "한 단어를 구성하는 세 층",
+      "rule": "identity",
+      "featured": false,
+      "apply": "세그먼트 경계의 양쪽 열을 대조해 어떤 인덱스가 바뀌는지 본다. 특수 토큰도 위치 계산에 포함한다.",
+      "observedFonts": [
+        "Arial",
+        "Verdana"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "bert",
+        "font": "arial",
+        "lines": "weight",
+        "scale": "standard"
+      }
+    },
+    "tokenverse-f3": {
+      "venue": "siggraph",
+      "paper": "tokenverse",
+      "figure": 3,
+      "category": "방법·과정",
+      "title": "기본 모형·학습·사용의 세 칸",
+      "rule": "variant",
+      "featured": false,
+      "apply": "학습 때만 필요한 참조와 추론 때 들어오는 조건을 대조한다. 공유된 모듈의 위치 이동을 작게 유지한다.",
+      "observedFonts": [
+        "Times New Roman",
+        "AmericanTypewriter",
+        "Times-BoldItalic"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "plum-sand",
+        "font": "serif",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "tokenverse-f7": {
+      "venue": "siggraph",
+      "paper": "tokenverse",
+      "figure": 7,
+      "category": "결과 비교",
+      "title": "행과 열로 조합한 조명과 자세",
+      "rule": "grid",
+      "featured": true,
+      "apply": "행·열 머리에서 임의의 칸을 재구성한다. 비실험 조합은 빈칸으로 표시하고 같은 설정의 반복 샘플과 구분한다.",
+      "observedFonts": [
+        "Times-Roman"
+      ],
+      "observation": "흰 모서리에 놓인 조건명 두 개는 Times Roman 약 11.8 pt다. 영문자 아홉 개만 검출되어 전체 크기를 요약하지 않는다. 조명과 자세라는 두 요인만 시야에 남긴다.",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "serif",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    },
+    "dino2-f1": {
+      "venue": "tmlr",
+      "paper": "dino2",
+      "figure": 1,
+      "category": "결과 비교",
+      "title": "범주별로 짝지은 특징 지도",
+      "rule": "grid",
+      "featured": false,
+      "apply": "색 좌표를 함께 계산한 범위가 어디까지인지 확인한다. 독립적으로 투영한 묶음 사이의 유사색을 동일 특징으로 해석하지 않는다.",
+      "observedFonts": [],
+      "observation": "",
+      "options": {
+        "palette": "graphite-silver",
+        "font": "serif",
+        "lines": "frame",
+        "scale": "standard"
+      }
+    },
+    "dino2-f2": {
+      "venue": "tmlr",
+      "paper": "dino2",
+      "figure": 2,
+      "category": "정량 그래프",
+      "title": "여덟 과제의 성능 추세",
+      "rule": "facets",
+      "featured": false,
+      "apply": "공통 범례는 유지하고 방향이 반대인 지표는 축에 적는다. 오차 축을 조용히 뒤집지 않는다.",
+      "observedFonts": [
+        "STIXGeneral-Regular"
+      ],
+      "observation": "",
+      "options": {
+        "palette": "teal-coral",
+        "font": "serif",
+        "lines": "tone",
+        "scale": "standard"
+      }
+    }
+  },
+  "rules": {
+    "identity": {
+      "title": "항목의 정체성과 상태를 나눈다",
+      "draw": "ID가 붙은 원래 슬롯을 먼저 그리고 하나의 인덱스 목록으로 압축열과 복원열을 만든다. 새로 들어온 항목에는 별도 기호를 붙인다.",
+      "check": "하나는 남기고 하나는 뺀 뒤 복원한다. 사라진 항목이 0으로 계산되거나 새 항목이 기존 항목처럼 보이는가?",
+      "switch": "위치가 곧 물리 좌표인 지도에서는 압축하지 않는다."
+    },
+    "expand": {
+      "title": "전체와 내부를 두 배율로 보여 준다",
+      "draw": "전체 경로를 한 줄로 읽히게 한 뒤 가장 설명이 필요한 한 구역을 옆이나 아래로 펼친다. 경계선과 반복 횟수는 실제 범위에 붙인다.",
+      "check": "확대도를 가렸을 때 전체 연산이 온전한가? 안을 펼쳤을 때 같은 신호가 한 번 더 처리되는 것처럼 보이는가?",
+      "switch": "여러 설계가 서로 대안이면 배율을 바꾸기보다 포트를 맞춰 나란히 놓는다."
+    },
+    "variant": {
+      "title": "대안 사이에서 달라진 연결만 드러낸다",
+      "draw": "공통 좌표를 한 번 계산하고 각 대안을 별도 그룹으로 그린다. 연결점에는 실제 연산을 쓰고 비교 대상의 글자는 충분히 진하게 남긴다.",
+      "check": "새 경로를 가리면 원래 경로를 복구할 수 있는가? 병렬 대안을 순차 계산으로 오해할 선이 있는가?",
+      "switch": "시간이나 학습 단계에 따라 실행 범위가 달라지면 단계 경계와 전달물을 먼저 그린다."
+    },
+    "scope": {
+      "title": "실행과 업데이트를 따로 표시한다",
+      "draw": "연산선과 상태 표식에 서로 다른 시각 수단을 쓴다. 회귀선은 바깥으로 돌리고 그 선이 전하는 데이터나 갱신 상태를 적는다.",
+      "check": "추론 상태에서 학습 전용 요소를 가려도 필요한 입력이 남는가? 고정이 실행 중단처럼 보이지 않는가?",
+      "switch": "같은 블록의 유한 반복을 되먹임으로 표현하면 없는 순환이 생길 수 있다."
+    },
+    "translate": {
+      "title": "표현이 바뀌는 지점에 대응을 남긴다",
+      "draw": "한 사례를 고른 뒤 변환 전후에 같은 작은 표식을 반복한다. 여러 입력의 조합은 행과 열로, 다대일 변환은 경계나 묶음으로 표시한다.",
+      "check": "결과 하나를 입력까지 거슬러 간다. 확률·표본·좌표, 질의·클래스·배치가 같은 수량으로 읽히지 않는가?",
+      "switch": "실제로 대응되는 개체 없이 같은 역할만 반복되면 항목별 연결선을 생략한다."
+    },
+    "geometry": {
+      "title": "공통 시점에서 바뀌는 영역을 그린다",
+      "draw": "같은 투영 변환에서 시작한다. 공통 구조는 가늘게 두고 달라지는 경계와 표본에 대비를 쓴다. 근사·예시·실측을 구분한다.",
+      "check": "화면을 겹치면 공통 기준점이 일치하는가? 시점 변화만으로 방법의 차이처럼 보이는 부분이 있는가?",
+      "switch": "실제로 다른 방향의 단면을 비교한다면 바뀐 축과 단면을 먼저 보여 준다."
+    },
+    "planes": {
+      "title": "층과 단면의 의미를 명시한다",
+      "draw": "공통 영역을 기준으로 평면을 펼친다. 층 옆에 이름을 붙이고 다른 방향에서 온 자료가 만나는 평면을 분명히 한다.",
+      "check": "층 간격이 실측 거리나 시간으로 읽히는가? 단면을 바꾼 뒤에도 좌표와 축척을 복구할 수 있는가?",
+      "switch": "단순히 같은 위치의 서로 다른 값을 비교한다면 나란한 평면 지도가 더 잘 맞는다."
+    },
+    "detail": {
+      "title": "원본과 확대도의 위치를 검증한다",
+      "draw": "동일 좌표계에서는 한 영역 정의로 여러 자르기를 만든다. 전체와 확대의 표식을 맞추고, 선택한 사례만 펼칠 때는 각각 출처에 연결한다.",
+      "check": "한 지점을 확대도에서 원본으로 역변환한다. 분할선이나 표시가 차이를 가리는가? 표본을 골랐다면 그 범위를 알 수 있는가?",
+      "switch": "정합 근거가 없는 이미지는 겹치지 말고 사례 묶음으로 둔다."
+    },
+    "grid": {
+      "title": "조합과 반복 예시를 구분한다",
+      "draw": "두 요인이 실제로 교차할 때만 양쪽에 머리글을 둔다. 단일 조건에서 여러 샘플을 뽑았다면 조건별 간격을 넓히고 공통 행 의미를 만들지 않는다.",
+      "check": "행 이름과 열 이름으로 각 칸을 설명한다. 같은 행을 따라가면 통제하지 않은 시드나 장면을 고정한 것처럼 보이는가?",
+      "switch": "항목별 비교가 아닌 전체 분포가 핵심이면 사례에 집계 근거를 덧붙인다."
+    },
+    "event": {
+      "title": "사건을 올바른 시점에 붙인다",
+      "draw": "시간 변환 함수에서 좌표와 지시선을 함께 만든다. 사진은 빈 공간으로 옮길 수 있지만 끝점은 데이터에 남긴다. 시간 정보가 없으면 순서만 나타낸다.",
+      "check": "주석 시작점과 선 끝을 분리해서 본다. 특정 시행과 평균, 불균일한 표본과 같은 간격, 마지막 시점과 집계를 혼동할 수 있는가?",
+      "switch": "실험 순서에 시간의 의미가 없다면 순번을 명시하거나 범주로 둔다."
+    },
+    "delta": {
+      "title": "원래 값과 기준 대비 차이를 가른다",
+      "draw": "차이는 영선 양쪽에 놓고 기호와 직접값을 붙인다. 좁은 범위의 절대값은 점으로 표시하고, 단위가 다른 비용은 같은 행의 별도 축으로 옮긴다.",
+      "check": "양수, 음수, 기준 사례를 원자료로 다시 계산한다. 절단축이 막대의 길이비를 왜곡하는가? %와 %p가 바뀌지 않았는가?",
+      "switch": "독립된 과제에서 단위나 좋은 방향이 달라지면 같은 차이로 합치지 않는다."
+    },
+    "facets": {
+      "title": "비교 가능한 축만 공유한다",
+      "draw": "공유 축은 한 함수로 만들고, 다른 축은 가까운 곳에 단위와 눈금을 다시 쓴다. 평균은 개별 계열과 구별하되 맥락을 지우지 않는다.",
+      "check": "두 패널에서 같은 픽셀을 값으로 되돌린다. 축이 같아도 표본과 분모가 달라 두 수치를 직접 비교할 수 없는 경우를 밝혔는가?",
+      "switch": "조건 한 개와 측정 결과를 결합해야 하면 축 공유보다 조건 ID 정합이 먼저다."
+    },
+    "join": {
+      "title": "패널 사이를 이름으로 연결한다",
+      "draw": "가능하면 조건 행을 공유한다. 전치가 불가피하면 짧은 ID를 각 변에 다시 쓰고 이름에서 좌표를 찾는다. 한 항목을 빼더라도 다른 결과가 밀리지 않게 한다.",
+      "check": "첫 항목·중간 항목·기준의 실제 값을 원자료와 대조한다. 조건 순서를 바꿔도 같은 키의 측정치가 따라오는가?",
+      "switch": "같은 집합의 전체 순서가 한꺼번에 옮겨지면 재정렬 규칙과 가장자리 띠를 공유한다."
+    },
+    "matrix": {
+      "title": "행렬 안의 값과 변의 분류를 나눈다",
+      "draw": "행·열 변환을 따로 만든다. 같은 변을 공유하는 띠와 요약은 해당 변환만 물려받는다. 셀 안의 명도와 테두리 색의 범례를 분리한다.",
+      "check": "비대각 원소 두 개를 반대로 읽어 본다. 행을 재정렬하면 옆 요약도 따라가고 아래 시간표는 제자리에 남는가?",
+      "switch": "같은 색 막대를 쓰는 근거는 지표와 정규화가 같다는 것이다. 좌표만 같은 경우 값을 따로 표시한다."
+    },
+    "maps": {
+      "title": "좌표계와 색 척도를 별도로 결정한다",
+      "draw": "동일한 물리량과 변환만 하나의 범례에 묶는다. 추정값과 불확실성에는 이름과 범위를 별도로 준다. 지역별 총량과 비율은 독립적으로 적는다.",
+      "check": "같은 지점 하나와 같은 값 하나를 따로 추적한다. 빈 영역이 0처럼 보이는가? 확대 과정에서 축척 막대가 낡았는가?",
+      "switch": "같은 영역의 세부 구조가 핵심이면 지도 전체 반복보다 정합된 확대가 낫다."
+    },
+    "claim": {
+      "title": "주장마다 필요한 근거를 배치한다",
+      "draw": "결론을 판독하는 데 가장 작은 표식이 필요한 패널부터 크기를 잡는다. 예시와 집계 사이에는 대응이 확인되는 이름만 반복하고, 다른 의미의 색은 그 자리에서 재정의한다.",
+      "check": "사례를 가렸을 때 집계 주장의 근거가 남는가? 집계를 가렸을 때 한 장면이 전체 성능을 보장하는 모양이 되는가?",
+      "switch": "한 패널만으로 질문에 답할 수 있으면 보조 패널을 추가하지 않는다."
+    }
+  },
+  "palettes": {
+    "sage-lavender": {
+      "name": "세이지 · 라벤더",
+      "kind": "authored",
+      "colors": {
+        "sage": {
+          "fill": "#E3EFEB",
+          "stroke": "#557E73",
+          "accent": "#2E7564",
+          "text": "#24272B"
+        },
+        "lavender": {
+          "fill": "#E6E3F2",
+          "stroke": "#7B70A0",
+          "accent": "#63558F",
+          "text": "#24272B"
+        },
+        "steel": {
+          "fill": "#E2ECF3",
+          "stroke": "#527E9D",
+          "accent": "#366C91",
+          "text": "#24272B"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#24272B",
+        "secondary_text": "#51565D",
+        "surface": "#F2F3F4",
+        "stroke": "#737980",
+        "connector": "#363C42"
+      },
+      "allocation": "Use pale sage for shared enclosures; lavender for a defined supporting family. Reserve blue for a genuinely distinct third role. Repeated stream modules may share a color when their structural role is the same.",
+      "caution": "Sage and lavender fills have similar brightness. Preserve labels, lane positions and boundaries; do not encode identity by pale color alone."
+    },
+    "blue-apricot": {
+      "name": "블루 · 살구",
+      "kind": "authored",
+      "colors": {
+        "blue": {
+          "fill": "#E1EBF6",
+          "stroke": "#577FA9",
+          "accent": "#30649B",
+          "text": "#25282D"
+        },
+        "apricot": {
+          "fill": "#F8E5D2",
+          "stroke": "#A27343",
+          "accent": "#AB632C",
+          "text": "#25282D"
+        },
+        "teal": {
+          "fill": "#E0EFEC",
+          "stroke": "#567F76",
+          "accent": "#287B70",
+          "text": "#25282D"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#25282D",
+        "secondary_text": "#52575F",
+        "surface": "#F1F3F5",
+        "stroke": "#727A84",
+        "connector": "#3D444C"
+      },
+      "allocation": "Use blue and apricot for the two important families; keep generic transforms neutral. Teal is optional for a third role, not a compulsory output color.",
+      "caution": "Apricot is not a warning or loss color unless the figure explicitly defines that meaning."
+    },
+    "teal-coral": {
+      "name": "청록 · 코럴",
+      "kind": "authored",
+      "colors": {
+        "teal": {
+          "fill": "#D9EEEC",
+          "stroke": "#4C817E",
+          "accent": "#267F7C",
+          "text": "#26292B"
+        },
+        "coral": {
+          "fill": "#F7E0DB",
+          "stroke": "#AB6A5E",
+          "accent": "#B95446",
+          "text": "#26292B"
+        },
+        "ochre": {
+          "fill": "#F4EACF",
+          "stroke": "#977C3C",
+          "accent": "#8F702B",
+          "text": "#26292B"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#26292B",
+        "secondary_text": "#52585B",
+        "surface": "#EFF1F2",
+        "stroke": "#747B7F",
+        "connector": "#394248"
+      },
+      "allocation": "Keep processing modules neutral and place teal/coral in the representation that changes. Use ochre only for a separately defined third state.",
+      "caution": "Coral and teal can lose their distinction under some color-vision conditions. Pair states with open/filled marks, hatching or labels."
+    },
+    "plum-sand": {
+      "name": "플럼 · 샌드",
+      "kind": "authored",
+      "colors": {
+        "plum": {
+          "fill": "#EBE0ED",
+          "stroke": "#8D6D91",
+          "accent": "#7C4F82",
+          "text": "#2C282D"
+        },
+        "sand": {
+          "fill": "#F3EAD5",
+          "stroke": "#967F4B",
+          "accent": "#8B6D2D",
+          "text": "#2C282D"
+        },
+        "slate": {
+          "fill": "#E1E9F1",
+          "stroke": "#627E9A",
+          "accent": "#46698E",
+          "text": "#2C282D"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#2C282D",
+        "secondary_text": "#5A525A",
+        "surface": "#F3F0F2",
+        "stroke": "#7D737C",
+        "connector": "#464048"
+      },
+      "allocation": "Use pale plum for one recurring family and sand for its counterpart. Keep evidence containers white or neutral so excerpts remain readable.",
+      "caution": "Use dark neutral text inside sand; do not use pale yellow for tiny arrows or fine labels."
+    },
+    "moss-clay": {
+      "name": "모스 · 클레이",
+      "kind": "authored",
+      "colors": {
+        "moss": {
+          "fill": "#E6ECD9",
+          "stroke": "#788455",
+          "accent": "#5F7338",
+          "text": "#292B27"
+        },
+        "clay": {
+          "fill": "#F0E0D5",
+          "stroke": "#A07359",
+          "accent": "#A4603E",
+          "text": "#292B27"
+        },
+        "slate": {
+          "fill": "#E0E9ED",
+          "stroke": "#617D8B",
+          "accent": "#416B80",
+          "text": "#292B27"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#292B27",
+        "secondary_text": "#555A52",
+        "surface": "#F1F2EF",
+        "stroke": "#777C73",
+        "connector": "#40463F"
+      },
+      "allocation": "Let hardware and generic structure remain neutral. Assign moss/clay to meaningful materials or specimen classes, and slate to a distinct instrument or signal role when needed.",
+      "caution": "Do not use moss versus clay as the only positive/negative cue; preserve shapes and explicit labels. Keep the page white, not beige."
+    },
+    "ink-cobalt": {
+      "name": "잉크 · 코발트",
+      "kind": "authored",
+      "colors": {
+        "cobalt": {
+          "fill": "#E1EDF6",
+          "stroke": "#437EA5",
+          "accent": "#0072B2",
+          "text": "#242424"
+        },
+        "orange": {
+          "fill": "#FAE6D8",
+          "stroke": "#A56A40",
+          "accent": "#B45F06",
+          "text": "#242424"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#242424",
+        "secondary_text": "#55585C",
+        "surface": "#EEF0F2",
+        "stroke": "#747A82",
+        "connector": "#333940"
+      },
+      "allocation": "Use neutral fills for most objects, cobalt for the principal path or contribution, and orange only for a necessary contrast. Do not alternate blue/orange across every module.",
+      "caution": "Strong accents can dominate large blocks. Use their light fills for large areas and keep labels dark. This adapted book is not a certified color-vision-safe palette."
+    },
+    "royal-wheat": {
+      "name": "로열 블루 · 크림",
+      "kind": "authored",
+      "colors": {
+        "royal": {
+          "fill": "#D5E5F4",
+          "stroke": "#4275A0",
+          "accent": "#2D6EA6",
+          "text": "#24272B"
+        },
+        "wheat": {
+          "fill": "#FAF0CC",
+          "stroke": "#9B8548",
+          "accent": "#8A702D",
+          "text": "#24272B"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#24272B",
+        "secondary_text": "#51565D",
+        "surface": "#F1F3F4",
+        "stroke": "#737980",
+        "connector": "#343A40"
+      },
+      "allocation": "기존 기반 모델은 진한 파랑, 학습하는 연결 모듈은 밝은 크림색으로 대비한다. 큰 외곽 영역은 흰색 또는 회색으로 유지한다.",
+      "caution": "색만으로 동결/학습 상태를 구분하지 않는다. 진한 파란 면의 글자는 밝게 하고 실제 대비를 확인한다."
+    },
+    "periwinkle-orchid": {
+      "name": "페리윙클 · 오키드",
+      "kind": "authored",
+      "colors": {
+        "periwinkle": {
+          "fill": "#CFDCF7",
+          "stroke": "#5B75A5",
+          "accent": "#4C6FB4",
+          "text": "#24272B"
+        },
+        "orchid": {
+          "fill": "#E7DAF9",
+          "stroke": "#8F70B0",
+          "accent": "#815BA3",
+          "text": "#24272B"
+        },
+        "rose": {
+          "fill": "#F8E1E5",
+          "stroke": "#AD6B7B",
+          "accent": "#AF536C",
+          "text": "#24272B"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#24272B",
+        "secondary_text": "#51565D",
+        "surface": "#F1F3F4",
+        "stroke": "#737980",
+        "connector": "#343A40"
+      },
+      "allocation": "같은 학습 상태의 모듈은 위치가 달라도 같은 계열로 묶는다. 출력 메시지에만 로즈를 사용할 수 있다.",
+      "caution": "파랑과 라일락을 모든 서로 다른 modality에 자동 배정하지 않는다. 원본에서는 학습 상태를 구분한다."
+    },
+    "pistachio-rose": {
+      "name": "피스타치오 · 로즈",
+      "kind": "authored",
+      "colors": {
+        "pistachio": {
+          "fill": "#DFF2CB",
+          "stroke": "#5E8341",
+          "accent": "#4F7D2B",
+          "text": "#24272B"
+        },
+        "sky": {
+          "fill": "#D4E7F8",
+          "stroke": "#547EAB",
+          "accent": "#396DA5",
+          "text": "#24272B"
+        },
+        "rose": {
+          "fill": "#F7E0EE",
+          "stroke": "#A4678C",
+          "accent": "#A24E80",
+          "text": "#24272B"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#24272B",
+        "secondary_text": "#51565D",
+        "surface": "#F1F3F4",
+        "stroke": "#737980",
+        "connector": "#343A40"
+      },
+      "allocation": "연녹색·하늘색·분홍의 세 계열을 반복되는 기능에 배정한다. 시간에 따른 반복에는 색 정체성을 유지한다. 원본의 전체 팔레트 중 일부를 응용한 조합이다.",
+      "caution": "이 세 색에 모든 기능을 억지로 끼워 넣지 않는다. 시간 순서를 색 변화만으로 표현하지 않는다."
+    },
+    "cyan-lilac": {
+      "name": "시안 · 라일락",
+      "kind": "authored",
+      "colors": {
+        "cyan": {
+          "fill": "#D1EAF4",
+          "stroke": "#527F92",
+          "accent": "#317A94",
+          "text": "#24272B"
+        },
+        "lilac": {
+          "fill": "#E6D8E9",
+          "stroke": "#8C6B95",
+          "accent": "#7E518B",
+          "text": "#24272B"
+        },
+        "butter": {
+          "fill": "#FBF2D1",
+          "stroke": "#9B8344",
+          "accent": "#8C6F25",
+          "text": "#24272B"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#24272B",
+        "secondary_text": "#51565D",
+        "surface": "#F1F3F4",
+        "stroke": "#737980",
+        "connector": "#343A40"
+      },
+      "allocation": "외곽 모델 영역은 시안, 특징 표현은 라일락, 출력 종류는 크림색으로 나눌 수 있다. 내부의 일반 연산은 중립색으로 남긴다.",
+      "caution": "면색이 가까워도 경계가 사라지지 않게 한다. 원본의 모든 색을 복제한 조합은 아니다."
+    },
+    "amethyst-honey": {
+      "name": "애머시스트 · 허니",
+      "kind": "authored",
+      "colors": {
+        "amethyst": {
+          "fill": "#DDD9EC",
+          "stroke": "#81769D",
+          "accent": "#685792",
+          "text": "#24272B"
+        },
+        "honey": {
+          "fill": "#F8ECD8",
+          "stroke": "#A58242",
+          "accent": "#A17422",
+          "text": "#24272B"
+        },
+        "blue": {
+          "fill": "#D4DCF4",
+          "stroke": "#637DA9",
+          "accent": "#4A69A5",
+          "text": "#24272B"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#24272B",
+        "secondary_text": "#51565D",
+        "surface": "#F1F3F4",
+        "stroke": "#737980",
+        "connector": "#343A40"
+      },
+      "allocation": "중립적인 큰 구조 위에 보라색 출력 경로와 금색 연산 계열을 배치한다. 파랑은 시각 입력처럼 별도로 정의한 역할에 제한한다.",
+      "caution": "원본의 연한 글자색까지 따라 하지 않는다. 일반 라벨은 짙게 유지하고 색은 옆의 표시와 경로에 맡긴다."
+    },
+    "graphite-ochre": {
+      "name": "그래파이트 · 오커",
+      "kind": "authored",
+      "colors": {
+        "graphite": {
+          "fill": "#D9DEDE",
+          "stroke": "#717B7C",
+          "accent": "#495C60",
+          "text": "#24272B"
+        },
+        "ochre": {
+          "fill": "#F8D8AA",
+          "stroke": "#98692F",
+          "accent": "#9C641B",
+          "text": "#24272B"
+        },
+        "vermilion": {
+          "fill": "#F3D9D4",
+          "stroke": "#AE6558",
+          "accent": "#B4402E",
+          "text": "#24272B"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#24272B",
+        "secondary_text": "#51565D",
+        "surface": "#F1F3F4",
+        "stroke": "#737980",
+        "connector": "#343A40"
+      },
+      "allocation": "일반 데이터와 장치는 회색, 기준·선별 집합은 오커, 제거·제외에는 버밀리언과 X 표시를 함께 사용한다.",
+      "caution": "버밀리언을 성공 출력에 임의로 재사용하지 않는다. 제외가 없는 그림에서는 이 세 번째 색을 생략한다."
+    },
+    "celadon-blush": {
+      "name": "셀라돈 · 블러시",
+      "kind": "authored",
+      "colors": {
+        "celadon": {
+          "fill": "#DCE8D2",
+          "stroke": "#708860",
+          "accent": "#587A3E",
+          "text": "#24272B"
+        },
+        "blush": {
+          "fill": "#F2DAD5",
+          "stroke": "#9E655C",
+          "accent": "#A45D51",
+          "text": "#24272B"
+        },
+        "ice": {
+          "fill": "#D8E5F3",
+          "stroke": "#687F9D",
+          "accent": "#466B96",
+          "text": "#24272B"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#24272B",
+        "secondary_text": "#51565D",
+        "surface": "#F1F3F4",
+        "stroke": "#737980",
+        "connector": "#343A40"
+      },
+      "allocation": "서로 다른 표현 공간의 넓은 영역을 셀라돈과 블러시로 나누고, 변환 모듈은 아이스 블루로 연결한다. 연산마다 다른 색을 추가하기보다 공간의 구분을 먼저 만든다.",
+      "caution": "넓은 배경 영역의 색이 소속을 뜻하는지 명시한다. 표현 공간과 상태 종류를 같은 색 규칙으로 혼동하지 않는다."
+    },
+    "sky-leaf": {
+      "name": "스카이 · 리프",
+      "kind": "authored",
+      "colors": {
+        "sky": {
+          "fill": "#CFDDF8",
+          "stroke": "#5774A4",
+          "accent": "#456CB4",
+          "text": "#24272B"
+        },
+        "leaf": {
+          "fill": "#D1E7C5",
+          "stroke": "#637E51",
+          "accent": "#577F3E",
+          "text": "#24272B"
+        },
+        "amber": {
+          "fill": "#F6D9A3",
+          "stroke": "#8C6B32",
+          "accent": "#946C25",
+          "text": "#24272B"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#24272B",
+        "secondary_text": "#51565D",
+        "surface": "#F1F3F4",
+        "stroke": "#737980",
+        "connector": "#343A40"
+      },
+      "allocation": "연산 종류에 하늘색·리프·앰버를 일관되게 배정하고, 바깥의 반복 블록은 회색으로 묶는다.",
+      "caution": "중요한 경로의 대비를 원본의 희미한 비교 패널처럼 낮추지 않는다. 색을 층 번호에 따라 순환시키지 않는다."
+    },
+    "olive-copper": {
+      "name": "올리브 · 코퍼",
+      "kind": "authored",
+      "colors": {
+        "olive": {
+          "fill": "#E7EED8",
+          "stroke": "#698044",
+          "accent": "#577531",
+          "text": "#24272B"
+        },
+        "copper": {
+          "fill": "#F7E5D5",
+          "stroke": "#B1703D",
+          "accent": "#AF6228",
+          "text": "#24272B"
+        },
+        "blue": {
+          "fill": "#DFE8F5",
+          "stroke": "#627FA8",
+          "accent": "#426EAA",
+          "text": "#24272B"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#24272B",
+        "secondary_text": "#51565D",
+        "surface": "#F1F3F4",
+        "stroke": "#737980",
+        "connector": "#343A40"
+      },
+      "allocation": "올리브와 코퍼를 넓은 배경보다 흐름·윤곽·작은 상태 표시에 사용한다. 파랑은 제어나 선택 관계처럼 별도로 정의한 경로에 둔다.",
+      "caution": "기존 모스·클레이와 달리 흰 바탕과 색 경로가 중심이다. 선이 가늘어지면 색 식별이 어려우므로 라벨·선 종류도 유지한다."
+    },
+    "graphite-silver": {
+      "name": "그래파이트 · 실버",
+      "kind": "authored",
+      "colors": {
+        "graphite": {
+          "fill": "#D4D5D7",
+          "stroke": "#707176",
+          "accent": "#45464A",
+          "text": "#24272B"
+        },
+        "silver": {
+          "fill": "#F3F3F3",
+          "stroke": "#7E7E7E",
+          "accent": "#6B6B6B",
+          "text": "#24272B"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#24272B",
+        "secondary_text": "#51565D",
+        "surface": "#F1F3F4",
+        "stroke": "#737980",
+        "connector": "#343A40"
+      },
+      "allocation": "모델은 회색, 일반 연산은 흰색, 구조는 짙은 선으로 표현한다. 색 차이가 없어도 위치·라벨·기호만으로 관계를 읽을 수 있는 그림에 사용한다.",
+      "caution": "여러 범주를 비슷한 회색만으로 식별시키지 않는다. 이름·모양·위치가 충분한지 확인한다."
+    },
+    "mist": {
+      "name": "연산 구분",
+      "kind": "sampled",
+      "source": "mamba-f3",
+      "colors": {
+        "projection": {
+          "fill": "#E2F0D9",
+          "stroke": "#172734",
+          "accent": "#71786C",
+          "text": "#172734"
+        },
+        "sequence": {
+          "fill": "#DEEBF7",
+          "stroke": "#172734",
+          "accent": "#6F757B",
+          "text": "#172734"
+        },
+        "nonlinear": {
+          "fill": "#FBE5D6",
+          "stroke": "#172734",
+          "accent": "#7D726B",
+          "text": "#172734"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#172734",
+        "connector": "#334655",
+        "surface": "#F2F4F6",
+        "secondary_text": "#465863",
+        "stroke": "#687785"
+      },
+      "samples": {
+        "projection": {
+          "role": "투영",
+          "xywh": [
+            28.4,
+            14.3,
+            10.8,
+            7.2
+          ]
+        },
+        "sequence": {
+          "role": "시퀀스 변환",
+          "xywh": [
+            57.3,
+            55.7,
+            6.4,
+            7.1
+          ]
+        },
+        "nonlinear": {
+          "role": "비선형 연산",
+          "xywh": [
+            32.8,
+            25.4,
+            2.0,
+            5.1
+          ]
+        }
+      },
+      "cropLock": "642d453deaf14ec2eb46ddcdf74ec0be425b0ef32754256cd94e51cc523de4af"
+    },
+    "apricot": {
+      "name": "프레임 추적",
+      "kind": "sampled",
+      "source": "vggt-f2",
+      "colors": {
+        "apricot": {
+          "fill": "#F4B183",
+          "stroke": "#172734",
+          "accent": "#7A5841",
+          "text": "#172734"
+        },
+        "leaf": {
+          "fill": "#A9D18E",
+          "stroke": "#172734",
+          "accent": "#546847",
+          "text": "#172734"
+        },
+        "sky": {
+          "fill": "#9DC3E6",
+          "stroke": "#172734",
+          "accent": "#4E6173",
+          "text": "#172734"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#172734",
+        "connector": "#334655",
+        "surface": "#F2F4F6",
+        "secondary_text": "#465863",
+        "stroke": "#687785"
+      },
+      "samples": {
+        "apricot": {
+          "role": "첫 프레임",
+          "xywh": [
+            17.7,
+            24.4,
+            1.8,
+            4.9
+          ]
+        },
+        "leaf": {
+          "role": "둘째 프레임",
+          "xywh": [
+            17.7,
+            48.8,
+            1.8,
+            4.9
+          ]
+        },
+        "sky": {
+          "role": "셋째 프레임",
+          "xywh": [
+            17.7,
+            72.9,
+            1.8,
+            4.9
+          ]
+        }
+      },
+      "cropLock": "9e6bbbc80fdc4aa74d22117e80a53a1833f1ff679eaab6db560b45ef9bb30d7c"
+    },
+    "blue": {
+      "name": "고정 층과 추가 층",
+      "kind": "sampled",
+      "source": "flamingo-f3",
+      "colors": {
+        "frozen": {
+          "fill": "#6D9EEB",
+          "stroke": "#172734",
+          "accent": "#364F75",
+          "text": "#172734"
+        },
+        "learned": {
+          "fill": "#E6D6FF",
+          "stroke": "#172734",
+          "accent": "#736B7F",
+          "text": "#172734"
+        },
+        "container": {
+          "fill": "#E0F0FF",
+          "stroke": "#172734",
+          "accent": "#70787F",
+          "text": "#172734"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#172734",
+        "connector": "#334655",
+        "surface": "#F2F4F6",
+        "secondary_text": "#465863",
+        "stroke": "#687785"
+      },
+      "samples": {
+        "frozen": {
+          "role": "고정 언어 블록",
+          "xywh": [
+            52.7,
+            39.3,
+            37.5,
+            5.8
+          ]
+        },
+        "learned": {
+          "role": "새로 학습하는 층",
+          "xywh": [
+            52.7,
+            26.0,
+            37.5,
+            6.4
+          ]
+        },
+        "container": {
+          "role": "전체 영역",
+          "xywh": [
+            44.6,
+            16.4,
+            54.0,
+            39.5
+          ]
+        }
+      },
+      "cropLock": "859071d1e8b6da913453bf499023fa3349e0919be1650ef41999d362307cc4a7"
+    },
+    "mae": {
+      "name": "가시·마스크·출력",
+      "kind": "sampled",
+      "source": "mae-f1",
+      "colors": {
+        "visible": {
+          "fill": "#A5DCE0",
+          "stroke": "#172734",
+          "accent": "#526E70",
+          "text": "#172734"
+        },
+        "mask": {
+          "fill": "#A7A9AC",
+          "stroke": "#172734",
+          "accent": "#535456",
+          "text": "#172734"
+        },
+        "decoded": {
+          "fill": "#EA7E73",
+          "stroke": "#172734",
+          "accent": "#753F39",
+          "text": "#172734"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#172734",
+        "connector": "#334655",
+        "surface": "#F2F4F6",
+        "secondary_text": "#465863",
+        "stroke": "#687785"
+      },
+      "samples": {
+        "visible": {
+          "role": "보이는 패치의 표현",
+          "xywh": [
+            42.9,
+            75.5,
+            4.5,
+            7.7
+          ]
+        },
+        "mask": {
+          "role": "마스크 표식",
+          "xywh": [
+            54.8,
+            3.5,
+            3.0,
+            5.2
+          ]
+        },
+        "decoded": {
+          "role": "디코더 출력",
+          "xywh": [
+            71.1,
+            79.1,
+            3.0,
+            5.2
+          ]
+        }
+      },
+      "cropLock": "98ead4c34c330e82b0e46c385ac6eb5bd32abe961d0cdf90d3089575e9609848"
+    },
+    "bert": {
+      "name": "토큰과 임베딩",
+      "kind": "sampled",
+      "source": "bert-f2",
+      "colors": {
+        "input": {
+          "fill": "#F4CCCC",
+          "stroke": "#172734",
+          "accent": "#7A6666",
+          "text": "#172734"
+        },
+        "token": {
+          "fill": "#FFF2CC",
+          "stroke": "#172734",
+          "accent": "#7F7966",
+          "text": "#172734"
+        },
+        "segment": {
+          "fill": "#B6D7A8",
+          "stroke": "#172734",
+          "accent": "#5B6B54",
+          "text": "#172734"
+        },
+        "position": {
+          "fill": "#F3F3F3",
+          "stroke": "#172734",
+          "accent": "#797979",
+          "text": "#172734"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#172734",
+        "connector": "#334655",
+        "surface": "#F2F4F6",
+        "secondary_text": "#465863",
+        "stroke": "#687785"
+      },
+      "samples": {
+        "input": {
+          "role": "입력 토큰",
+          "xywh": [
+            82.5,
+            4.6,
+            8.2,
+            14.2
+          ]
+        },
+        "token": {
+          "role": "토큰 임베딩",
+          "xywh": [
+            82.6,
+            27.0,
+            7.7,
+            14.2
+          ]
+        },
+        "segment": {
+          "role": "세그먼트 임베딩",
+          "xywh": [
+            82.6,
+            52.6,
+            7.7,
+            14.2
+          ]
+        },
+        "position": {
+          "role": "위치 임베딩",
+          "xywh": [
+            82.6,
+            80.7,
+            7.7,
+            14.2
+          ]
+        }
+      },
+      "cropLock": "a88bf0456d75376bb31e2dd856a5fd4720b7a7116509116b06fe3cb12f9cb68e"
+    },
+    "vit": {
+      "name": "반복 블록",
+      "kind": "sampled",
+      "source": "vit-f1",
+      "colors": {
+        "attention": {
+          "fill": "#C7E8AC",
+          "stroke": "#172734",
+          "accent": "#637456",
+          "text": "#172734"
+        },
+        "norm": {
+          "fill": "#FFECA9",
+          "stroke": "#172734",
+          "accent": "#7F7654",
+          "text": "#172734"
+        },
+        "mlp": {
+          "fill": "#C1E4F7",
+          "stroke": "#172734",
+          "accent": "#60727B",
+          "text": "#172734"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#172734",
+        "connector": "#334655",
+        "surface": "#F2F4F6",
+        "secondary_text": "#465863",
+        "stroke": "#687785"
+      },
+      "samples": {
+        "attention": {
+          "role": "어텐션",
+          "xywh": [
+            79.5,
+            54.9,
+            14.8,
+            10.5
+          ]
+        },
+        "norm": {
+          "role": "정규화",
+          "xywh": [
+            79.5,
+            71.9,
+            14.8,
+            7.4
+          ]
+        },
+        "mlp": {
+          "role": "MLP",
+          "xywh": [
+            79.5,
+            22.3,
+            14.8,
+            7.4
+          ]
+        }
+      },
+      "cropLock": "351c757b0fabd05dbb8603e1310467e674c82d1bec70168ba36192f5ade0d6d6"
+    },
+    "dit": {
+      "name": "연산과 외곽",
+      "kind": "sampled",
+      "source": "dit-f3",
+      "colors": {
+        "attention": {
+          "fill": "#F9CC8B",
+          "stroke": "#172734",
+          "accent": "#7C6645",
+          "text": "#172734"
+        },
+        "norm": {
+          "fill": "#C6DBFE",
+          "stroke": "#172734",
+          "accent": "#636D7F",
+          "text": "#172734"
+        },
+        "block": {
+          "fill": "#F3F3F6",
+          "stroke": "#172734",
+          "accent": "#79797B",
+          "text": "#172734"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#172734",
+        "connector": "#334655",
+        "surface": "#F2F4F6",
+        "secondary_text": "#465863",
+        "stroke": "#687785"
+      },
+      "samples": {
+        "attention": {
+          "role": "어텐션",
+          "xywh": [
+            31.3,
+            59.2,
+            8.4,
+            10.0
+          ]
+        },
+        "norm": {
+          "role": "정규화",
+          "xywh": [
+            5.1,
+            37.4,
+            16.3,
+            8.2
+          ]
+        },
+        "block": {
+          "role": "대표 블록 배경",
+          "xywh": [
+            28.3,
+            2.6,
+            22.2,
+            88.5
+          ]
+        }
+      },
+      "cropLock": "158edc38758d38907fba0c7f8a7999abbc47a2544b44ce3cb45f2d053412c65c"
+    },
+    "clip": {
+      "name": "두 입력과 대응",
+      "kind": "sampled",
+      "source": "clip-f1",
+      "colors": {
+        "image": {
+          "fill": "#D5E8D4",
+          "stroke": "#172734",
+          "accent": "#6A746A",
+          "text": "#172734"
+        },
+        "text": {
+          "fill": "#E1D5E7",
+          "stroke": "#172734",
+          "accent": "#706A73",
+          "text": "#172734"
+        },
+        "pair": {
+          "fill": "#DAE8FC",
+          "stroke": "#172734",
+          "accent": "#6D747E",
+          "text": "#172734"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#172734",
+        "connector": "#334655",
+        "surface": "#F2F4F6",
+        "secondary_text": "#465863",
+        "stroke": "#687785"
+      },
+      "samples": {
+        "image": {
+          "role": "이미지",
+          "xywh": [
+            14.5,
+            56.7,
+            7.3,
+            30.1
+          ]
+        },
+        "text": {
+          "role": "텍스트",
+          "xywh": [
+            14.5,
+            11.6,
+            7.3,
+            30.1
+          ]
+        },
+        "pair": {
+          "role": "대각선 대응",
+          "xywh": [
+            30.8,
+            46.7,
+            3.6,
+            10.0
+          ]
+        }
+      },
+      "cropLock": "918b22f38abd52b150903899571fd28e90a224558ed8b5d7fcb060d85b89b9df"
+    },
+    "delta": {
+      "name": "부호가 있는 차이",
+      "kind": "sampled",
+      "source": "clip-f4",
+      "colors": {
+        "negative": {
+          "fill": "#1F77B4",
+          "stroke": "#172734",
+          "accent": "#092336",
+          "text": "#FFFFFF"
+        },
+        "positive": {
+          "fill": "#2CA02C",
+          "stroke": "#172734",
+          "accent": "#114011",
+          "text": "#000000"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#172734",
+        "connector": "#334655",
+        "surface": "#F2F4F6",
+        "secondary_text": "#465863",
+        "stroke": "#687785"
+      },
+      "samples": {
+        "negative": {
+          "role": "음의 차이",
+          "xywh": [
+            12.1,
+            82.4,
+            38.2,
+            3.7
+          ]
+        },
+        "positive": {
+          "role": "양의 차이",
+          "xywh": [
+            49.6,
+            1.5,
+            29.9,
+            3.7
+          ]
+        }
+      },
+      "cropLock": "4c76ca73aca8eef9db9104d76e7cacd47f551481cf7dea0a38590485463570be"
+    },
+    "kilosort": {
+      "name": "단계와 진행선",
+      "kind": "sampled",
+      "source": "kilosort4-f5",
+      "colors": {
+        "step": {
+          "fill": "#4472C4",
+          "stroke": "#172734",
+          "accent": "#14223A",
+          "text": "#FFFFFF"
+        },
+        "path": {
+          "fill": "#B4C7E7",
+          "stroke": "#172734",
+          "accent": "#5A6373",
+          "text": "#172734"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#172734",
+        "connector": "#334655",
+        "surface": "#F2F4F6",
+        "secondary_text": "#465863",
+        "stroke": "#687785"
+      },
+      "samples": {
+        "step": {
+          "role": "표준 단계",
+          "xywh": [
+            24.5,
+            22.1,
+            2.4,
+            2.9
+          ]
+        },
+        "path": {
+          "role": "진행선",
+          "xywh": [
+            61.6,
+            13.1,
+            15.3,
+            0.4
+          ]
+        }
+      },
+      "cropLock": "7c5df1fc9d7d88751b407e18c3614661847ef3b90016b96b0db32d49872d866d"
+    },
+    "rastermap": {
+      "name": "기록과 사건",
+      "kind": "sampled",
+      "source": "rastermap-f2",
+      "colors": {
+        "speed": {
+          "fill": "#9D9FA2",
+          "stroke": "#172734",
+          "accent": "#4E4F51",
+          "text": "#172734"
+        },
+        "sound": {
+          "fill": "#FF9900",
+          "stroke": "#172734",
+          "accent": "#7F4C00",
+          "text": "#172734"
+        },
+        "reward": {
+          "fill": "#008000",
+          "stroke": "#000000",
+          "accent": "#002600",
+          "text": "#FFFFFF"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#172734",
+        "connector": "#334655",
+        "surface": "#F2F4F6",
+        "secondary_text": "#465863",
+        "stroke": "#687785"
+      },
+      "samples": {
+        "speed": {
+          "role": "속도 기록",
+          "xywh": [
+            24.7,
+            89.4,
+            57.5,
+            8.1
+          ]
+        },
+        "sound": {
+          "role": "소리 사건",
+          "xywh": [
+            26.5,
+            84.4,
+            0.5,
+            1.0
+          ]
+        },
+        "reward": {
+          "role": "보상",
+          "xywh": [
+            30.7,
+            82.4,
+            0.5,
+            1.0
+          ]
+        }
+      },
+      "cropLock": "c49a07d48378bba013bbae9e58042d1cb27686d25390cc0b3e1d39ba73179a0a"
+    },
+    "flash": {
+      "name": "메모리와 실행 시간",
+      "kind": "sampled",
+      "source": "flashattention-f1",
+      "colors": {
+        "hbm": {
+          "fill": "#58A24E",
+          "stroke": "#172734",
+          "accent": "#23401F",
+          "text": "#000000"
+        },
+        "sram": {
+          "fill": "#F38E27",
+          "stroke": "#172734",
+          "accent": "#794713",
+          "text": "#172734"
+        },
+        "time": {
+          "fill": "#4E79A7",
+          "stroke": "#172734",
+          "accent": "#172432",
+          "text": "#000000"
+        }
+      },
+      "neutral": {
+        "canvas": "#FFFFFF",
+        "ink": "#172734",
+        "connector": "#334655",
+        "surface": "#F2F4F6",
+        "secondary_text": "#465863",
+        "stroke": "#687785"
+      },
+      "samples": {
+        "hbm": {
+          "role": "계층도 HBM",
+          "xywh": [
+            5.5,
+            38.3,
+            11.9,
+            12.9
+          ]
+        },
+        "sram": {
+          "role": "계층도 SRAM",
+          "xywh": [
+            8.5,
+            25.4,
+            5.9,
+            12.9
+          ]
+        },
+        "time": {
+          "role": "시간 막대",
+          "xywh": [
+            78.1,
+            27.8,
+            4.0,
+            14.4
+          ]
+        }
+      },
+      "cropLock": "79d76ba0e325336e7e67deeab4b8a1e898363270d6699c2b667b0714fa21eb67"
+    }
+  },
+  "fonts": {
+    "sans": [
+      "Open Sans",
+      "Arial",
+      "Helvetica",
+      "Liberation Sans",
+      "sans-serif"
+    ],
+    "serif": [
+      "Times New Roman",
+      "Times",
+      "Liberation Serif",
+      "serif"
+    ],
+    "mono": [
+      "Roboto Mono",
+      "Menlo",
+      "Consolas",
+      "Liberation Mono",
+      "monospace"
+    ],
+    "arial": [
+      "Arial",
+      "Helvetica",
+      "Liberation Sans",
+      "sans-serif"
+    ],
+    "helvetica": [
+      "Helvetica",
+      "Arial",
+      "Liberation Sans",
+      "sans-serif"
+    ],
+    "neue": [
+      "Helvetica Neue",
+      "Arial",
+      "Helvetica",
+      "Liberation Sans",
+      "sans-serif"
+    ],
+    "myriad": [
+      "Myriad Pro",
+      "Arial",
+      "Helvetica",
+      "Liberation Sans",
+      "sans-serif"
+    ],
+    "graphik": [
+      "Graphik Naturel",
+      "Arial",
+      "Helvetica",
+      "Liberation Sans",
+      "sans-serif"
+    ],
+    "nunito": [
+      "Nunito",
+      "Arial",
+      "Helvetica",
+      "Liberation Sans",
+      "sans-serif"
+    ],
+    "dejavu": [
+      "DejaVu Sans",
+      "Arial",
+      "Helvetica",
+      "Liberation Sans",
+      "sans-serif"
+    ],
+    "roboto": [
+      "Roboto",
+      "Arial",
+      "Helvetica",
+      "Liberation Sans",
+      "sans-serif"
+    ]
+  },
+  "lines": {
+    "weight": {
+      "source": "mae-f1",
+      "roles": {
+        "grid": {
+          "pt": 0.396,
+          "rgb": "#808285"
+        },
+        "module": {
+          "pt": 0.396,
+          "rgb": "#808285"
+        },
+        "frame": {
+          "pt": 0.396,
+          "rgb": "#808285"
+        },
+        "flow": {
+          "pt": 0.792,
+          "rgb": "#808285"
+        }
+      }
+    },
+    "tone": {
+      "source": "clip-f1",
+      "roles": {
+        "grid": {
+          "pt": 0.449,
+          "rgb": "#999999"
+        },
+        "module": {
+          "pt": 0.449,
+          "rgb": "#82B366"
+        },
+        "frame": {
+          "pt": 0.449,
+          "rgb": "#82B366"
+        },
+        "flow": {
+          "pt": 0.449,
+          "rgb": "#4D4D4D"
+        }
+      }
+    },
+    "frame": {
+      "source": "mamba-f3",
+      "roles": {
+        "grid": {
+          "pt": 0.514,
+          "rgb": "#000000"
+        },
+        "module": {
+          "pt": 0.514,
+          "rgb": "#000000"
+        },
+        "frame": {
+          "pt": 1.156,
+          "rgb": "#000000"
+        },
+        "flow": {
+          "pt": 0.77,
+          "rgb": "#000000"
+        }
+      }
+    }
+  },
+  "scales": {
+    "standard": {
+      "panel": [
+        11,
+        700
+      ],
+      "heading": [
+        10,
+        700
+      ],
+      "row": [
+        8.5,
+        400
+      ],
+      "cell": [
+        9,
+        400
+      ],
+      "key": [
+        8.5,
+        700
+      ],
+      "result": [
+        9.5,
+        700
+      ]
+    },
+    "compact": {
+      "panel": [
+        8,
+        700
+      ],
+      "heading": [
+        7,
+        700
+      ],
+      "row": [
+        7,
+        400
+      ],
+      "cell": [
+        7,
+        400
+      ],
+      "key": [
+        7,
+        700
+      ],
+      "result": [
+        7,
+        700
+      ]
+    },
+    "large": {
+      "panel": [
+        12,
+        700
+      ],
+      "heading": [
+        11,
+        700
+      ],
+      "row": [
+        9.5,
+        400
+      ],
+      "cell": [
+        10,
+        400
+      ],
+      "key": [
+        9.5,
+        700
+      ],
+      "result": [
+        10.5,
+        700
+      ]
+    }
+  },
+  "comparison": {
+    "widthMM": 88.9,
+    "inks": {
+      "text": "#172734",
+      "outline": "#334655",
+      "guide": "#AAB6BD",
+      "paper": "#FFFFFF"
+    },
+    "palettes": {
+      "mist": "mamba-f3",
+      "apricot": "vggt-f2",
+      "blue": "flamingo-f3"
+    },
+    "fonts": {
+      "sans": "mamba-f3",
+      "serif": "vggt-f2",
+      "mono": "flamingo-f3"
+    }
+  }
+}

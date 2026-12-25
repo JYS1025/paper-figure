@@ -1,11 +1,14 @@
 {
   "name": "paper-figure-claude",
-  "version": "1.3.0",
+  "version": "2.0.0",
   "license": "MIT",
   "private": true,
   "type": "module",
-  "description": "Portable editable paper-figure engine for the Claude skill",
+  "description": "Editable research figures in SVG and PowerPoint for Claude",
   "dependencies": {
     "pptxgenjs": "^4.0.1"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.35.0"
   }
 }

@@ -1,8 +1,8 @@
 {
   "name": "paper-figure",
   "displayName": "Paper Figure",
-  "version": "1.3.0",
-  "description": "Create and revise editable PowerPoint (.pptx) research figures with built-in image drafting, native shapes and connectors, math typography checks, and offline OOXML validation.",
+  "version": "2.0.0",
+  "description": "Create, revise and verify editable SVG and native PowerPoint figures for papers, from the scientific source to print-size previews.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "JYS1025",
@@ -11,8 +11,8 @@
   "homepage": "https://github.com/JYS1025/paper-figure",
   "repository": "https://github.com/JYS1025/paper-figure",
   "suggestedPrompts": [
-    "Create a 178 mm wide editable methodology figure showing input -> encoder -> latent -> decoder with a skip connection",
-    "Draft a two-panel architecture diagram for our paper and reconstruct it as editable PowerPoint shapes and arrows",
-    "Update the label 'Decoder' to 'Reconstruction head' in this saved PPTX while preserving all manual layout edits"
+    "Create an editable 89 mm SVG from the method and equations in this paper.",
+    "Show the same graph and its pooled adjacency in SVG and native PowerPoint. Preserve node identities and undirected links.",
+    "Update the label in my saved PowerPoint figure and verify that the other edits are preserved."
   ]
 }

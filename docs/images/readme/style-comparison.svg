@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="388" viewBox="0 0 620 194" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<title id="title">One ranking in two figure styles</title>
+<desc id="desc">Each panel sorts A, B, C and D by score. B has a score of five and ranks first in both styles.</desc>
+<rect width="620" height="194" fill="white"/>
+<path d="M310 15V179" stroke="#CCDAD7" stroke-width=".7"/>
+<g transform="translate(0 0)">
+  <text x="29" y="27" fill="#162F3A" font-size="14" font-weight="bold">vggt-f2</text>
+  <circle cx="241" cy="23" r="6.5" fill="#F4B183" stroke="#172734" stroke-opacity=".14" stroke-width=".5"/><circle cx="257" cy="23" r="6.5" fill="#A9D18E" stroke="#172734" stroke-opacity=".14" stroke-width=".5"/><circle cx="273" cy="23" r="6.5" fill="#9DC3E6" stroke="#172734" stroke-opacity=".14" stroke-width=".5"/>
+  <g transform="translate(29 44)" font-family="Times New Roman, Times, Liberation Serif, serif">
+<title>Ranking four synthetic scores, preserving IDs</title>
+<rect width="252" height="108" fill="#FFFFFF" />
+<text id="vggt-f2-a" x="7" y="13.74" text-anchor="middle" fill="#172734" font-size="11" font-weight="700">a</text>
+<text id="vggt-f2-b" x="175" y="13.74" text-anchor="middle" fill="#172734" font-size="11" font-weight="700">b</text>
+<text id="vggt-f2-set" x="49" y="13.4" text-anchor="middle" fill="#172734" font-size="10" font-weight="700">Input</text>
+<text id="vggt-f2-rank" x="218" y="13.4" text-anchor="middle" fill="#172734" font-size="10" font-weight="700">Ranked</text>
+<path id="vggt-f2-left" d="M2 20L82 20" stroke="#808285" stroke-width="0.396" fill="none" />
+<path id="vggt-f2-right" d="M170 20L250 20" stroke="#808285" stroke-width="0.396" fill="none" />
+<path id="vggt-f2-link-A" d="M80 34L172 76" stroke="#808285" stroke-width="0.792" fill="none" />
+<rect id="vggt-f2-before-A" x="4" y="26" width="76" height="16" fill="#F4B183" stroke="#172734" stroke-width="0.396" />
+<text id="vggt-f2-before-A-id" x="19" y="36.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">A</text>
+<text id="vggt-f2-before-A-value" x="57" y="37.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">2</text>
+<rect id="vggt-f2-after-A" x="172" y="68" width="76" height="16" fill="#F4B183" stroke="#172734" stroke-width="0.396" />
+<text id="vggt-f2-after-A-id" x="187" y="78.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">A</text>
+<text id="vggt-f2-after-A-value" x="225" y="79.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">2</text>
+<path id="vggt-f2-link-B" d="M80 55L172 34" stroke="#808285" stroke-width="0.792" fill="none" />
+<rect id="vggt-f2-before-B" x="4" y="47" width="76" height="16" fill="#A9D18E" stroke="#172734" stroke-width="0.396" />
+<text id="vggt-f2-before-B-id" x="19" y="57.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">B</text>
+<text id="vggt-f2-before-B-value" x="57" y="58.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">5</text>
+<rect id="vggt-f2-after-B" x="172" y="26" width="76" height="16" fill="#A9D18E" stroke="#172734" stroke-width="0.396" />
+<text id="vggt-f2-after-B-id" x="187" y="36.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">B</text>
+<text id="vggt-f2-after-B-value" x="225" y="37.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">5</text>
+<path id="vggt-f2-link-C" d="M80 76L172 97" stroke="#808285" stroke-width="0.792" fill="none" />
+<rect id="vggt-f2-before-C" x="4" y="68" width="76" height="16" fill="#9DC3E6" stroke="#172734" stroke-width="0.396" />
+<text id="vggt-f2-before-C-id" x="19" y="78.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">C</text>
+<text id="vggt-f2-before-C-value" x="57" y="79.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">1</text>
+<rect id="vggt-f2-after-C" x="172" y="89" width="76" height="16" fill="#9DC3E6" stroke="#172734" stroke-width="0.396" />
+<text id="vggt-f2-after-C-id" x="187" y="99.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">C</text>
+<text id="vggt-f2-after-C-value" x="225" y="100.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">1</text>
+<path id="vggt-f2-link-D" d="M80 97L172 55" stroke="#808285" stroke-width="0.792" fill="none" />
+<rect id="vggt-f2-before-D" x="4" y="89" width="76" height="16" fill="#F2F4F6" stroke="#687785" stroke-width="0.396" />
+<text id="vggt-f2-before-D-id" x="19" y="99.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">D</text>
+<text id="vggt-f2-before-D-value" x="57" y="100.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">4</text>
+<rect id="vggt-f2-after-D" x="172" y="47" width="76" height="16" fill="#F2F4F6" stroke="#687785" stroke-width="0.396" />
+<text id="vggt-f2-after-D-id" x="187" y="57.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">D</text>
+<text id="vggt-f2-after-D-value" x="225" y="58.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">4</text>
+  </g>
+  <text x="155" y="177" text-anchor="middle" fill="#415B62" font-size="11">apricot   ·   serif   ·   weight</text>
+</g>
+<g transform="translate(310 0)">
+  <text x="29" y="27" fill="#162F3A" font-size="14" font-weight="bold">flamingo-f3</text>
+  <circle cx="241" cy="23" r="6.5" fill="#6D9EEB" stroke="#172734" stroke-opacity=".14" stroke-width=".5"/><circle cx="257" cy="23" r="6.5" fill="#E6D6FF" stroke="#172734" stroke-opacity=".14" stroke-width=".5"/><circle cx="273" cy="23" r="6.5" fill="#E0F0FF" stroke="#172734" stroke-opacity=".14" stroke-width=".5"/>
+  <g transform="translate(29 44)" font-family="Roboto Mono, Menlo, Consolas, Liberation Mono, monospace">
+<title>Ranking four synthetic scores, preserving IDs</title>
+<rect width="252" height="108" fill="#FFFFFF" />
+<text id="flamingo-f3-a" x="7" y="13.74" text-anchor="middle" fill="#172734" font-size="11" font-weight="700">a</text>
+<text id="flamingo-f3-b" x="175" y="13.74" text-anchor="middle" fill="#172734" font-size="11" font-weight="700">b</text>
+<text id="flamingo-f3-set" x="49" y="13.4" text-anchor="middle" fill="#172734" font-size="10" font-weight="700">Input</text>
+<text id="flamingo-f3-rank" x="218" y="13.4" text-anchor="middle" fill="#172734" font-size="10" font-weight="700">Ranked</text>
+<path id="flamingo-f3-left" d="M2 20L82 20" stroke="#000000" stroke-width="1.156" fill="none" />
+<path id="flamingo-f3-right" d="M170 20L250 20" stroke="#000000" stroke-width="1.156" fill="none" />
+<path id="flamingo-f3-link-A" d="M80 34L172 76" stroke="#000000" stroke-width="0.77" fill="none" />
+<rect id="flamingo-f3-before-A" x="4" y="26" width="76" height="16" fill="#6D9EEB" stroke="#172734" stroke-width="0.514" />
+<text id="flamingo-f3-before-A-id" x="19" y="36.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">A</text>
+<text id="flamingo-f3-before-A-value" x="57" y="37.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">2</text>
+<rect id="flamingo-f3-after-A" x="172" y="68" width="76" height="16" fill="#6D9EEB" stroke="#172734" stroke-width="0.514" />
+<text id="flamingo-f3-after-A-id" x="187" y="78.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">A</text>
+<text id="flamingo-f3-after-A-value" x="225" y="79.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">2</text>
+<path id="flamingo-f3-link-B" d="M80 55L172 34" stroke="#000000" stroke-width="0.77" fill="none" />
+<rect id="flamingo-f3-before-B" x="4" y="47" width="76" height="16" fill="#E6D6FF" stroke="#172734" stroke-width="0.514" />
+<text id="flamingo-f3-before-B-id" x="19" y="57.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">B</text>
+<text id="flamingo-f3-before-B-value" x="57" y="58.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">5</text>
+<rect id="flamingo-f3-after-B" x="172" y="26" width="76" height="16" fill="#E6D6FF" stroke="#172734" stroke-width="0.514" />
+<text id="flamingo-f3-after-B-id" x="187" y="36.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">B</text>
+<text id="flamingo-f3-after-B-value" x="225" y="37.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">5</text>
+<path id="flamingo-f3-link-C" d="M80 76L172 97" stroke="#000000" stroke-width="0.77" fill="none" />
+<rect id="flamingo-f3-before-C" x="4" y="68" width="76" height="16" fill="#E0F0FF" stroke="#172734" stroke-width="0.514" />
+<text id="flamingo-f3-before-C-id" x="19" y="78.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">C</text>
+<text id="flamingo-f3-before-C-value" x="57" y="79.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">1</text>
+<rect id="flamingo-f3-after-C" x="172" y="89" width="76" height="16" fill="#E0F0FF" stroke="#172734" stroke-width="0.514" />
+<text id="flamingo-f3-after-C-id" x="187" y="99.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">C</text>
+<text id="flamingo-f3-after-C-value" x="225" y="100.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">1</text>
+<path id="flamingo-f3-link-D" d="M80 97L172 55" stroke="#000000" stroke-width="0.77" fill="none" />
+<rect id="flamingo-f3-before-D" x="4" y="89" width="76" height="16" fill="#F2F4F6" stroke="#687785" stroke-width="0.514" />
+<text id="flamingo-f3-before-D-id" x="19" y="99.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">D</text>
+<text id="flamingo-f3-before-D-value" x="57" y="100.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">4</text>
+<rect id="flamingo-f3-after-D" x="172" y="47" width="76" height="16" fill="#F2F4F6" stroke="#687785" stroke-width="0.514" />
+<text id="flamingo-f3-after-D-id" x="187" y="57.89" text-anchor="middle" fill="#172734" font-size="8.5" font-weight="700">D</text>
+<text id="flamingo-f3-after-D-value" x="225" y="58.06" text-anchor="middle" fill="#172734" font-size="9" font-weight="400">4</text>
+  </g>
+  <text x="155" y="177" text-anchor="middle" fill="#415B62" font-size="11">blue   ·   mono   ·   frame</text>
+</g>
+</svg>

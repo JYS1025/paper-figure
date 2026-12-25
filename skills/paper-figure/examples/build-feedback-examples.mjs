@@ -2,7 +2,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {Figure} from '../scripts/figure.mjs';
-import {python} from '../scripts/runtime.mjs';
+import {artifact,python} from '../scripts/runtime.mjs';
+const {PresentationFile,FileBlob}=await artifact();
 
 const dest=path.resolve(process.argv[2]||'output/feedback-revision');
 const work=path.resolve(process.argv[3]||'.build/feedback-revision/candidate');
@@ -150,5 +151,8 @@ for(const [id,build] of Object.entries(builders)){
  const contract={slides:[contracts[id]]};await fs.writeFile(path.join(work,id+'.contract.json'),JSON.stringify(contract,null,2));
  const f=build(),candidate=path.join(work,id+'.pptx'),final=path.join(dest,id+'.pptx');await f.export(candidate);
  await finalizePresentation({workspaceDir:path.resolve('.'),candidatePath:candidate,finalPath:final,pythonExecutable:python,integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),layoutArgs:['--expected-slide-size-emu','6400800,3810000'],explicitTotalSlideCount:1,fontPolicy:{basis:'design',families:['Arial']},verifyArtifactToolImport:true,receiptPath:path.join(work,id+'.validation.json')});
+ const p=await PresentationFile.importPptx(await FileBlob.load(final));
+ const png=await p.export({slide:p.slides.items[0],format:'png',scale:2});
+ await fs.writeFile(path.join(dest,id+'.png'),new Uint8Array(await png.arrayBuffer()),{flag:'wx'});
  await fs.copyFile(path.join(work,id+'.contract.json'),path.join(dest,id+'.contract.json'));console.log(id+' finalized');
 }

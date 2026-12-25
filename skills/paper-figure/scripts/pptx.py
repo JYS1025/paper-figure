@@ -4,15 +4,21 @@
 Never re-exports an existing deck through a lossy model. Untargeted ZIP entries
 keep byte-identical payloads. Requires lxml; does not use python-pptx.
 """
+import importlib.util
 import argparse, copy, hashlib, json, math, os, posixpath, sys, zipfile
 from contextlib import contextmanager
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from lxml import etree as E
 
+# The CLI also supports import by file path without changing the caller's sys.path.
+_spec=importlib.util.spec_from_file_location('_figure_contract',Path(__file__).with_name('contract.py'))
+assertions=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(assertions)
+
 NS={'p':'http://schemas.openxmlformats.org/presentationml/2006/main','a':'http://schemas.openxmlformats.org/drawingml/2006/main'}
 EMU=9525
 SIDE={'top':0,'left':1,'bottom':2,'right':3} # rect / roundRect / textbox
+ELLIPSE={n:i for i,n in enumerate(('top','topLeft','left','bottomLeft','bottom','bottomRight','right','topRight'))}
 REL='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 PACKAGE_REL='http://schemas.openxmlformats.org/package/2006/relationships'
 PRESENTATION_ORDER=('sldMasterIdLst','notesMasterIdLst','handoutMasterIdLst','sldIdLst',
@@ -211,9 +217,15 @@ def bounds(el):
     off,ext=tr.find('a:off',NS),tr.find('a:ext',NS)
     if off is None or ext is None:return None
     return [int(off.get('x')),int(off.get('y')),int(ext.get('cx')),int(ext.get('cy'))]
+def shape_fill(el):
+    if el.find('p:spPr/a:noFill',NS) is not None:return 'none'
+    color=el.find('p:spPr/a:solidFill/a:srgbClr',NS)
+    if color is not None:return '#'+color.get('val')
+    return None
+
 def node_record(el):
     b=bounds(el)
-    return {'id':ident(el),'name':name(el),'kind':E.QName(el).localname,'text':text(el),'boundsPx':[round(v/EMU,4) for v in b] if b else None,'fingerprint':sha(E.tostring(el,method='c14n')),'fontPt':sorted(set(int(v)/100 for v in el.xpath('./p:txBody//a:rPr/@sz',namespaces=NS)))}
+    return {'id':ident(el),'name':name(el),'kind':E.QName(el).localname,'text':text(el),'fill':shape_fill(el),'boundsPx':[round(v/EMU,4) for v in b] if b else None,'fingerprint':sha(E.tostring(el,method='c14n')),'fontPt':sorted(set(int(v)/100 for v in el.xpath('./p:txBody//a:rPr/@sz',namespaces=NS)))}
 def prepare(source,destination,manifest):
     parts=load(source); specs=manifest['slides'];ordered=slides(parts)
     if len(specs)!=len(ordered):raise ValueError('Manifest slide count mismatch')
@@ -237,12 +249,12 @@ def prepare(source,destination,manifest):
         for edge in spec.get('edges',[]):
             conn=lookup(root,edge['name']); nv=conn.find('p:nvCxnSpPr/p:cNvCxnSpPr',NS)
             for tag,which,side in [('a:stCxn','from','fromSide'),('a:endCxn','to','toSide')]:
-                target=lookup(root,edge[which]); geom=target.find('p:spPr/a:prstGeom',NS)
-                if geom is None or geom.get('prst') not in ['rect','roundRect']:
-                    raise ValueError('Compatibility adapter only supports rectangular connector endpoints')
+                target=lookup(root,edge[which])
+                if edge[side] not in sites(target):
+                    raise ValueError('Unsupported connector endpoint or attachment site')
                 el=nv.find(tag,NS)
                 if el is None:el=sub(nv,tag)
-                el.set('id',ident(target));el.set('idx',str(SIDE[edge[side]]))
+                el.set('id',ident(target));el.set('idx',str(sites(target)[edge[side]]))
             line=conn.find('p:spPr/a:ln',NS)
             if line is None:raise ValueError('Connector has no line properties')
             for end in list(line):
@@ -250,7 +262,7 @@ def prepare(source,destination,manifest):
             arrow_width=edge.get('arrowWidth','sm');arrow_length=edge.get('arrowLength','sm')
             if arrow_width not in ['sm','med','lg'] or arrow_length not in ['sm','med','lg']:raise ValueError('Invalid arrow size')
             ext_index=next((i for i,e in enumerate(line) if e.tag==q('a:extLst')),len(line))
-            line.insert(ext_index,E.Element(q('a:tailEnd'),{'type':'triangle','w':arrow_width,'len':arrow_length}))
+            if edge.get('directed',True):line.insert(ext_index,E.Element(q('a:tailEnd'),{'type':'triangle','w':arrow_width,'len':arrow_length}))
         next_id=max(int(n.get('id')) for n in root.findall('.//p:cNvPr',NS))+1
         for group in spec.get('groups',[]):
             members=[lookup(root,n) for n in group['children']]
@@ -280,7 +292,7 @@ def slide_typography(objects,slide_width_px,pub_width_mm=None,min_body_pt=7.5,mi
     if isinstance(pub_mm,bool) or not isinstance(pub_mm,(int,float)) or not math.isfinite(pub_mm) or pub_mm<=0:
         raise ValueError(f'Invalid publicationWidthMm: {pub_width_mm}')
     scale=pub_mm/physical_mm
-    fonts=set();printed_pts=[];body_pts=[];bold_runs=0;total_runs=0;text_shapes=0;small_objects=[];warnings=[]
+    fonts=set();printed_pts=[];body_pts=[];bold_runs=0;total_runs=0;script_runs=0;text_shapes=0;small_objects=[];warnings=[]
     for s in objects:
         if s.tag!=q('p:sp'):continue
         obj_name=name(s);shape_has_text=False
@@ -304,6 +316,7 @@ def slide_typography(objects,slide_width_px,pub_width_mm=None,min_body_pt=7.5,mi
                 baseline=int(base_attr) if base_attr is not None else 0
                 sample=raw_text.strip().replace('\n',' ')[:24]
                 if baseline!=0:
+                    script_runs+=1
                     eff_pt=round(printed_pt*0.65,2)
                     printed_pts.append(eff_pt)
                     if eff_pt<min_script_pt:
@@ -316,10 +329,11 @@ def slide_typography(objects,slide_width_px,pub_width_mm=None,min_body_pt=7.5,mi
                         warnings.append(f'small printed text ({printed_pt:.1f}pt < {min_body_pt:.1f}pt at {pub_mm:.1f}mm): {obj_name} ({sample!r})')
         if shape_has_text:text_shapes+=1
     if text_shapes>=4 and bold_runs==0 and body_pts and (max(body_pts)-min(body_pts))<1.5:
-        warnings.append(f'flat typography hierarchy: {text_shapes} text shapes have no bold emphasis and narrow size range ({min(body_pts):.1f}-{max(body_pts):.1f}pt at {pub_mm:.1f}mm); bold primary module/stage titles')
+        warnings.append(f'flat typography hierarchy: {text_shapes} text shapes have no bold emphasis and narrow size range ({min(body_pts):.1f}-{max(body_pts):.1f}pt at {pub_mm:.1f}mm), check whether the visual hierarchy reads at print size')
     summary={'publicationWidthMm':round(pub_mm,2),'scaleFactor':round(scale,4),'fonts':sorted(fonts),
         'printedPtRange':[min(printed_pts),max(printed_pts)] if printed_pts else None,
-        'boldRuns':bold_runs,'totalRuns':total_runs,'smallTextObjects':small_objects}
+        'boldRuns':bold_runs,'totalRuns':total_runs,'scriptRuns':script_runs,
+        'minBodyPt':min_body_pt,'minScriptPt':min_script_pt,'smallTextObjects':small_objects}
     return summary,warnings
 
 def inspect(file,contract=None,pub_width_mm=None):
@@ -349,33 +363,24 @@ def inspect(file,contract=None,pub_width_mm=None):
             ln=s.find('p:spPr/a:ln',NS)
             head=ln.find('a:headEnd',NS) if ln is not None else None
             tail=ln.find('a:tailEnd',NS) if ln is not None else None
-            edge={'name':name(s),'from':name(ids[start.get('id')]),'to':name(ids[end.get('id')]),'fromIdx':start.get('idx'),'toIdx':end.get('idx'),'directed':tail is not None and tail.get('type') not in ['none',None] and (head is None or head.get('type')=='none')};edges.append(edge)
+            dash=ln.find('a:prstDash',NS) if ln is not None else None
+            dashed=(dash is not None and dash.get('val')!='solid') or (ln is not None and ln.find('a:custDash',NS) is not None)
+            reverse=head is not None and head.get('type') not in ['none',None]
+            edge={'name':name(s),'dashed':dashed,'reverse':reverse,'from':name(ids[start.get('id')]),'to':name(ids[end.get('id')]),'fromIdx':start.get('idx'),'toIdx':end.get('idx'),'directed':tail is not None and tail.get('type') not in ['none',None] and not reverse};edges.append(edge)
         for s in objects:
             if s.getparent().tag!=q('p:spTree'):continue
             b=bounds(s)
             if b and (b[0]<-EMU or b[1]<-EMU or b[0]+b[2]>(result['sizePx'][0]+1)*EMU or b[1]+b[3]>(result['sizePx'][1]+1)*EMU):errs.append(f'{name(s)} outside canvas')
+        for node in objects:
+            if node.getparent().tag==q('p:spTree') and sites(node)==ELLIPSE:
+                loose=loose_graph_lines(root,node)
+                if loose:warn.append(f"{name(node)}: unattached graph lines may detach on move: {', '.join(loose)}")
         if i<len(contracts):
             c=contracts[i]
-            for n,t in c.get('nodes',{}).items():
-                found=[r for r in records if r['name']==n]
-                if len(found)!=1 or found[0]['text']!=t:errs.append(f'content mismatch: {n}: expected {t!r}')
-            actual={(e['from'],e['to']) for e in edges if e['directed']}
-            expected={tuple(e) for e in c.get('edges',[])}
-            for edge in expected-actual:errs.append(f'missing directed edge: {edge}')
-            if c.get('exactEdges',True):
-                for edge in actual-expected:errs.append(f'unexpected directed edge: {edge}')
-                if len(edges)!=len(expected):errs.append('edge count or direction mismatch')
-            for n in c.get('groups',[]):
-                if not any(r['name']==n and r['kind']=='grpSp' for r in records):errs.append(f'missing native group: {n}')
-            if c.get('nativeOnly',True) and any(r['kind'] in ['pic','graphicFrame'] for r in records):errs.append('unexpected image or graphic frame')
-            if 'images' in c:
-                expected_images=list(c['images'])
-                actual_images=[r['name'] for r in records if r['kind']=='pic']
-                for n in expected_images:
-                    if actual_images.count(n)!=1:errs.append(f'missing or duplicate picture asset: {n}')
-                if c.get('exactImages',False):
-                    for n in set(actual_images)-set(expected_images):errs.append(f'unexpected picture asset: {n}')
-                    if len(actual_images)!=len(expected_images):errs.append('picture asset count mismatch')
+            groups={name(g):[name(o) for o in shapes(g) if o.getparent() is g] for g in objects if g.tag==q('p:grpSp')}
+            errs.extend(assertions.check(c,records,edges,groups,
+                [name(o) for o in objects if o.tag==q('p:pic')],
+                [name(o) for o in objects if o.tag==q('p:graphicFrame')]))
         typo,typo_warn=slide_typography(objects,result['sizePx'][0],effective_pub_mm,min_body_pt,min_script_pt)
         warn.extend(typo_warn)
         result['slides'].append({'slide':i+1,'part':part,'objects':records,'edges':edges,'counts':{k:sum(r['kind']==k for r in records) for k in ['sp','cxnSp','grpSp','pic','graphicFrame']},'typography':typo,'errors':errs,'warnings':warn})
@@ -389,11 +394,47 @@ def unrotated(node):
     tr=xfrm(node)
     return tr is not None and int(tr.get('rot','0'))==0 and all(tr.get(k,'false') in ('0','false') for k in ('flipH','flipV'))
 
-def movable_endpoint(node,site):
+def sites(node):
     geom=node.find('p:spPr/a:prstGeom',NS)
+    preset=geom.get('prst') if geom is not None else None
+    if preset=='ellipse':return ELLIPSE
+    return SIDE if preset in ('rect','roundRect') else {}
+
+def anchor_for(node,idx):
+    b=bounds(node)
+    if sites(node)!=ELLIPSE:return anchor(b,idx)
+    x,y,w,h=b
+    angle=int(idx)*math.pi/4
+    return round(x+w*(1-math.sin(angle))/2),round(y+h*(1-math.cos(angle))/2)
+
+def movable_endpoint(node,site):
     return (node.tag==q('p:sp') and node.getparent().tag==q('p:spTree')
-            and geom is not None and geom.get('prst') in ('rect','roundRect')
-            and site in ('0','1','2','3') and bounds(node) is not None and unrotated(node))
+            and site in {str(i) for i in sites(node).values()} and bounds(node) is not None and unrotated(node))
+
+def straight_ends(edge):
+    x,y,w,h=bounds(edge);tr=xfrm(edge)
+    fx,fy=(tr.get(key,'false') in ('1','true') for key in ('flipH','flipV'))
+    return [(x+w*fx,y+h*fy),(x+w*(not fx),y+h*(not fy))]
+
+def loose_graph_lines(root,node):
+    """Older graph helpers drew center-to-center strokes. Moving a node strands these."""
+    if sites(node)!=ELLIPSE or not unrotated(node):return []
+    x,y,w,h=bounds(node)
+    cx,cy=x+w/2,y+h/2
+    hits=[]
+    for obj in root.findall('p:cSld/p:spTree/p:sp',NS):
+        if not unrotated(obj) or bounds(obj) is None:continue
+        path=obj.find('p:spPr/a:custGeom/a:pathLst/a:path',NS)
+        if path is None or [c.tag for c in path]!=[q('a:moveTo'),q('a:lnTo')]:continue
+        left,top,width,height=bounds(obj)
+        try:
+            for pt in path.findall('*/a:pt',NS):
+                px=left+width*float(pt.get('x'))/float(path.get('w'))
+                py=top+height*float(pt.get('y'))/float(path.get('h'))
+                if max(abs(px-cx),abs(py-cy))<=EMU*.5:
+                    hits.append(name(obj));break
+        except (TypeError,ValueError,ZeroDivisionError):continue
+    return hits
 
 def patch(source,destination,plan):
     raw=Path(source).read_bytes()
@@ -438,6 +479,8 @@ def patch(source,destination,plan):
             if target.getparent().tag!=q('p:spTree') or target.tag not in [q('p:sp'),q('p:grpSp')]:raise ValueError('Move supports only top-level shapes/groups')
             tr=xfrm(target)
             if not unrotated(target):raise ValueError('Rotated/flipped move unsupported')
+            loose=loose_graph_lines(root,target)
+            if loose:raise ValueError('Unattached graph lines would detach: '+', '.join(loose))
             affected={ident(target)}|{ident(s) for s in shapes(target)}
             linked=[s for s in shapes(root) if s.tag==q('p:cxnSp') and any(n.get('id') in affected for n in s.findall('.//a:stCxn',NS)+s.findall('.//a:endCxn',NS))]
             if target.tag==q('p:grpSp') and linked:raise ValueError('Moving connected groups requires native PowerPoint rerouting')
@@ -452,13 +495,17 @@ def patch(source,destination,plan):
                 a,b=[ids[ref.get('id')] for ref in refs]
                 if not all(movable_endpoint(node,ref.get('idx')) for node,ref in zip((a,b),refs)):
                     raise ValueError('Rotated/flipped/grouped or unsupported connected endpoint requires native PowerPoint')
+                for node,ref,pt in zip((a,b),refs,straight_ends(conn)):
+                    expected=anchor_for(node,ref.get('idx'))
+                    if max(abs(x-y) for x,y in zip(pt,expected))>EMU*.5:
+                        raise ValueError('Connector endpoints disagree with the current attachment geometry')
                 endpoints.append((conn,a,b,refs))
             dx,dy=op.get('dx'),op.get('dy')
             if any(isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) for v in (dx,dy)):raise ValueError('Invalid movement')
             dx,dy=float(dx),float(dy)
             off=tr.find('a:off',NS);off.set('x',str(int(off.get('x'))+round(dx*EMU)));off.set('y',str(int(off.get('y'))+round(dy*EMU)))
             for conn,a,b,(st,en) in endpoints:
-                x1,y1=anchor(bounds(a),st.get('idx'));x2,y2=anchor(bounds(b),en.get('idx'))
+                x1,y1=anchor_for(a,st.get('idx'));x2,y2=anchor_for(b,en.get('idx'))
                 t=xfrm(conn);o=t.find('a:off',NS);ext=t.find('a:ext',NS)
                 o.set('x',str(min(x1,x2)));o.set('y',str(min(y1,y2)));ext.set('cx',str(abs(x2-x1)));ext.set('cy',str(abs(y2-y1)))
                 for key,val in [('flipH',x2<x1),('flipV',y2<y1)]:

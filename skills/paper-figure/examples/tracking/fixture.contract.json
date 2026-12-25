@@ -1,0 +1,36 @@
+{
+  "publicationWidthMm": 178,
+  "minBodyPt": 8,
+  "slides": [{
+    "groups": ["variant-S0", "variant-S1", "variant-S2", "variant-S3", "variant-S4", "variant-S5"],
+    "members": {
+      "variant-S0": ["S0-setup", "S0-steady", "S0-drift"],
+      "variant-S1": ["S1-setup", "S1-steady", "S1-drift"],
+      "variant-S2": ["S2-setup", "S2-steady", "S2-drift"],
+      "variant-S3": ["S3-setup", "S3-steady", "S3-drift"],
+      "variant-S4": ["S4-setup", "S4-steady", "S4-drift"],
+      "variant-S5": ["S5-setup", "S5-steady", "S5-drift"],
+      "S1-drift": ["S1-drift-regime", "S1-drift-rmse", "S1-drift-delta", "S1-drift-latency", "S1-drift-dot"]
+    },
+    "nodes": {
+      "S0-setup": "S0\nReference\nRigid\nNearest\nOff",
+      "S1-setup": "S1\nNo alignment\nOff\nNearest\nOff",
+      "S2-setup": "S2\nAdaptive\nLocal\nNearest\nOff",
+      "S3-setup": "S3\nAssignment\nRigid\nGlobal\nOff",
+      "S4-setup": "S4\nSmooth\nRigid\nNearest\nOn",
+      "S5-setup": "S5\nCombined\nLocal\nGlobal\nOn",
+      "S0-steady": "Steady\n1.42\n0.00\n8.0",
+      "S0-drift": "Drift\n2.15\n0.00\n8.2",
+      "S1-steady": "Steady\n1.62\n+0.20\n6.1",
+      "S1-drift": "Drift\n—\n—\n6.3",
+      "S2-steady": "Steady\n1.49\n+0.07\n9.1",
+      "S2-drift": "Drift\n1.39\n−0.76\n9.3",
+      "S3-steady": "Steady\n1.30\n−0.12\n10.2",
+      "S3-drift": "Drift\n1.96\n−0.19\n10.5",
+      "S4-steady": "Steady\n1.24\n−0.18\n8.8",
+      "S4-drift": "Drift\n1.78\n−0.37\n8.9",
+      "S5-steady": "Steady\n1.29\n−0.13\n12.0",
+      "S5-drift": "Drift\n1.21\n−0.94\n12.4"
+    }
+  }]
+}

@@ -1,0 +1,4 @@
+# Versions used to render and verify the initial local collection
+numpy==2.3.5
+Pillow==13.0.0
+pypdfium2==5.13.0

@@ -1,0 +1,22 @@
+{
+  "publicationWidthMm": 89,
+  "minBodyPt": 6,
+  "minScriptPt": 5,
+  "slides": [
+    {
+      "nodes": {
+        "peak-hz": "18 Hz",
+        "scale-unit": "dB",
+        "window-label": "250 ms Hann window",
+        "heading-c": "Spectrum at 0.50 s"
+      },
+      "groups": [
+        "signal",
+        "spectrogram",
+        "section",
+        "samples"
+      ],
+      "nativeOnly": true
+    }
+  ]
+}

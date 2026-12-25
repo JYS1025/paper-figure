@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="88.9mm" height="45.8611mm" viewBox="0 0 252 130" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+  <title id="title">Two local stencils</title>
+  <desc id="desc">Synthetic example. The square and cross share a five-by-five lattice and a center. Counts include the center.</desc>
+  <rect x="0" y="0" width="252" height="130" fill="#FFFFFF" stroke="none" stroke-width="0.65" id="paper" />
+  <g id="square">
+    <text x="64" y="13" fill="#142F40" font-size="9.5" text-anchor="middle" font-weight="bold">Square</text>
+    <path d="M30 31L30 99" fill="none" stroke="#CCD8DD" stroke-width="0.5" stroke-linejoin="round" />
+    <path d="M30 31L98 31" fill="none" stroke="#CCD8DD" stroke-width="0.5" stroke-linejoin="round" />
+    <path d="M47 31L47 99" fill="none" stroke="#CCD8DD" stroke-width="0.5" stroke-linejoin="round" />
+    <path d="M30 48L98 48" fill="none" stroke="#CCD8DD" stroke-width="0.5" stroke-linejoin="round" />
+    <path d="M64 31L64 99" fill="none" stroke="#CCD8DD" stroke-width="0.5" stroke-linejoin="round" />
+    <path d="M30 65L98 65" fill="none" stroke="#CCD8DD" stroke-width="0.5" stroke-linejoin="round" />
+    <path d="M81 31L81 99" fill="none" stroke="#CCD8DD" stroke-width="0.5" stroke-linejoin="round" />
+    <path d="M30 82L98 82" fill="none" stroke="#CCD8DD" stroke-width="0.5" stroke-linejoin="round" />
+    <path d="M98 31L98 99" fill="none" stroke="#CCD8DD" stroke-width="0.5" stroke-linejoin="round" />
+    <path d="M30 99L98 99" fill="none" stroke="#CCD8DD" stroke-width="0.5" stroke-linejoin="round" />
+    <path d="M38.5 39.5L89.5 39.5L89.5 90.5L38.5 90.5Z" fill="#D9EFEB" stroke="#006F68" stroke-width="0.9" stroke-linejoin="round" />
+    <circle cx="30" cy="31" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s0-c0-r0" />
+    <circle cx="30" cy="48" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s0-c0-r1" />
+    <circle cx="30" cy="65" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s0-c0-r2" />
+    <circle cx="30" cy="82" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s0-c0-r3" />
+    <circle cx="30" cy="99" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s0-c0-r4" />
+    <circle cx="47" cy="31" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s0-c1-r0" />
+    <circle cx="47" cy="48" r="3.2" fill="#006F68" stroke="#006F68" stroke-width="0.7" id="s0-c1-r1" />
+    <circle cx="47" cy="65" r="3.2" fill="#006F68" stroke="#006F68" stroke-width="0.7" id="s0-c1-r2" />
+    <circle cx="47" cy="82" r="3.2" fill="#006F68" stroke="#006F68" stroke-width="0.7" id="s0-c1-r3" />
+    <circle cx="47" cy="99" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s0-c1-r4" />
+    <circle cx="64" cy="31" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s0-c2-r0" />
+    <circle cx="64" cy="48" r="3.2" fill="#006F68" stroke="#006F68" stroke-width="0.7" id="s0-c2-r1" />
+    <rect x="60.3" y="61.3" width="7.4" height="7.4" fill="#142F40" stroke="none" stroke-width="0.65" id="s0-c2-r2" />
+    <circle cx="64" cy="82" r="3.2" fill="#006F68" stroke="#006F68" stroke-width="0.7" id="s0-c2-r3" />
+    <circle cx="64" cy="99" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s0-c2-r4" />
+    <circle cx="81" cy="31" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s0-c3-r0" />
+    <circle cx="81" cy="48" r="3.2" fill="#006F68" stroke="#006F68" stroke-width="0.7" id="s0-c3-r1" />
+    <circle cx="81" cy="65" r="3.2" fill="#006F68" stroke="#006F68" stroke-width="0.7" id="s0-c3-r2" />
+    <circle cx="81" cy="82" r="3.2" fill="#006F68" stroke="#006F68" stroke-width="0.7" id="s0-c3-r3" />
+    <circle cx="81" cy="99" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s0-c3-r4" />
+    <circle cx="98" cy="31" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s0-c4-r0" />
+    <circle cx="98" cy="48" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s0-c4-r1" />
+    <circle cx="98" cy="65" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s0-c4-r2" />
+    <circle cx="98" cy="82" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s0-c4-r3" />
+    <circle cx="98" cy="99" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s0-c4-r4" />
+    <text x="64" y="120" fill="#455E6D" font-size="8.5" text-anchor="middle">9 sites incl. center</text>
+  </g>
+  <g id="cross">
+    <text x="188" y="13" fill="#142F40" font-size="9.5" text-anchor="middle" font-weight="bold">Cross</text>
+    <path d="M154 31L154 99" fill="none" stroke="#CCD8DD" stroke-width="0.5" stroke-linejoin="round" />
+    <path d="M154 31L222 31" fill="none" stroke="#CCD8DD" stroke-width="0.5" stroke-linejoin="round" />
+    <path d="M171 31L171 99" fill="none" stroke="#CCD8DD" stroke-width="0.5" stroke-linejoin="round" />
+    <path d="M154 48L222 48" fill="none" stroke="#CCD8DD" stroke-width="0.5" stroke-linejoin="round" />
+    <path d="M188 31L188 99" fill="none" stroke="#CCD8DD" stroke-width="0.5" stroke-linejoin="round" />
+    <path d="M154 65L222 65" fill="none" stroke="#CCD8DD" stroke-width="0.5" stroke-linejoin="round" />
+    <path d="M205 31L205 99" fill="none" stroke="#CCD8DD" stroke-width="0.5" stroke-linejoin="round" />
+    <path d="M154 82L222 82" fill="none" stroke="#CCD8DD" stroke-width="0.5" stroke-linejoin="round" />
+    <path d="M222 31L222 99" fill="none" stroke="#CCD8DD" stroke-width="0.5" stroke-linejoin="round" />
+    <path d="M154 99L222 99" fill="none" stroke="#CCD8DD" stroke-width="0.5" stroke-linejoin="round" />
+    <path d="M179.5 39.5L196.5 39.5L196.5 56.5L213.5 56.5L213.5 73.5L196.5 73.5L196.5 90.5L179.5 90.5L179.5 73.5L162.5 73.5L162.5 56.5L179.5 56.5Z" fill="#EEE7F4" stroke="#674682" stroke-width="0.9" stroke-linejoin="round" />
+    <circle cx="154" cy="31" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s1-c0-r0" />
+    <circle cx="154" cy="48" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s1-c0-r1" />
+    <circle cx="154" cy="65" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s1-c0-r2" />
+    <circle cx="154" cy="82" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s1-c0-r3" />
+    <circle cx="154" cy="99" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s1-c0-r4" />
+    <circle cx="171" cy="31" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s1-c1-r0" />
+    <circle cx="171" cy="48" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s1-c1-r1" />
+    <circle cx="171" cy="65" r="3.2" fill="#674682" stroke="#674682" stroke-width="0.7" id="s1-c1-r2" />
+    <circle cx="171" cy="82" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s1-c1-r3" />
+    <circle cx="171" cy="99" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s1-c1-r4" />
+    <circle cx="188" cy="31" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s1-c2-r0" />
+    <circle cx="188" cy="48" r="3.2" fill="#674682" stroke="#674682" stroke-width="0.7" id="s1-c2-r1" />
+    <rect x="184.3" y="61.3" width="7.4" height="7.4" fill="#142F40" stroke="none" stroke-width="0.65" id="s1-c2-r2" />
+    <circle cx="188" cy="82" r="3.2" fill="#674682" stroke="#674682" stroke-width="0.7" id="s1-c2-r3" />
+    <circle cx="188" cy="99" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s1-c2-r4" />
+    <circle cx="205" cy="31" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s1-c3-r0" />
+    <circle cx="205" cy="48" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s1-c3-r1" />
+    <circle cx="205" cy="65" r="3.2" fill="#674682" stroke="#674682" stroke-width="0.7" id="s1-c3-r2" />
+    <circle cx="205" cy="82" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s1-c3-r3" />
+    <circle cx="205" cy="99" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s1-c3-r4" />
+    <circle cx="222" cy="31" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s1-c4-r0" />
+    <circle cx="222" cy="48" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s1-c4-r1" />
+    <circle cx="222" cy="65" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s1-c4-r2" />
+    <circle cx="222" cy="82" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s1-c4-r3" />
+    <circle cx="222" cy="99" r="2.4" fill="#FFFFFF" stroke="#8097A4" stroke-width="0.7" id="s1-c4-r4" />
+    <text x="188" y="120" fill="#455E6D" font-size="8.5" text-anchor="middle">5 sites incl. center</text>
+  </g>
+</svg>
